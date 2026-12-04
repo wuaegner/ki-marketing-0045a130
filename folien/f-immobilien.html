@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- „Immobilienmakler: Statt Excel ein Verkaufstool“, 3 Klicks (Fassung 2, 27.11.2026). Texte wörtlich aus der früheren Grafik (assets/bilder/immobilien.png).
+     Start: Vorher Excel · Klick 1 das bekommt die KI, die drei Eingaben laufen zum Roboter
+     · 2 der Roboter arbeitet, das Tool baut sich auf (echter Screenshot)
+     · 3 Mauszeiger drückt den Knopf „Kunden-Exposé“ (eigenes Etikett, im Screenshot gibt es keinen solchen Knopf), ein PDF-Blatt fährt heraus.
+     Keine hochzählenden Zahlen, keine Kacheln „6 Schieberegler“ / „+1.453 € Cashflow“. -->
+<style>
+svg.im-lin{position:absolute;left:0;top:0}
+.im-lab{position:absolute;top:26px;display:flex;align-items:center;gap:12px;font-size:25px;font-weight:600;letter-spacing:-.015em;color:var(--tinte)}
+.im-lab .no{flex:none;width:40px;height:40px;border-radius:50%;background:#8E8E93;color:#fff;display:grid;place-items:center;font-size:20px;font-weight:600}
+.im-lab.gr .no{background:var(--gruen-lauf)}
+.im-xl{position:absolute;left:20px;top:92px;width:300px;border-radius:16px;overflow:hidden;border:1px solid var(--haar);background:#fff;box-shadow:var(--schatten)}
+.im-xl .kopf{height:28px;background:#ECEDF0;display:flex;align-items:center;padding:0 12px;gap:6px}
+.im-xl .kopf i{width:9px;height:9px;border-radius:50%;display:block;background:#C9CDD3}
+.im-xl table{border-collapse:collapse;width:100%;font-size:17px;font-weight:500;color:var(--tinte-2)}
+.im-xl td{border:1px solid #E5E7EB;height:36px;padding:0 8px;text-align:right;white-space:nowrap}
+.im-xl tr:first-child td{background:#F1F3F5;color:#9AA0A9;text-align:center;font-weight:600}
+.im-xl td:first-child{background:#F1F3F5;color:#9AA0A9;text-align:center;width:30px;font-weight:600}
+.im-xl td.l{text-align:left}
+.im-cap{position:absolute;left:20px;top:396px;width:300px;font-size:19px;font-weight:500;line-height:1.32;color:var(--tinte-2)}
+.im-tile{left:344px;width:336px;height:98px;padding:0 18px;display:flex;align-items:center;gap:16px;border-radius:20px}
+.im-tile .i{flex:none;width:52px;height:52px;border-radius:14px;background:#EEF0F3;display:grid;place-items:center}
+.im-tile .fl-t{font-size:22px}.im-tile .fl-s{font-size:17px;margin-top:3px}
+.im-robo{left:708px;top:150px}
+/* Klick 2: der Roboter arbeitet, solange das Tool entsteht */
+body[data-s="2"] .im-robo svg{animation:im-werk .55s ease-in-out 6}
+@keyframes im-werk{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg) translateY(-4px)}75%{transform:rotate(5deg) translateY(-4px)}}
+.im-denkt{position:absolute;left:688px;top:268px;font-size:16px;padding:6px 12px;opacity:0}
+.im-denkt.an{animation:fl-schimmer 1.8s linear infinite,im-arbeit 3.6s ease both}
+@keyframes im-arbeit{0%{opacity:0}8%,86%{opacity:1}100%{opacity:0}}
+.im-win{left:824px;top:40px;width:956px;background:#fff}
+.im-win .kopf{height:34px;background:#ECEDF0;display:flex;align-items:center;padding:0 14px;gap:7px;position:relative;z-index:3}
+.im-win .kopf i{width:11px;height:11px;border-radius:50%;display:block;background:#C9CDD3}
+/* Das Tool baut sich von oben nach unten auf: eine weiße Decke fährt nach unten weg, grüne Baukante */
+.im-decke{position:absolute;left:0;right:0;top:34px;bottom:0;background:#fff;border-top:3px solid #2BB869;z-index:2;transform-origin:50% 100%;transition:transform 1.9s cubic-bezier(.45,0,.3,1) .85s}
+.im-win.an .im-decke{transform:scaleY(0)}
+body.statisch .im-decke{transition:none}
+/* Eigenes Knopf-Etikett im leeren Feld der linken Tool-Spalte */
+.im-knopf{position:absolute;left:42px;top:592px;height:44px;padding:0 20px;border-radius:10px;background:#111;color:#fff;font-size:17px;font-weight:600;letter-spacing:-.005em;display:flex;align-items:center;white-space:nowrap;z-index:1}
+.im-knopf.an{animation:im-druck .55s ease 1.2s both}
+@keyframes im-druck{0%{transform:none;box-shadow:none;background:#111}45%{transform:scale(.9);background:#14713B;box-shadow:0 0 0 4px rgb(43 184 105/.4)}100%{transform:none;background:#111;box-shadow:0 0 0 4px rgb(43 184 105/.4)}}
+.im-zeiger{width:30px;height:34px;z-index:9}
+/* PDF-Blatt fährt aus dem Knopf heraus an seinen Platz */
+.im-pdf{position:absolute;left:500px;top:470px;width:150px;height:188px;z-index:7;opacity:0;pointer-events:none;filter:drop-shadow(0 14px 22px rgb(0 0 0/.16))}
+.im-pdf.an{animation:im-blatt 1.3s cubic-bezier(.4,0,.2,1) 1.65s both}
+@keyframes im-blatt{0%{opacity:0;transform:translate(377px,90px) scale(.15)}12%{opacity:1}100%{opacity:1;transform:none}}
+.im-merk{position:absolute;left:20px;top:522px;width:440px;height:84px;border-radius:20px;background:rgb(31 157 85/.1);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:600;letter-spacing:-.015em;color:#14713B;line-height:1.2}
+</style></head><body>
+
+<svg class="im-lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="g" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#9AA0A9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <path data-schritt="1" data-art="still" d="M324 254 L 338 254" stroke="#9AA0A9" stroke-width="3" stroke-linecap="round" fill="none" marker-end="url(#g)"/>
+ <g data-schritt="1" data-art="still" class="fl-linie strich" style="--i:6"><path d="M684 141 C 720 141, 700 205, 716 205"/><path d="M684 249 L 704 249"/><path d="M684 357 C 720 357, 700 290, 716 300"/></g>
+ <path data-schritt="2" data-art="zeichnen" pathLength="1" class="fl-linie" d="M792 216 L 816 216" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="zeichnen" pathLength="1" class="fl-linie" d="M816 654 C 760 654, 740 580, 668 568" marker-end="url(#h)" style="transition-delay:1.9s"/>
+</svg>
+
+<!-- Steht beim Öffnen: so war es vorher -->
+<div class="im-lab" style="left:20px"><span class="no">1</span>Vorher: Excel</div>
+<div class="im-xl"><div class="kopf"><i></i><i></i><i></i></div>
+<table>
+<tr><td></td><td>A</td><td>B</td><td>C</td></tr>
+<tr><td>1</td><td class="l">Kaufpreis</td><td>565000</td><td></td></tr>
+<tr><td>2</td><td class="l">Auslastung</td><td>0,8</td><td></td></tr>
+<tr><td>3</td><td class="l">Preis/Nacht</td><td>275</td><td></td></tr>
+<tr><td>4</td><td class="l">Mgmt Fee</td><td>0,2</td><td>?</td></tr>
+<tr><td>5</td><td class="l">Zins</td><td>4,1 %</td><td></td></tr>
+<tr><td>6</td><td class="l">Cashflow</td><td>=B3*365*…</td><td></td></tr>
+</table></div>
+<div class="im-cap">Im Kundengespräch wurden Zahlen in Tabellen gezeigt</div>
+
+<!-- Klick 1: das bekommt die KI, die drei Eingaben laufen zum Roboter -->
+<div class="im-lab gr" style="left:344px" data-schritt="1" data-art="still"><span class="no">2</span>Das bekommt die KI</div>
+<div class="fl-karte im-tile fl-fokus" style="top:92px;--i:1" data-schritt="1" data-art="links" data-bis="2"><div class="i"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#424245" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v4"/></svg></div>
+ <div><div class="fl-t">Sprachnachricht</div><div class="fl-s">Wünsche ans Tool eingesprochen</div></div></div>
+<div class="fl-karte im-tile fl-fokus" style="top:200px;--i:3" data-schritt="1" data-art="links" data-bis="2"><div class="i"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#424245" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div>
+ <div><div class="fl-t">Exposés als PDF</div><div class="fl-s">Bilder, Design, Tonalität</div></div></div>
+<div class="fl-karte im-tile fl-fokus" style="top:308px;--i:5" data-schritt="1" data-art="links" data-bis="2"><div class="i"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#424245" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+ <div><div class="fl-t">Compliance-Regeln</div><div class="fl-s">was versprochen werden darf</div></div></div>
+<span class="fl-robo im-robo" data-schritt="1" data-art="pop" style="--i:4"><svg width="86" height="110" viewBox="0 0 260 330"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span>
+<span class="fl-pille fl-reise" data-ab="1" style="left:680px;top:190px;--fx:-250px;--fy:-66px;--i:6">Sprachnachricht</span>
+<span class="fl-pille fl-reise" data-ab="1" style="left:680px;top:190px;--fx:-250px;--fy:42px;--i:8.5">Exposés als PDF</span>
+<span class="fl-pille fl-reise" data-ab="1" style="left:670px;top:190px;--fx:-240px;--fy:150px;--i:11">Compliance-Regeln</span>
+
+<!-- Klick 2: der Roboter arbeitet, das Tool baut sich auf -->
+<span class="fl-denkt im-denkt" data-ab="2">arbeitet</span>
+<div class="fl-fenster im-win" data-schritt="2" data-art="pop" style="--i:3"><div class="kopf"><i></i><i></i><i></i></div><img src="img/immo-lumera.jpg" alt="">
+ <div class="im-knopf" data-ab="3">Kunden-Exposé</div>
+ <div class="im-decke"></div></div>
+
+<!-- Klick 3: Mauszeiger drückt den Knopf, ein PDF-Blatt fährt aus dem Tool -->
+<svg class="im-zeiger fl-reise bleibt" data-ab="3" style="left:1012px;top:662px;--fx:280px;--fy:-250px" viewBox="0 0 30 34"><path d="M3 2 L3 26 L9.5 20.5 L14 31 L18.5 29 L14 18.8 L22.5 18.5 Z" fill="#111" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>
+<svg class="im-pdf" data-ab="3" viewBox="0 0 150 188" fill="none"><path d="M3 3h102l42 42v140H3z" fill="#fff" stroke="#2B3445" stroke-width="3.5" stroke-linejoin="round"/><path d="M105 3v42h42" fill="#F1F3F5" stroke="#2B3445" stroke-width="3.5" stroke-linejoin="round"/><rect x="20" y="24" width="68" height="46" rx="6" fill="#E7E2D4"/><path d="M26 64l16-18 12 12 9-8 19 14z" fill="#A67C2A"/><path d="M20 88h110M20 104h110M20 120h78" stroke="#C9CDD3" stroke-width="5" stroke-linecap="round"/><rect x="20" y="140" width="62" height="30" rx="7" fill="#D64545"/><text x="51" y="162" text-anchor="middle" font-weight="600" font-size="19" fill="#fff">PDF</text></svg>
+<div class="im-merk" data-schritt="3" data-art="pop" style="--i:19">Kunden-PDF auf Knopfdruck</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

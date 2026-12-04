@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Automatisierte Kundenberatung dank KI-Mitarbeiter, 5 Klicks, der Prozess in Einzelschritten.
+     Start: Anwendungsfall „Welches Teleskop passt zu mir?“ mit dem Quiz · Klick 1 Formular füllt sich (Freitext tippt, Mail-Adresse, Knopf drückt sich)
+     · 2 Anfrage fährt zum KI-Mitarbeiter, er liest sein Regelwerk · 3 persönliche Mail, Jupiter-Stelle markiert, nur lieferbare Produkte
+     · 4 Rückfragen hin und her (Blasen mit Balken, keine erfundenen Sätze) · 5 Ergebnis: 620 Beratungen in 4 Sprachen, Klickrate 27 % gegen 2 %.
+     Texte und Zahlen aus f-kaufberatung.html und f-sprachen.html. Mail-Text gekürzt aus einer echten Beratungs-Antwort
+     (Firma-Wissen\projekte\sterngucker\beratung-antworten\2026-11-19-…html), Name und Adresse durch Beispiel ersetzt.
+     Formular und Knopf sind Ausschnitte aus dem Quiz-Screenshot (img/beratung-formular.png, img/beratung-knopf.png). -->
+<style>
+svg.lin{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.fl-schild{font-size:16px}.fl-denkt{font-size:16px}
+/* Prozessleiste: blass, aktiver Schritt leuchtet, erledigte bekommen einen Haken */
+.ls{position:absolute;left:24px;top:8px;width:1752px;height:52px;display:flex;gap:12px}
+.lp{flex:1;display:flex;align-items:center;gap:12px;padding:0 16px;border-radius:980px;border:1.5px solid var(--haar);background:#fff;font-size:19px;font-weight:600;letter-spacing:-.01em;color:var(--tinte);white-space:nowrap;opacity:.45;transition:opacity .4s ease,background .4s ease,border-color .4s ease,box-shadow .4s ease}
+.lp .ln{flex:none;width:30px;height:30px;border-radius:50%;background:#C9CED6;color:#fff;font-size:17px;font-weight:600;display:grid;place-items:center;transition:background .4s ease}
+.lp .ln svg{display:none}
+.lp.an{opacity:1;border-color:#1F9D55;background:rgb(31 157 85/.1);box-shadow:0 0 0 5px rgb(43 184 105/.16);color:#14713B}
+.lp.an .ln{background:var(--gruen-lauf)}
+.lp.an.fertig{background:#fff;border-color:var(--haar);box-shadow:none;color:var(--tinte-2)}
+.lp.fertig .ln b{display:none}.lp.fertig .ln svg{display:block}
+body.statisch .lp,body.statisch .lp .ln{transition:none}
+/* Spalte 1: Anwendungsfall und Formular */
+.auf{position:absolute;left:24px;top:84px;width:480px;height:324px;transform-origin:0 0;transform:translateY(140px) scale(1.2);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.auf.an{transform:none}
+body.statisch .auf{transition:none}
+.auf .fl-t{font-size:27px}
+.auf .fl-fenster{left:0;top:40px;width:480px;background:#fff;padding:12px}
+.auf .fl-fenster img{border-radius:6px}
+.auf .unter{position:absolute;left:4px;top:294px;font-size:19px;font-weight:500;color:var(--tinte-2)}
+.auf .unter b{font-weight:600;color:var(--tinte)}
+.fo{left:24px;top:416px;width:480px;height:308px;background:#fff;padding:12px;overflow:visible}
+.fo>img{width:456px;border-radius:6px}
+.fo .feld{position:absolute;left:18px;width:444px;background:#fff;border-radius:6px;font-size:17px;font-weight:500;color:var(--tinte);line-height:1.35}
+.fo .f1{top:42px;height:82px;padding:9px 12px}
+.fo .f2{top:185px;height:37px;padding:0 12px;line-height:37px}
+.fo .kn{position:absolute;left:12px;top:240px;width:232px;transform-origin:50% 50%}
+.fo .kn img{width:232px;display:block}
+.fo.an .kn{animation:druck .5s 2.6s both}
+@keyframes druck{0%,100%{transform:none;filter:none}45%{transform:scale(.92);filter:brightness(.86)}}
+.fo .zeiger{position:absolute;left:196px;top:270px;opacity:0;z-index:6}
+.fo.an .zeiger{animation:tipp 1.2s 1.9s both}
+@keyframes tipp{0%{opacity:0;transform:translate(60px,40px)}45%{opacity:1;transform:none}62%{transform:scale(.86)}80%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.fo.weg,.rw.weg,.lin .weg{opacity:0!important;transition-delay:0s!important}
+.fl-daten.weg{animation:none!important;opacity:0!important}
+/* Spalte 2: KI-Mitarbeiter und Regelwerk */
+.kim{position:absolute;left:532px;top:84px;width:320px;height:250px;opacity:.38;filter:grayscale(1);transition:opacity .6s ease,filter .6s ease}
+.kim.an{opacity:1;filter:none}
+body.statisch .kim{transition:none}
+.kim .fl-t{text-align:center;font-size:24px}
+.st{position:absolute;left:532px;top:338px;width:320px;height:38px;display:flex;justify-content:center}
+.st>span{display:none}
+body[data-s="2"] .st .s2,body[data-s="3"] .st .s3,body[data-s="4"] .st .s4,body[data-s="5"] .st .s5{display:inline-flex}
+.rw{left:532px;top:416px;width:320px;height:334px;padding:22px 24px;overflow:hidden}
+.rw .kopf{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.rw p{position:relative;padding-left:22px;font-size:19px;font-weight:500;line-height:1.3;color:var(--tinte);margin-top:13px}
+.rw p::before{content:"";position:absolute;left:0;top:8px;width:9px;height:9px;border-radius:50%;background:#1F9D55}
+/* Spalte 3: die Mail */
+.ml{left:880px;top:84px;width:500px;height:666px;padding:24px 26px}
+.ml .kopf{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--haar)}
+.ml .kopf .fl-ic{width:52px;height:52px;border-radius:14px}
+.ml .kopf .fl-t{font-size:22px}.ml .kopf .fl-s{font-size:17px;margin-top:3px}
+.ml .txt p{font-size:20px;font-weight:500;line-height:1.42;color:var(--tinte);margin-top:15px}
+.ml .txt b{font-weight:600}
+.ml .hk{position:absolute;left:26px;right:26px;bottom:22px;display:flex;flex-direction:column;gap:10px;padding-top:16px;border-top:1px solid var(--haar)}
+.ml .hk div{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:#14713B;letter-spacing:-.01em}
+.ml .hk .fl-haken{width:30px;height:30px}
+/* Spalte 4: Rückfragen */
+.rf{left:1404px;top:84px;width:372px;height:666px;padding:24px 22px;background:#F5F5F7;box-shadow:none}
+.rf .bl{display:flex;align-items:flex-end;gap:10px;margin-top:28px}
+.rf .bl.r{flex-direction:row-reverse}
+.rf .wer{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--haar);display:grid;place-items:center}
+.rf .bla{width:236px;background:#fff;border:1px solid var(--haar);border-radius:20px 20px 20px 6px;padding:22px 20px;display:flex;flex-direction:column;gap:13px}
+.rf .r .bla{background:rgb(31 157 85/.12);border-color:rgb(31 157 85/.35);border-radius:20px 20px 6px 20px}
+.rf .fl-balken{height:13px;background:transparent}
+.rf .fl-balken i{width:var(--w)}
+.rf .fuss{position:absolute;left:22px;right:22px;bottom:22px;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600;color:#14713B;letter-spacing:-.01em;line-height:1.2}
+/* Klick 5: Ergebnis */
+.erg{left:24px;top:416px;width:828px;height:334px;padding:24px 30px;display:flex;gap:30px;z-index:5}
+.erg .li{width:428px}
+.erg .re{flex:1;border-left:1px solid var(--haar);padding-left:30px;position:relative}
+.erg .gz{display:flex;align-items:center;gap:16px}
+.erg .gz b{font-size:74px;font-weight:600;letter-spacing:-.04em;line-height:1;color:#1F9D55}
+.erg .gz span{font-size:21px;font-weight:600;line-height:1.22;color:#14713B;letter-spacing:-.01em}
+.erg .ut{font-size:21px;font-weight:600;letter-spacing:-.015em;color:var(--tinte);margin:14px 0 4px}
+.erg .rh{display:flex;align-items:center;gap:14px;height:40px}
+.erg .rh .sp{width:118px;font-size:19px;font-weight:600;color:var(--tinte)}
+.erg .rh .fl-balken{flex:1;height:16px}
+.erg .rh .n{width:52px;text-align:right;font-size:23px;font-weight:600;letter-spacing:-.02em;color:var(--tinte)}
+.erg .re .ut{margin:4px 0 12px}
+.erg .kl{font-size:18px;font-weight:600;color:var(--tinte);margin-top:14px}
+.erg .kr{display:flex;align-items:center;gap:14px;height:54px}
+.erg .kr .fl-balken{flex:1;height:26px}
+.erg .kr .n{width:98px;text-align:right;font-size:42px;font-weight:600;letter-spacing:-.03em;white-space:nowrap}
+.erg .stand{position:absolute;left:30px;bottom:0;font-size:16px;font-weight:500;color:var(--tinte-2)}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <path data-schritt="2" data-art="still" data-bis="5" class="fl-linie lauf" d="M508 450 C 532 450, 520 236, 604 236" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="still" class="fl-linie lauf" d="M780 236 L 870 236" marker-end="url(#h)"/>
+</svg>
+
+<!-- Prozessleiste, steht von Anfang an blass da -->
+<div class="ls">
+ <div class="lp" data-ab="1" data-bis="2" data-bis-art="fertig"><span class="ln"><b>1</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Formular ausfüllen</div>
+ <div class="lp" data-ab="2" data-bis="3" data-bis-art="fertig"><span class="ln"><b>2</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>KI-Mitarbeiter übernimmt</div>
+ <div class="lp" data-ab="3" data-bis="4" data-bis-art="fertig"><span class="ln"><b>3</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Persönliche Mail</div>
+ <div class="lp" data-ab="4" data-bis="5" data-bis-art="fertig"><span class="ln"><b>4</b><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>Rückfragen</div>
+ <div class="lp" data-ab="5"><span class="ln"><b>5</b></span>Ergebnis</div>
+</div>
+
+<!-- Start: der Anwendungsfall -->
+<div class="auf" data-ab="1">
+ <div class="fl-t">„Welches Teleskop passt zu mir?“</div>
+ <div class="fl-fenster"><img src="img/quiz-1.png" alt=""></div>
+ <div class="unter"><b>6 Fragen</b>, am Ende die Mail-Adresse</div>
+</div>
+
+<!-- Klick 1: das Formular füllt sich -->
+<div class="fl-fenster fo" data-schritt="1" data-bis="5">
+ <img src="img/beratung-formular.png" alt="">
+ <div class="feld f1"><span data-schritt="1" data-art="still" data-tippen>Mir ist besonders wichtig, dass ich den Jupiter gut sehe.</span></div>
+ <div class="feld f2"><span data-schritt="1" data-art="still" data-tippen data-warte="1850">anna.beispiel@mail.de</span></div>
+ <div class="kn"><img src="img/beratung-knopf.png" alt=""></div>
+ <svg class="zeiger" width="42" height="42" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg>
+</div>
+
+<!-- Der KI-Mitarbeiter: steht von Anfang an da, wird mit Klick 2 aktiv -->
+<div class="kim" data-ab="2">
+ <div class="fl-t">KI-Mitarbeiter</div>
+ <span class="fl-robo" style="left:85px;top:44px"><svg width="150" height="190" viewBox="0 0 260 330">
+  <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+  <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+  <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+  <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+  <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+  <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+  <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+ </svg></span>
+</div>
+<div class="st">
+ <span class="fl-denkt s2">liest sein Regelwerk</span>
+ <span class="fl-denkt s3">schreibt die Mail</span>
+ <span class="fl-denkt s4">antwortet</span>
+ <span class="fl-pille s5"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>läuft automatisch</span>
+</div>
+
+<!-- Klick 2: die Anfrage fährt zum KI-Mitarbeiter, er liest sein Regelwerk -->
+<i class="fl-daten" data-ab="2" data-bis="5" style="offset-path:path('M508 450 C 532 450, 520 236, 604 236');--i:1;--dauer:2s"></i>
+<span class="fl-pille fl-reise" data-ab="2" style="left:548px;top:218px;--fx:-470px;--fy:460px">Anfrage</span>
+<div class="fl-karte rw" data-schritt="2" data-art="pop" data-bis="5" style="--i:5">
+ <div class="kopf fl-schild gruen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Regelwerk</div>
+ <p><mark class="fl-lies" data-ab="2" style="--i:6">liest jeden Wunsch mit</mark></p>
+ <p><mark class="fl-lies" data-ab="2" style="--i:7.5">nur lieferbare Produkte</mark></p>
+ <p><mark class="fl-lies" data-ab="2" style="--i:9">kennt Lieferzeiten und Testurteile</mark></p>
+ <p><mark class="fl-lies" data-ab="2" style="--i:10.5">in der Sprache des Lesers</mark></p>
+ <i class="fl-scan" data-ab="2" style="--sw:340px;animation-delay:1s"></i>
+</div>
+
+<!-- Klick 3: die persönliche Mail -->
+<i class="fl-daten" data-ab="3" style="offset-path:path('M780 236 L 870 236');--dauer:1.2s"></i>
+<span class="fl-pille fl-reise" data-ab="3" style="left:1150px;top:372px;--fx:-950px;--fy:90px;--i:3">Jupiter</span>
+<div class="fl-karte gruen ml" data-schritt="3" data-art="pop">
+ <div class="kopf"><div class="fl-ic gruen"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><div class="fl-t">Persönliche Empfehlung per Mail</div><div class="fl-s">An: anna.beispiel@mail.de</div></div></div>
+ <div class="txt">
+  <p>Guten Tag Frau Beispiel,</p>
+  <p>der <b>Skywatcher Dobson N 200/1200 Skyliner Classic</b> ist eine sehr schöne Wahl – gerade auch für Einsteiger.</p>
+  <p>Die Ringe des Saturn sehen Sie klar und deutlich, dazu <mark class="fl-lies" data-ab="3" style="--i:6">die Wolkenbänder des Jupiter und seine vier hellen Monde</mark>.</p>
+  <p>Aktuell kostet er 479 € und ist <mark class="fl-lies" data-ab="3" style="--i:8">versandfertig in 24 Stunden</mark>.</p>
+ </div>
+ <div class="hk">
+  <div data-schritt="3" data-art="still" style="--i:11"><span class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>geht auf den Freitext ein</div>
+  <div data-schritt="3" data-art="still" style="--i:13"><span class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>nur lieferbare Produkte</div>
+ </div>
+</div>
+
+<!-- Klick 4: Rückfragen, hin und her (Balken statt erfundener Sätze) -->
+<div class="fl-karte rf" data-schritt="4">
+ <div class="fl-schild gruen">Beantwortet Rückfragen</div>
+ <div class="bl" data-schritt="4" style="--i:1"><span class="wer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B3445" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-7 8-7s7 2.5 8 7"/></svg></span>
+  <div class="bla"><div class="fl-balken grau" style="--w:100%"><i></i></div><div class="fl-balken grau" style="--w:62%"><i></i></div></div></div>
+ <div class="bl r" data-schritt="4" style="--i:5"><span class="wer"><svg width="26" height="26" viewBox="40 50 180 140"><rect x="44" y="56" width="172" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="12"/><rect x="66" y="80" width="128" height="80" rx="22" fill="#1B2233"/><circle cx="104" cy="120" r="14" fill="#5BE39A"/><circle cx="156" cy="120" r="14" fill="#5BE39A"/></svg></span>
+  <div class="bla"><div class="fl-balken" style="--w:100%"><i></i></div><div class="fl-balken" style="--w:100%"><i></i></div><div class="fl-balken" style="--w:48%"><i></i></div></div></div>
+ <div class="bl" data-schritt="4" style="--i:9"><span class="wer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2B3445" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-7 8-7s7 2.5 8 7"/></svg></span>
+  <div class="bla"><div class="fl-balken grau" style="--w:74%"><i></i></div></div></div>
+ <div class="bl r" data-schritt="4" style="--i:12"><span class="wer"><svg width="26" height="26" viewBox="40 50 180 140"><rect x="44" y="56" width="172" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="12"/><rect x="66" y="80" width="128" height="80" rx="22" fill="#1B2233"/><circle cx="104" cy="120" r="14" fill="#5BE39A"/><circle cx="156" cy="120" r="14" fill="#5BE39A"/></svg></span>
+  <div class="bla"><div class="fl-balken" style="--w:100%"><i></i></div><div class="fl-balken" style="--w:70%"><i></i></div></div></div>
+ <div class="fuss" data-schritt="4" data-art="still" style="--i:15"><span class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>hin und her, bis alles passt</div>
+</div>
+
+<!-- Klick 5: das Ergebnis -->
+<div class="fl-karte gruen erg" data-schritt="5" data-art="pop">
+ <div class="li">
+  <div class="gz"><b data-zahl="620" data-dauer="1500"></b><span>Beratungen in den<br>letzten 90 Tagen</span></div>
+  <div class="ut">in 4 Sprachen</div>
+  <div class="rh"><span class="sp">Deutsch</span><div class="fl-balken" style="--w:100%"><i></i></div><b class="n" data-zahl="486"></b></div>
+  <div class="rh"><span class="sp">Italienisch</span><div class="fl-balken" style="--w:12.6%;--i:2"><i></i></div><b class="n" data-zahl="61"></b></div>
+  <div class="rh"><span class="sp">Französisch</span><div class="fl-balken" style="--w:8.6%;--i:4"><i></i></div><b class="n" data-zahl="42"></b></div>
+  <div class="rh"><span class="sp">Englisch</span><div class="fl-balken" style="--w:6.4%;--i:6"><i></i></div><b class="n" data-zahl="31"></b></div>
+ </div>
+ <div class="re">
+  <div class="ut">Klickrate auf unsere Links</div>
+  <div class="kl">Empfehlungs-Mail</div>
+  <div class="kr"><div class="fl-balken" style="--w:100%;--i:3"><i></i></div><b class="n" style="color:#1F9D55" data-zahl="27" data-nach=" %"></b></div>
+  <div class="kl">Website</div>
+  <div class="kr"><div class="fl-balken grau" style="--w:7.4%;--i:6"><i></i></div><b class="n" style="color:var(--tinte-2)" data-zahl="2" data-nach=" %"></b></div>
+  <div class="stand">Stand 15.08.2026</div>
+ </div>
+</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

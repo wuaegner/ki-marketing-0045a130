@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<!-- Danke-Folie, bildfüllend 1920 × 1080, im Look der Titelfolie. Kein Klick.
+     Beide Porträts wie auf Folie 2 (assets/bilder/*-portrait.jpg), in der Mitte der Roboter. Eingebunden über kris/folien.html. -->
+<style>
+@font-face{font-family:"Albert Sans";src:url(../kris/assets/fonts/albert-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;cursor:default}
+body{position:relative;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Albert Sans","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(900px 640px at 50% 62%,rgb(255 255 255/.15),transparent 70%),linear-gradient(125deg,#2FBF6E 0%,#1F9D55 48%,#0F6A36 100%)}
+body::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.16) 1.2px,transparent 1.4px);background-size:34px 34px;
+ -webkit-mask-image:radial-gradient(820px 560px at 50% 62%,#000 20%,transparent 78%);mask-image:radial-gradient(820px 560px at 50% 62%,#000 20%,transparent 78%)}
+h1{position:absolute;left:0;right:0;top:96px;text-align:center;font-size:210px;font-weight:600;letter-spacing:-.045em;line-height:1;animation:auf .8s .1s both}
+.person{position:absolute;top:400px;width:360px;text-align:center;animation:auf .8s both}
+.person.flo{left:330px;animation-delay:.35s}.person.kris{left:1230px;animation-delay:.55s}
+.person .bild{width:360px;height:360px;border-radius:40px;overflow:hidden;background:#E3E5E4;border:6px solid rgb(255 255 255/.9);box-shadow:0 40px 80px -30px rgb(0 40 20/.7)}
+.person img{width:100%;height:100%;object-fit:cover;display:block}
+.person b{display:block;margin-top:26px;font-size:44px;font-weight:600;letter-spacing:-.025em;line-height:1.05}
+.person small{display:block;margin-top:8px;font-size:24px;font-weight:500;color:rgb(255 255 255/.85)}
+/* Roboter in der Mitte, winkt */
+.mitte{position:absolute;left:810px;top:430px;width:300px;height:300px;border-radius:50%;background:#fff;box-shadow:0 0 0 18px rgb(255 255 255/.16),0 40px 80px -30px rgb(0 40 20/.7);display:grid;place-items:center;animation:auf .8s .2s both}
+.mitte svg{animation:wipp 3.2s ease-in-out infinite}
+.mitte .arm{transform-origin:58px 230px;animation:wink 2.4s ease-in-out infinite}
+.mitte .auge{transform-origin:130px 120px;animation:blinz 4.5s infinite}
+svg.band{position:absolute;left:0;top:0}
+svg.band path{fill:none;stroke:rgb(255 255 255/.55);stroke-width:2.5;stroke-dasharray:2 10;stroke-linecap:round;animation:lauf 1.6s linear infinite}
+.marke{position:absolute;left:0;right:0;bottom:96px;text-align:center;font-size:26px;font-weight:600;letter-spacing:.02em;color:rgb(255 255 255/.92);animation:auf .8s .8s both}
+.marke span{display:inline-block;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.28);border-radius:980px;padding:12px 28px}
+@keyframes auf{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes wipp{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes wink{0%,100%{transform:rotate(0)}50%{transform:rotate(14deg)}}
+@keyframes blinz{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes lauf{to{stroke-dashoffset:-24}}
+</style></head><body>
+
+<h1>Danke.</h1>
+
+<svg class="band" width="1920" height="1080"><path d="M690 580 L 810 580"/><path d="M1110 580 L 1230 580"/></svg>
+
+<div class="person flo"><div class="bild"><img src="../assets/bilder/flo-portrait.jpg" alt=""></div><b>Florian Wagner</b><small>KI-Beratung</small></div>
+
+<div class="mitte">
+ <svg width="170" height="216" viewBox="0 0 260 330">
+  <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+  <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+  <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+  <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+  <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+  <g class="arm"><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/></g>
+  <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+ </svg>
+</div>
+
+<div class="person kris"><div class="bild"><img src="../assets/bilder/kris-portrait.jpg" alt=""></div><b>Kris Pribicevic</b><small>KI-Beratung</small></div>
+
+<p class="marke"><span>ApplyTheAI</span></p>
+
+<script>
+// Klicks und Tasten an die Präsentation weiterreichen (wie schritte.js), die Folie selbst hat keine Klickstufen
+document.addEventListener('click',function(){parent.postMessage({typ:'taste',key:'klick'},'*');});
+document.addEventListener('keydown',function(e){parent.postMessage({typ:'taste',key:e.key},'*');e.preventDefault();});
+addEventListener('load',function(){parent.postMessage({typ:'bereit',schritte:0,name:'f-danke.html'},'*');});
+</script>
+</body></html>

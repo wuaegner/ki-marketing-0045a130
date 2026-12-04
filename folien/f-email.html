@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- E-Mail-Triage, 3 Klicks (Stand 29.11.2026). Der Cockpit-Teil (Screenshot img/routinen-cockpit.png und die drei Routinen-Punkte) ist entfernt,
+     ebenso das Phishing-Beispiel. Texte wörtlich aus der früheren Grafik (assets/bilder/email-triage.png).
+     Start: Uhr „Jeden Morgen“ (5:59), KI-E-Mail-Agent und Firmenwissen stehen groß in der Mitte (Bühne, Maßstab 1,2).
+     Klick 1 Uhr springt auf 6:00, Routine läuft, Agent liest das Firmenwissen (Scan, Daten laufen zu ihm), neue E-Mails fliegen ein
+     · 2 Bühne rückt nach links, Bericht-Mail baut sich auf, sortiert · 3 Entwürfe, Freigabe, Senden. -->
+<style>
+svg.lin{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+/* Bühne: Uhr, Firmenwissen und Agent. Bis Klick 1 groß in der Mitte, ab Klick 2 klein am linken Rand (Platz für die Bericht-Mail) */
+.buehne{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0;transform:translate(460px,0) scale(1.2);transition:transform .6s cubic-bezier(.5,0,.2,1)}
+body[data-s="2"] .buehne,body[data-s="3"] .buehne{transform:none}
+/* basis.css setzt bei data-art="pop" die Verzögerung zurück; hier gilt die Staffel --i wieder (Bericht wartet, bis die Bühne Platz gemacht hat) */
+.post[data-schritt][data-art].an,.notiz[data-schritt][data-art].an,.eingang[data-schritt][data-art].an,svg.lin path[data-schritt][data-art].an{transition-delay:calc(var(--i,0) * .14s)}
+/* Uhr, bleibt die ganze Folie stehen */
+.uhr{left:20px;top:20px;width:390px;height:134px;padding:16px 22px}
+.uhr .fl-schild{font-size:16px}
+.uhr .zeit{position:relative;height:66px;margin-top:2px;overflow:hidden}
+.uhr .zeit b{position:absolute;left:0;top:0;font-size:60px;line-height:66px;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--tinte);transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s ease}
+.uhr .zeit b:nth-child(2){transform:translateY(66px);opacity:0;color:#14713B}
+body:not([data-s="0"]) .uhr .zeit b:nth-child(1){transform:translateY(-66px);opacity:0}
+body:not([data-s="0"]) .uhr .zeit b:nth-child(2){transform:none;opacity:1}
+.uhr .fl-denkt{position:absolute;right:18px;top:74px;font-size:16px;letter-spacing:.02em;text-transform:none;padding:6px 12px}
+.uhr{transition:box-shadow .4s ease,border-color .4s ease}
+body:not([data-s="0"]) .uhr{border-color:#1F9D55;box-shadow:0 0 0 5px rgb(43 184 105/.18),0 18px 40px -18px rgb(31 157 85/.45)}
+/* Triage: Firmenwissen → KI-E-Mail-Agent */
+.kap{position:absolute;left:20px;top:172px;font-size:16px}
+.wis{left:20px;width:310px;height:76px;padding:0 12px;display:flex;align-items:center;gap:10px;overflow:hidden}
+.wis .fl-scan{height:76px;--sw:76px}
+.wis .fl-scan.an{animation-duration:1.1s;animation-delay:calc(.3s + var(--i,0) * .32s)}
+.wis .fl-ic{width:42px;height:42px;border-radius:12px}
+.wis .fl-t{font-size:20px}.wis .fl-s{font-size:16px;margin-top:1px;white-space:nowrap}
+.aname{position:absolute;left:362px;top:490px;width:200px;text-align:center}
+.aname .fl-t{font-size:20px}.aname .fl-s{font-size:16px;margin-top:2px}
+.sichtet{position:absolute;left:478px;top:258px}
+.fl-denkt.weg{opacity:0!important;transition:opacity .15s ease!important;transition-delay:0s!important}
+.eingang{left:1240px;top:342px;width:420px;height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .35s ease,transform .45s ease}
+.eingang.weg{opacity:0!important;transform:scale(.9)!important;transition-delay:0s!important}
+.eingang .gross{font-size:76px;font-weight:600;letter-spacing:-.03em;line-height:1;color:var(--tinte)}
+.umschlag{width:54px;height:40px;border-radius:8px;background:#fff;border:1.5px solid #2B3445;display:grid;place-items:center;box-shadow:0 8px 16px -8px rgb(0 0 0/.35)}
+.umschlag.klein{width:40px;height:30px;border-radius:6px}
+/* Bericht-Mail */
+.post{position:absolute;left:568px;top:20px;width:810px;height:720px;background:#fff;border-radius:18px;border:1px solid var(--haar);box-shadow:0 1px 2px rgb(0 0 0/.05),0 24px 50px -24px rgb(0 0 0/.28);overflow:hidden;color:#1F1F1F}
+.post .kopfl{height:52px;background:#F2F6FC;display:flex;align-items:center;padding:0 20px;font-size:19px;font-weight:600}
+.post .kopfl span{margin-left:auto;display:flex;gap:18px;color:#444746;font-weight:500}
+.post .feld{height:50px;margin:0 20px;border-bottom:1px solid #E1E3E1;display:flex;align-items:center;font-size:18px;font-weight:500}
+.post .feld .an1{color:#5E5E5E;margin-right:10px}
+.post .feld .cc{margin-left:auto;color:#5E5E5E}
+.empf{display:inline-flex;align-items:center;gap:8px;border:1px solid #C4C7C5;border-radius:980px;padding:3px 12px 3px 3px;font-size:17px}
+.empf i{width:26px;height:26px;border-radius:50%;background:#1F9D55;color:#fff;font-size:16px;font-weight:600;font-style:normal;display:grid;place-items:center}
+.post .inhalt{padding:20px 26px 0;font-size:21px;font-weight:500;line-height:1.55}
+.inhalt .satz{font-weight:600;font-size:22px;margin-bottom:28px}
+.inhalt h3{font-size:23px;font-weight:600;margin:34px 0 4px}
+.inhalt ul{margin:0 0 4px 24px}
+.inhalt .grau{color:#5E5E5E}
+.post .fuss{position:absolute;left:0;right:0;bottom:0;height:72px;display:flex;align-items:center;padding:0 20px}
+.senden{position:relative;display:flex;height:44px;border-radius:22px;background:#0B57D0;color:#fff;font-weight:600;font-size:18px}
+.senden .a{padding:0 18px 0 24px;display:flex;align-items:center}
+.senden .b{border-left:1px solid #5C8FE0;width:38px;display:grid;place-items:center}
+.post .fuss .muell{margin-left:auto}
+.zeiger{position:absolute;left:96px;top:26px;opacity:0;z-index:3}
+body[data-s="3"] .zeiger{animation:tipp 1.5s 1.4s both}
+@keyframes tipp{0%{opacity:0;transform:translate(60px,50px)}40%{opacity:1;transform:none}55%{transform:scale(.86)}70%{transform:none;opacity:1}100%{opacity:1}}
+.notiz{position:absolute;background:#E7F4EC;border:1px solid #BFE3CD;border-radius:18px;padding:16px 20px;font-size:22px;font-weight:600;color:#14713B;line-height:1.25;letter-spacing:-.01em}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <path data-schritt="2" data-art="still" class="fl-linie lauf" style="--i:5" d="M538 400 L 558 400" marker-end="url(#h)"/>
+ <path data-schritt="2" data-art="zeichnen" pathLength="1" class="fl-linie" style="--i:20" d="M1428 210 L 1388 210" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="zeichnen" pathLength="1" class="fl-linie" style="--i:2" d="M1428 357 L 1388 357" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="zeichnen" pathLength="1" class="fl-linie" style="--i:6" d="M504 702 L 578 702" marker-end="url(#h)"/>
+</svg>
+
+<!-- Bühne: steht von Anfang an (Uhr, Firmenwissen, KI-E-Mail-Agent) -->
+<div class="buehne">
+<svg class="lin" width="580" height="630">
+ <g data-schritt="1" data-art="still" class="fl-linie lauf" style="--i:5">
+  <path d="M326 238 C 348 238, 348 376, 396 388"/><path d="M326 322 C 348 322, 350 388, 396 394"/><path d="M326 406 C 346 406, 350 400, 396 400"/>
+  <path d="M326 490 C 348 490, 350 414, 396 406"/><path d="M326 574 C 348 574, 348 426, 396 412"/>
+ </g>
+</svg>
+
+<!-- Uhr: steht von Anfang an auf 5:59, Klick 1 springt auf 6:00 -->
+<div class="fl-karte uhr">
+ <div class="fl-schild gruen">Jeden Morgen</div>
+ <div class="zeit"><b>5:59</b><b>6:00</b></div>
+ <span class="fl-denkt" data-schritt="1" data-art="still" style="--i:4">Routine läuft</span>
+</div>
+
+<!-- Firmenwissen → KI-E-Mail-Agent; bei Klick 1 liest er die Karten (Scan nur über die Karten) -->
+<div class="kap fl-schild">Firmenwissen</div>
+<div class="fl-karte wis" style="top:200px"><i class="fl-scan" data-ab="1" style="--i:0"></i><div class="fl-ic gruen"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12l3 3 5-6"/><rect x="3" y="3" width="18" height="18" rx="5"/></svg></div><div><div class="fl-t">Kooperationsregeln</div><div class="fl-s">ab 10.000 Follower + Fachbezug</div></div></div>
+<div class="fl-karte wis" style="top:284px"><i class="fl-scan" data-ab="1" style="--i:1"></i><div class="fl-ic gruen"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></div><div><div class="fl-t">Was weg kann</div><div class="fl-s">Newsletter, Werbung, Spam</div></div></div>
+<div class="fl-karte wis" style="top:368px"><i class="fl-scan" data-ab="1" style="--i:2"></i><div class="fl-ic gruen"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div><div class="fl-t">Tonalität</div><div class="fl-s">Sie-Form, freundlich</div></div></div>
+<div class="fl-karte wis" style="top:452px"><i class="fl-scan" data-ab="1" style="--i:3"></i><div class="fl-ic gruen"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.3-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14c2.4 0 4 1.6 4.6 4.5"/></svg></div><div><div class="fl-t">Zuständigkeiten</div><div class="fl-s">wer was entscheidet</div></div></div>
+<div class="fl-karte wis" style="top:536px"><i class="fl-scan" data-ab="1" style="--i:4"></i><div class="fl-ic gruen"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></div><div><div class="fl-t">Preise &amp; Vorlagen</div><div class="fl-s">Händlerstaffeln, Muster</div></div></div>
+
+<span class="fl-robo" style="left:392px;top:304px"><svg width="140" height="178" viewBox="0 0 260 330">
+ <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+ <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+ <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+ <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+ <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+ <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+ <text x="130" y="249" text-anchor="middle" font-weight="700" font-size="22" fill="#1F9D55">KI</text>
+ <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+ <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg></span>
+<div class="aname"><div class="fl-t">KI-E-Mail-Agent</div><div class="fl-s">sichtet jeden Morgen den Posteingang</div></div>
+<span class="fl-denkt sichtet" data-schritt="1" data-art="still" data-bis="2" style="--i:8">sichtet</span>
+
+<!-- Klick 1: Wissen fließt zum Agenten, die neuen Mails fliegen ein -->
+<i class="fl-daten" data-ab="1" style="offset-path:path('M326 238 C 348 238, 348 376, 396 388');--i:2"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M326 322 C 348 322, 350 388, 396 394');--i:3"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M326 406 C 346 406, 350 400, 396 400');--i:4"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M326 490 C 348 490, 350 414, 396 406');--i:5"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M326 574 C 348 574, 348 426, 396 412');--i:6"></i>
+<span class="fl-reise umschlag klein" data-ab="1" style="left:520px;top:384px;--fx:230px;--fy:-90px;--i:6"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+<span class="fl-reise umschlag klein" data-ab="1" style="left:520px;top:384px;--fx:320px;--fy:-20px;--i:8"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+<span class="fl-reise umschlag klein" data-ab="1" style="left:520px;top:384px;--fx:240px;--fy:50px;--i:10"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+<span class="fl-reise umschlag klein" data-ab="1" style="left:520px;top:384px;--fx:360px;--fy:-70px;--i:12"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+<span class="fl-reise umschlag klein" data-ab="1" style="left:520px;top:384px;--fx:280px;--fy:20px;--i:14"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+
+</div>
+
+<!-- Klick 1: Posteingang (außerhalb der Bühne, verschwindet mit Klick 2) -->
+<div class="fl-karte eingang" data-schritt="1" data-art="pop" data-bis="2" style="--i:3">
+ <div class="umschlag"><svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3l13 10L28 3"/></svg></div>
+ <div class="gross"><span data-zahl="82" data-dauer="1"></span></div>
+ <div class="fl-s" style="margin-top:0;font-size:24px">neue E-Mails</div>
+</div>
+
+<!-- Klick 2: die Bühne rückt nach links, der Bericht baut sich auf, die Mails werden einsortiert -->
+<div class="post" data-schritt="2" data-art="pop" style="--i:3">
+ <div class="kopfl">📥 Posteingang-Bericht 02.12.2026<span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444746" stroke-width="2" stroke-linecap="round"><path d="M5 19h14"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444746" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#444746" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></span></div>
+ <div class="feld"><span class="an1">An</span><span class="empf"><i>M</i>Marketing-Team (marketing@ihre-firma.de)</span><span class="cc">Cc &nbsp;Bcc</span></div>
+ <div class="feld">📥 Posteingang-Bericht 02.12.2026</div>
+ <div class="inhalt">
+  <div class="satz" data-schritt="2" style="--i:8"><span data-zahl="74" data-dauer="1"></span> von 82 neuen E-Mails gesichtet. 5 brauchen Sie, 31 sind erledigt.</div>
+  <div data-schritt="2" style="--i:12"><h3>Entwürfe zum Freigeben: 3 neu</h3>
+   <ul><li>Fachhändler – Staffelpreise – <span class="grau">Entwurf mit Händlerkonditionen</span></li>
+   <li>Influencer – Kooperation – <span class="grau">Absage nach Regel (unter 10.000 Follower)</span></li>
+   <li>Reklamation – Flecken auf Parkett – <span class="grau">Pflegehinweis + Rückruf-Angebot</span></li></ul></div>
+  <div data-schritt="2" style="--i:16"><h3>Braucht Sie</h3>
+   <ul><li>Messe-Anfrage DOMOTEX – <span class="grau">Standgröße entscheiden bis Freitag</span></li>
+   <li>Presseanfrage Fachmagazin – <span class="grau">Interview zur Parkettpflege?</span></li></ul></div>
+  <div data-schritt="2" style="--i:20"><h3>Weggeräumt: 31</h3>
+   <ul><li class="grau">Newsletter, Werbung, Benachrichtigungen – archiviert</li></ul></div>
+ </div>
+ <div class="fuss">
+  <div class="senden"><span class="a">Senden</span><span class="b"><svg width="14" height="14" viewBox="0 0 24 24" fill="#fff"><path d="M5 8h14l-7 9z"/></svg></span>
+   <svg class="zeiger" width="42" height="42" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div>
+  <svg class="muell" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#444746" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+ </div>
+</div>
+<span class="fl-reise umschlag klein" data-ab="2" style="left:600px;top:246px;--fx:-70px;--fy:150px;--i:5"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+<span class="fl-reise umschlag klein" data-ab="2" style="left:600px;top:397px;--fx:-70px;--fy:0px;--i:8"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+<span class="fl-reise umschlag klein" data-ab="2" style="left:600px;top:549px;--fx:-70px;--fy:-150px;--i:11"><svg width="22" height="16" viewBox="0 0 30 22" fill="none" stroke="#2B3445" stroke-width="2.4" stroke-linecap="round"><path d="M2 3l13 10L28 3"/></svg></span>
+<div class="notiz" data-schritt="2" data-art="pop" style="left:1432px;top:180px;width:348px;--i:20">Sortiert nach Ihren Regeln</div>
+
+<!-- Klick 3: Entwürfe, Freigabe (Senden) -->
+<div class="notiz" data-schritt="3" data-art="pop" style="left:1432px;top:327px;width:348px">Entwürfe liegen fertig bereit</div>
+<div class="notiz" data-schritt="3" data-art="pop" style="left:20px;top:670px;width:482px;--i:4">Sie geben nur noch frei</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

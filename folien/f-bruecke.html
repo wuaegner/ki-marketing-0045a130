@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Brückenfolie vor Kris' Teil, ohne Überschrift, 1 Klick.
+     Start: die vier Kapitel sind abgehakt, der Roboter steht groß in der Mitte, „Das war das Was.“
+     Klick 1: Röntgenblick. Der Roboter wird zum Umriss, seine Bauteile tragen die Begriffe aus Kris' Überblick
+     (kris/k-ueberblick.html: Befehl, Kontext, Skill, API, MCP, Agent). Dazu „Jetzt das Wie.“ und der Hinweis auf Kris. -->
+<style>
+/* Kapitel oben: von Anfang an abgehakt */
+.br-st{top:12px;width:400px;height:88px;padding:0 24px;display:flex;align-items:center;gap:16px;border-color:#1F9D55}
+.br-st .fl-schild{font-size:16px}
+.br-st .fl-t{font-size:24px;margin-top:3px}
+.br-st .fl-haken{margin-left:auto;width:38px;height:38px}
+.br-st .fl-haken svg{width:20px;height:20px}
+
+/* Bühne: Roboter, Umriss, Knoten und Hinweislinien in einem SVG (1800 × 760) */
+.br-robo{left:0;top:0;z-index:2}
+.br-robo svg{animation:none}
+.br-fest{transition:opacity .8s ease .1s}
+.an .br-fest{opacity:0}
+.br-schein{opacity:0;transition:opacity 1s ease .1s}
+.an .br-schein{opacity:1}
+.br-umriss{opacity:0;transition:opacity .35s ease}
+.an .br-umriss{opacity:1}
+.br-umriss .zug{fill:rgb(43 184 105/.06);stroke:#1F9D55;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1) .1s}
+.br-umriss .zug.offen{fill:none}
+.an .br-umriss .zug{stroke-dashoffset:0}
+.br-umriss .innen{fill:none;stroke:#14713B;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 6;opacity:0;transition:opacity .5s ease .6s}
+.br-umriss .innen.voll{stroke-dasharray:none}
+.an .br-umriss .innen{opacity:1}
+.br-knoten{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .3s ease,transform .45s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(.7s + var(--k,0)*.08s)}
+.an .br-knoten{opacity:1;transform:none}
+.br-weis{fill:none;stroke:#1F9D55;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0;transition:stroke-dashoffset .5s ease,opacity .15s ease;transition-delay:calc(.8s + var(--k,0)*.08s)}
+.an .br-weis{stroke-dashoffset:0;opacity:1}
+
+/* Beschriftung der Bauteile */
+.br-teil{position:absolute;width:440px;z-index:3}
+.br-teil.li{left:150px;text-align:right}
+.br-teil.re{left:1210px}
+.br-teil b{display:block;font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--tinte)}
+.br-teil span{display:block;font-size:20px;font-weight:500;line-height:1.3;color:var(--tinte-2);margin-top:2px}
+
+/* Satz unten: „Das war das Was.“ steht mittig, beim Klick schiebt sich „Jetzt das Wie.“ daneben */
+.br-satz{position:absolute;left:0;top:548px;width:1800px;display:flex;justify-content:center;align-items:center;font-size:84px;font-weight:600;letter-spacing:-.035em;line-height:1.1;color:var(--tinte);white-space:nowrap}
+.br-satz .wie{display:block;overflow:hidden;max-width:0;opacity:0;transition:max-width 1s cubic-bezier(.5,0,.2,1) .2s,opacity .6s ease .6s}
+.br-satz .wie.an{max-width:700px;opacity:1}
+.br-satz .wie i{font-style:normal;display:block;padding:0 .04em .08em .26em;background:linear-gradient(95deg,#2BB869,#14713B);-webkit-background-clip:text;background-clip:text;color:transparent}
+.br-klein{position:absolute;left:0;top:664px;width:1800px;text-align:center;font-size:28px;font-weight:500;letter-spacing:-.01em;color:var(--tinte-2)}
+
+body.statisch .br-robo *,body.statisch .br-satz .wie{transition:none!important}
+</style></head><body>
+
+<div class="fl-karte br-st" data-ab="0" style="left:61px;--i:0"><div><div class="fl-schild gruen">01</div><div class="fl-t">Mehr Sichtbarkeit</div></div><i class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+<div class="fl-karte br-st" data-ab="0" style="left:487px;--i:1"><div><div class="fl-schild gruen">02</div><div class="fl-t">Werbung und Social Media</div></div><i class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+<div class="fl-karte br-st" data-ab="0" style="left:913px;--i:2"><div><div class="fl-schild gruen">03</div><div class="fl-t">Schneller im Alltag</div></div><i class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+<div class="fl-karte br-st" data-ab="0" style="left:1339px;--i:3"><div><div class="fl-schild gruen">04</div><div class="fl-t">Das System dahinter</div></div><i class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div>
+
+<span class="fl-robo br-robo"><svg data-ab="1" width="1800" height="760" viewBox="0 0 1800 760">
+  <ellipse class="br-schein" cx="900" cy="328" rx="240" ry="200" fill="rgb(43 184 105 / .07)"/>
+  <!-- Roboter, wie er in Florians Teil gearbeitet hat -->
+  <g class="br-fest" transform="translate(731 132) scale(1.3)"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></g>
+  <!-- Röntgenblick: derselbe Roboter als Umriss, innen seine Bauteile -->
+  <g class="br-umriss" transform="translate(731 132) scale(1.3)">
+    <line class="zug offen" pathLength="1" x1="130" y1="30" x2="130" y2="56"/>
+    <circle class="zug" pathLength="1" cx="130" cy="18" r="12"/>
+    <rect class="zug" pathLength="1" x="40" y="56" width="180" height="128" rx="34"/>
+    <rect class="zug" pathLength="1" x="22" y="104" width="18" height="40" rx="8"/>
+    <rect class="zug" pathLength="1" x="220" y="104" width="18" height="40" rx="8"/>
+    <rect class="zug" pathLength="1" x="58" y="196" width="144" height="104" rx="28"/>
+    <path class="zug offen" pathLength="1" d="M58 230 Q22 214 14 180"/>
+    <circle class="zug" pathLength="1" cx="13" cy="170" r="10"/>
+    <path class="zug offen" pathLength="1" d="M202 232 Q236 248 240 284"/>
+    <rect class="innen" x="62" y="80" width="136" height="80" rx="24"/>
+    <g class="auge"><circle class="innen voll" cx="102" cy="120" r="12"/><circle class="innen voll" cx="158" cy="120" r="12"/></g>
+    <path class="innen voll" d="M112 146 Q130 156 148 146"/>
+    <rect class="innen voll" x="96" y="220" width="68" height="44" rx="8"/>
+    <path class="innen voll" d="M108 233 H152 M108 242 H146 M108 251 H138"/>
+  </g>
+  <!-- Hinweislinien vom Bauteil zur Beschriftung -->
+  <path class="br-weis" pathLength="1" style="--k:0" d="M884 155.4 H606"/>
+  <path class="br-weis" pathLength="1" style="--k:1" d="M800 288 H606"/>
+  <path class="br-weis" pathLength="1" style="--k:2" d="M738 362 L690 410 H606"/>
+  <path class="br-weis" pathLength="1" style="--k:3" d="M1014 212 L1070 190 H1194"/>
+  <path class="br-weis" pathLength="1" style="--k:4" d="M955 439 L1110 345 H1194"/>
+  <path class="br-weis" pathLength="1" style="--k:5" d="M1054 498 L1110 480 H1194"/>
+  <g class="br-knoten" style="--k:0"><circle cx="900" cy="155.4" r="15" fill="rgb(43 184 105 / .22)"/><circle cx="900" cy="155.4" r="7.5" fill="#1F9D55"/></g>
+  <g class="br-knoten" style="--k:1"><circle cx="811.6" cy="288" r="15" fill="rgb(43 184 105 / .22)"/><circle cx="811.6" cy="288" r="7.5" fill="#1F9D55"/></g>
+  <g class="br-knoten" style="--k:2"><circle cx="747.9" cy="353" r="15" fill="rgb(43 184 105 / .22)"/><circle cx="747.9" cy="353" r="7.5" fill="#1F9D55"/></g>
+  <g class="br-knoten" style="--k:3"><circle cx="1004" cy="217.8" r="15" fill="rgb(43 184 105 / .22)"/><circle cx="1004" cy="217.8" r="7.5" fill="#1F9D55"/></g>
+  <g class="br-knoten" style="--k:4"><circle cx="944.2" cy="445.3" r="15" fill="rgb(43 184 105 / .22)"/><circle cx="944.2" cy="445.3" r="7.5" fill="#1F9D55"/></g>
+  <g class="br-knoten" style="--k:5"><circle cx="1043" cy="501.2" r="15" fill="rgb(43 184 105 / .22)"/><circle cx="1043" cy="501.2" r="7.5" fill="#1F9D55"/></g>
+</svg></span>
+
+<div class="br-teil li" data-schritt="1" data-art="still" style="top:124px;--i:7"><b>Befehl</b><span>löst die Anleitung aus</span></div>
+<div class="br-teil li" data-schritt="1" data-art="still" style="top:257px;--i:7.6"><b>Kontext</b><span>das Wissen der Firma</span></div>
+<div class="br-teil li" data-schritt="1" data-art="still" style="top:379px;--i:8.2"><b>API</b><span>die Tür</span></div>
+<div class="br-teil re" data-schritt="1" data-art="still" style="top:159px;--i:8.8"><b>Agent</b><span>der Mitarbeiter, der prüft</span></div>
+<div class="br-teil re" data-schritt="1" data-art="still" style="top:314px;--i:9.4"><b>Skill</b><span>die Anleitung, Schritt für Schritt</span></div>
+<div class="br-teil re" data-schritt="1" data-art="still" style="top:449px;--i:10"><b>MCP</b><span>der Stecker</span></div>
+
+<div class="br-satz"><div>Das war das Was.</div><div class="wie" data-ab="1"><i>Jetzt das Wie.</i></div></div>
+<div class="br-klein" data-schritt="1" style="--i:8">Kris zeigt, wie eine solche Automatisierung von innen aussieht.</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

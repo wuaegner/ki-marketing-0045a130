@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Backlink-Folie, Fassung 4 (29.11.2026; seit 30.11. 8 Klicks: leichter Einstieg in drei Stufen, danach die Geschichte des KI-Agenten.
+     Texte, Zahlen und Domains wörtlich aus Fassung 2 (_sicherung-2026-11-27/f-backlinks-fassung2.html); neu nur die Zeilen aus Florians Rückmeldung.
+     Start: nur das Netz „Links = Vertrauen“, groß und mittig
+     · Klick 1 „Zwei Wege dorthin“, Weg 1 „Links kaufen“ klappt auf (ab 200 € / 2.000–4.000 €), Netz rückt nach links
+     · 2 „oder: kreativ sein, mit KI“: Roboter fährt groß von rechts herein, zwinkert zweimal und winkt
+     · 3 Florians Auftrag tippt sich ein, Roboter scannt die eigene Website · 4 er erstellt etwas Nützliches · 5 er findet Websites (Liste läuft durch)
+     · 6 er liest die Seite des Empfängers (404) und schreibt die persönliche Mail · 7 Gespräch (endet mit „eingepflegt“)
+     · 8 er prüft online, ob der Link gesetzt ist: echter Screenshot, Scan, zwei grüne Ringe, Haken „Link gesetzt · DR 77“ · 9 der Link fliegt ins Netz, Zähler 57.
+     Screenshot Klick 8 (img/backlinks-bildungsserver-link.png) vom 29.11.2026, Seite https://bildungsserver.berlin-brandenburg.de/unterrichtsmaterial-astronomie,
+     Links laut Ahrefs erstmals gesehen am 18.11.2026.
+     Ab Klick 3 oben eine einzige Fortschrittsanzeige (sechs Punkte, der aktive mit Etikett). Je Klick nur eine Station, die vorige blendet aus.
+     Alles über Klassen und CSS (body[data-s], data-schritt, data-ab, data-bis), kein eigenes JavaScript. -->
+<style>
+.kl{font-size:16px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--tinte-2)}
+.rot{color:#D64545}
+.gr{transition:opacity .4s ease}
+.gr.weg{opacity:0!important;pointer-events:none}
+body.statisch .gr{transition:none}
+/* Stationen: je Klick eine, die vorige blendet aus */
+.stn{position:absolute;left:0;top:0;width:1800px;height:760px}
+.stn.an{transition-delay:.3s}
+.stn.weg{opacity:0!important;pointer-events:none;transition-delay:0s!important}
+/* basis.css setzt bei data-art="pop" die Verzögerung zurück: Staffelung --i hier wieder einschalten */
+[data-schritt][data-art="pop"].an{transition-delay:calc(var(--i,0)*.14s)}
+
+/* Netz „Links = Vertrauen“: Start groß in der Mitte, Klick 1 und 2 kleiner links, Klick 9 wieder da */
+.netz{left:0;top:0;width:540px;height:400px;transform-origin:0 0;transform:translate(468px,60px) scale(1.6);transition:transform .9s cubic-bezier(.5,0,.2,1),opacity .45s ease}
+body[data-s="1"] .netz,body[data-s="2"] .netz{transform:translate(40px,170px) scale(1.15)}
+body[data-s="3"] .netz,body[data-s="4"] .netz,body[data-s="5"] .netz,body[data-s="6"] .netz,body[data-s="7"] .netz,body[data-s="8"] .netz{opacity:0;transform:translate(120px,120px) scale(1.3);transition:opacity .4s ease,transform 0s .45s}
+body[data-s="9"] .netz{transform:translate(120px,120px) scale(1.3);transition:opacity .45s ease .35s}
+body.statisch .netz{transition:none!important}
+.netz svg{position:absolute;left:0;top:0}
+.kn{position:absolute;width:100px;height:100px;border-radius:50%;background:#F5F5F7;border:1.5px solid var(--haar);display:grid;place-items:center;font-size:17px;font-weight:600;color:var(--tinte-3)}
+.ich{position:absolute;left:203px;top:138px;width:134px;height:134px;border-radius:50%;background:var(--gruen-lauf);color:#fff;display:grid;place-items:center;text-align:center;font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.01em;box-shadow:0 0 0 12px rgb(31 157 85/.13)}
+body[data-s="9"] .ich{animation:ichpuls 1s ease 1.75s 2}
+@keyframes ichpuls{50%{box-shadow:0 0 0 26px rgb(31 157 85/.28);transform:scale(1.07)}}
+.netz .kl{position:absolute;left:22px;top:368px}
+
+/* Klick 1 und 2: Zwei Wege */
+.zwei{position:absolute;left:712px;top:84px;font-size:50px;font-weight:600;letter-spacing:-.03em;color:var(--tinte);white-space:nowrap}
+.wno{flex:none;width:46px;height:46px;border-radius:50%;background:#1D1D1F;color:#fff;font-size:23px;font-weight:600;font-style:normal;letter-spacing:0;display:grid;place-items:center}
+.wno.g{background:var(--gruen-lauf)}
+.weg1{left:710px;top:190px;width:480px;height:420px;padding:36px 38px}
+.weg1.an{animation:auf .8s cubic-bezier(.3,0,.2,1) .2s backwards}
+@keyframes auf{from{clip-path:inset(0 0 100% 0 round 24px)}to{clip-path:inset(0 0 0 0 round 24px)}}
+body[data-s="2"] .weg1{opacity:.4}
+.wt{display:flex;align-items:center;gap:16px;font-size:38px;font-weight:600;letter-spacing:-.025em;color:var(--tinte);white-space:nowrap}
+.weg1 .kl{font-size:19px;letter-spacing:.12em;margin-top:30px}
+.weg1 .v{font-size:58px;font-weight:600;letter-spacing:-.035em;margin-top:4px;color:var(--tinte);white-space:nowrap;transform-origin:0 50%}
+.kreativ{position:absolute;left:1240px;top:226px;display:flex;align-items:center;gap:16px;font-size:36px;font-weight:600;font-style:italic;color:#1F9D55;letter-spacing:-.025em;white-space:nowrap}
+
+/* Roboter: kommt bei Klick 2 groß herein und zwinkert, wandert danach von Station zu Station */
+.rb{position:absolute;left:0;top:0;width:150px;height:190px;z-index:7;transform-origin:0 0;transform:translate(1335px,310px) scale(2.1);transition:transform 1s cubic-bezier(.5,0,.2,1)}
+body:not([data-s]) .rb,body[data-s="0"] .rb,body[data-s="1"] .rb{opacity:0}
+body.statisch .rb{transition:none}
+body[data-s="3"] .rb{transform:translate(1390px,250px) scale(1.3)}
+body[data-s="4"] .rb{transform:translate(140px,250px) scale(1.3)}
+body[data-s="5"] .rb{transform:translate(1340px,240px) scale(1.3)}
+body[data-s="6"] .rb{transform:translate(742px,290px)}
+body[data-s="7"] .rb{transform:translate(1310px,236px) scale(1.3)}
+body[data-s="8"] .rb{transform:translate(1400px,240px) scale(1.3)}
+body[data-s="9"] .rb{transform:translate(1330px,150px) scale(1.45)}
+.rbin{display:block;width:150px;height:190px;transform-origin:50% 100%}
+body[data-s="2"] .rbin{animation:herein 1s cubic-bezier(.3,.6,.3,1) both,nick 2.2s ease-in-out 1.15s}
+@keyframes herein{0%{transform:translateX(330px) rotate(12deg)}55%{transform:translateX(-24px) rotate(-7deg)}76%{transform:translateX(8px) rotate(2.5deg)}100%{transform:none}}
+@keyframes nick{0%,100%{transform:rotate(0)}6%,24%{transform:rotate(5deg)}36%,52%{transform:rotate(0)}58%,76%{transform:rotate(5deg)}88%{transform:rotate(0)}}
+.rb .fl-robo{position:relative;display:block}
+/* Zwinkern: das rechte Auge verschwindet kurz, an seiner Stelle steht ein geschlossener Lidbogen (zweimal) */
+.rb .zu{opacity:0}
+body[data-s="2"] .rb .zw{animation:zwink 2.2s linear 1.15s,fl-blinz 4.4s 4.4s infinite}
+body[data-s="2"] .rb .zu{animation:zwzu 2.2s linear 1.15s}
+@keyframes zwink{0%,100%{transform:scaleY(1);opacity:1}5%,24%{transform:scaleY(.05);opacity:0}30%,53%{transform:scaleY(1);opacity:1}58%,77%{transform:scaleY(.05);opacity:0}83%{transform:scaleY(1);opacity:1}}
+@keyframes zwzu{0%,100%{opacity:0}5%,24%{opacity:1}30%,53%{opacity:0}58%,77%{opacity:1}83%{opacity:0}}
+body[data-s="2"] .rb .arm{animation:fl-wink 1.1s ease-in-out 1.15s 2}
+body[data-s="9"] .rb .arm{animation:fl-wink 1.2s ease-in-out 1.2s 3}
+.rb .st{position:absolute;left:50%;top:200px;translate:-50% 0;white-space:nowrap;font-size:16px;opacity:0;transition:opacity .3s ease}
+body[data-s="3"] .s3,body[data-s="4"] .s4,body[data-s="5"] .s5,body[data-s="6"] .s6,body[data-s="7"] .s7,body[data-s="8"] .s8{opacity:1;transition-delay:.9s}
+body.statisch .rb .st{transition:none}
+
+/* Fortschritt ab Klick 3: sechs Punkte, der aktive trägt sein Etikett */
+.fort{position:absolute;left:0;top:6px;width:1800px;height:40px;display:flex;justify-content:center;align-items:center;gap:6px}
+.fort span{display:flex;align-items:center;height:40px;border-radius:980px;padding:0 12px;transition:background .4s ease}
+.fort i{width:13px;height:13px;border-radius:50%;background:#D5D8DD;transition:background .4s ease}
+.fort b{font-size:17px;font-weight:600;letter-spacing:-.005em;color:#14713B;white-space:nowrap;max-width:0;overflow:hidden;opacity:0;transition:max-width .5s ease,opacity .4s ease,margin .4s ease}
+.fort .an i{background:#1F9D55}
+.fort .an:not(.alt){background:rgb(31 157 85/.12)}
+.fort .an:not(.alt) b{max-width:240px;opacity:1;margin-left:10px}
+body.statisch .fort *{transition:none}
+
+/* Karten der Stationen */
+.sk{padding:20px 26px;overflow:hidden}
+.hd{display:flex;gap:14px;align-items:center;height:44px;font-size:28px;font-weight:600;letter-spacing:-.015em;color:var(--tinte);margin-bottom:12px;white-space:nowrap}
+/* Klick 3: Auftrag und Scan */
+.auftrag{left:190px;top:64px;width:1000px;height:108px;padding:16px 28px;display:flex;gap:16px;font:500 25px/38px ui-monospace,Menlo,Consolas,monospace;color:var(--tinte)}
+.auftrag *{font-family:ui-monospace,Menlo,Consolas,monospace}
+.auftrag .gt{color:#1F9D55;font-weight:600}
+/* Klick 4 */
+.bau{position:relative;overflow:hidden;border-radius:12px;border:1px solid var(--haar);height:531px;background:#F5F5F7}
+.bau img{display:block;width:100%}
+.stn.an .bau img{animation:bauen 1.7s cubic-bezier(.45,0,.3,1) .7s both}
+@keyframes bauen{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+.bau .fl-scan.an{animation-delay:.7s;animation-duration:1.7s}
+/* Klick 5 */
+.sfeld{display:flex;align-items:center;gap:12px;border:1px solid #DADCE0;border-radius:24px;height:48px;padding:0 18px;font-size:20px;font-weight:500;color:#3C4043}
+.lclip{position:absolute;left:26px;right:26px;top:142px;height:522px;overflow:hidden}
+.lrolle{transform:translateY(-58px)}
+.stn.an .lrolle{animation:rollen 1.9s cubic-bezier(.3,0,.2,1) .9s both}
+@keyframes rollen{from{transform:translateY(522px)}to{transform:translateY(-58px)}}
+.lrow{display:flex;align-items:center;gap:14px;height:58px;border-top:1px solid var(--haar);padding:0 12px;border-radius:12px}
+.lrow .d{flex:1;min-width:0;white-space:nowrap}
+.lrow .d b{font-size:22px;color:#1A0DAB;font-weight:600}
+.lrow .d small{font-size:17px;font-weight:500;color:var(--tinte-2);margin-left:14px}
+.drp{flex:none;min-width:84px;text-align:center;border-radius:9px;padding:7px 10px;font-size:18px;font-weight:600;background:#EEF0F2;color:var(--tinte-3)}
+.drp.hoch{background:#1D1D1F;color:#fff}
+.stn.an .lrow .drp{animation:pruef .35s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(1.3s + var(--n)*.14s)}
+@keyframes pruef{from{opacity:0;transform:scale(.5)}}
+.lrow.wahl{background:rgb(31 157 85/.12);box-shadow:inset 0 0 0 2.5px #1F9D55;border-top-color:transparent}
+.stn.an .lrow.wahl{animation:wahl .4s ease 2.8s both}
+@keyframes wahl{from{background:rgb(31 157 85/0);box-shadow:inset 0 0 0 0 rgb(31 157 85/0)}}
+.lclip .fl-scan.an{animation-delay:1.1s;animation-duration:1.8s}
+/* Klick 6 */
+.site{left:110px;top:180px;width:560px;height:420px;overflow:hidden}
+.urlz{height:48px;background:#F5F5F7;border-bottom:1px solid var(--haar);display:flex;align-items:center;gap:8px;padding:0 18px;font-size:16px;font-weight:600;color:var(--tinte-2)}
+.urlz i{width:11px;height:11px;border-radius:50%;background:#D5D8DD}
+.urlz span{margin-left:12px}
+.site .inh{padding:24px 30px}
+.site h3{font-size:28px;font-weight:600;letter-spacing:-.02em;color:var(--tinte);line-height:36px;margin:6px 0 14px}
+.gitter{display:grid;grid-template-columns:repeat(7,62px);gap:11px;margin-top:14px}
+.tl{position:relative;height:62px;border-radius:12px;background:#F5F5F7;border:1px solid var(--haar);display:grid;place-items:center}
+.tl b{display:none}
+.tl.kap{background:rgb(214 69 69/.1);border-color:#D64545;box-shadow:0 0 0 5px rgb(214 69 69/.18)}
+.tl.kap svg{display:none}
+.tl.kap b{display:block;font-size:19px;font-weight:600;color:#D64545}
+.stn.an .tl.kap{animation:kaputt .45s cubic-bezier(.3,1.5,.5,1) 1s both}
+@keyframes kaputt{from{background:#F5F5F7;border-color:rgb(0 0 0/.09);box-shadow:0 0 0 0 rgb(214 69 69/0);transform:scale(.8)}}
+.stn.an .tl.kap b{animation:pruef .35s 1s both}
+.site .fl-scan.an{animation-delay:.2s;animation-duration:1.3s}
+.mail{left:930px;top:180px;width:760px;height:420px;padding:24px 34px}
+.mail .hd{font-size:26px}
+.von{font-size:17px;font-weight:500;color:var(--tinte-2);margin-bottom:6px}
+.betr{font-size:25px;font-weight:600;line-height:1.3;color:var(--tinte);margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--haar)}
+.mail p{font-size:25px;font-weight:500;line-height:1.5;color:var(--tinte-3);margin-bottom:10px;min-height:75px}
+/* Klick 7 */
+.chat{left:330px;top:180px;width:900px;height:386px;padding:22px 30px}
+.bl{border:1px solid var(--haar);border-radius:18px 18px 18px 4px;padding:12px 20px;font-size:24px;font-weight:500;line-height:1.35;color:var(--tinte-3);width:640px;background:#fff;margin-bottom:12px}
+.bl small{display:block;font-size:16px;font-weight:600;color:var(--tinte-2);margin-bottom:2px}
+.bl.wir{margin-left:200px;border-radius:18px 18px 4px 18px;background:rgb(31 157 85/.1);border-color:rgb(31 157 85/.3);color:#14713B}
+.bl.wir small{color:#14713B}
+.gesetzt{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:600;color:#14713B;letter-spacing:-.015em;white-space:nowrap}
+/* Klick 8: KI prüft online, ob der Link gesetzt ist (echter Screenshot 1720 × 800, hier 1032 × 480 = Faktor 0,6) */
+.pruefhd{position:absolute;left:250px;top:62px;margin:0}
+.pruef{left:250px;top:118px;width:1032px;height:528px;background:#fff}
+.shot{position:relative;height:480px;overflow:hidden}
+.shot .fl-scan.an{animation-delay:.5s;animation-duration:1.7s}
+.pruef+.gesetzt{position:absolute;left:250px;top:670px}
+/* Klick 9: der Zähler */
+.sieg{position:absolute;left:940px;top:150px;width:800px}
+.sieg b{display:block;font-size:250px;font-weight:600;letter-spacing:-.05em;color:#1F9D55;line-height:1}
+.sieg span{display:block;font-size:58px;font-weight:600;letter-spacing:-.03em;line-height:1.1;color:var(--tinte);margin-top:22px;white-space:nowrap}
+</style></head><body>
+
+<!-- Netz „Links = Vertrauen“ -->
+<div class="fl-karte netz">
+ <svg width="540" height="400"><g class="fl-linie strich lauf">
+  <line x1="270" y1="62" x2="270" y2="205"/><line x1="96" y1="118" x2="270" y2="205"/><line x1="444" y1="118" x2="270" y2="205"/>
+  <line x1="96" y1="292" x2="270" y2="205"/><line x1="444" y1="292" x2="270" y2="205"/><line x1="270" y1="344" x2="270" y2="205"/>
+ </g></svg>
+ <i class="fl-daten" data-ab="0" style="offset-path:path('M270 112 L270 140');--i:0;--dauer:2.4s"></i>
+ <i class="fl-daten" data-ab="0" style="offset-path:path('M140 140 L206 173');--i:1;--dauer:2.4s"></i>
+ <i class="fl-daten" data-ab="0" style="offset-path:path('M400 140 L334 173');--i:2;--dauer:2.4s"></i>
+ <i class="fl-daten" data-ab="0" style="offset-path:path('M400 270 L334 237');--i:3;--dauer:2.4s"></i>
+ <i class="fl-daten" data-ab="0" style="offset-path:path('M270 294 L270 272');--i:4;--dauer:2.4s"></i>
+ <i class="fl-daten" data-ab="0" style="offset-path:path('M140 270 L206 237');--i:5;--dauer:2.4s"></i>
+ <div class="kn" style="left:220px;top:12px">Zeitung</div>
+ <div class="kn" style="left:46px;top:68px">Blog</div>
+ <div class="kn" style="left:394px;top:68px">Verein</div>
+ <div class="kn" style="left:46px;top:242px">Schule</div>
+ <div class="kn" style="left:394px;top:242px">Forum</div>
+ <div class="kn" style="left:220px;top:294px">Ratgeber</div>
+ <div class="ich">Ihre<br>Website</div>
+ <div class="kl">Links = Vertrauen</div>
+</div>
+
+<!-- Klick 1: Zwei Wege dorthin, der erste klappt auf -->
+<div class="zwei gr" data-schritt="1" data-bis="3">Zwei Wege dorthin</div>
+<div class="fl-karte weg1 gr" data-schritt="1" data-art="still" data-bis="3">
+ <div class="wt"><i class="wno">1</i>Links kaufen</div>
+ <div class="kl rot">schwache Seite</div><div class="v" data-schritt="1" data-art="pop" style="--i:6">ab 200 €</div>
+ <div class="kl rot">starke Seite</div><div class="v rot" data-schritt="1" data-art="pop" style="--i:11">2.000–4.000 €</div>
+</div>
+
+<!-- Klick 2: der zweite Weg, der Roboter kommt herein -->
+<div class="kreativ gr" data-schritt="2" data-art="links" data-bis="3"><i class="wno g">2</i>oder: kreativ sein, mit KI</div>
+
+<!-- ab Klick 3 oben: eine ruhige Fortschrittsanzeige -->
+<div class="fort" data-schritt="3" data-art="still">
+ <span data-ab="3" data-bis="4" data-bis-art="alt"><i></i><b>Überlegen</b></span>
+ <span data-ab="4" data-bis="5" data-bis-art="alt"><i></i><b>Etwas Nützliches</b></span>
+ <span data-ab="5" data-bis="6" data-bis-art="alt"><i></i><b>Websites finden</b></span>
+ <span data-ab="6" data-bis="7" data-bis-art="alt"><i></i><b>Persönliche Mail</b></span>
+ <span data-ab="7" data-bis="8" data-bis-art="alt"><i></i><b>Gespräch führen</b></span>
+ <span data-ab="8"><i></i><b>Link prüfen</b></span>
+</div>
+
+<!-- Klick 3: Florians Auftrag tippt sich ein, der Roboter scannt die eigene Website -->
+<div class="stn" data-schritt="3" data-art="still" data-bis="4">
+ <div class="fl-karte auftrag"><span class="gt">›</span><span data-schritt="3" data-art="still" data-tippen data-warte="300">Scanne meine ganze Website und überlege, was Menschen brauchen könnten, damit sie kostenlos auf uns verlinken.</span></div>
+ <div class="fl-fenster" style="left:190px;top:196px;width:1000px;height:498px"><img src="img/website-nachher-2026.jpg" alt=""><i class="fl-scan" data-ab="3" style="--sw:500px;animation-delay:2.9s"></i></div>
+ <div class="fl-ring" data-schritt="3" style="left:412px;top:202px;width:112px;height:32px;--i:36"></div>
+</div>
+
+<!-- Klick 4: Er erstellt etwas Nützliches -->
+<div class="stn" data-schritt="4" data-art="still" data-bis="5">
+ <div class="fl-karte sk" style="left:420px;top:68px;width:1174px;height:629px">
+  <div class="hd">KI erstellt etwas Nützliches<span class="fl-pille" data-schritt="4" data-art="pop" style="margin-left:auto;font-size:18px;--i:17">Linkable Asset</span></div>
+  <div class="bau"><img src="img/planetenweg-bundle.png" alt=""><i class="fl-scan" data-ab="4" style="--sw:531px"></i></div>
+ </div>
+</div>
+
+<!-- Klick 5: Er findet Websites mit hoher Autorität, die Liste läuft durch -->
+<div class="stn" data-schritt="5" data-art="still" data-bis="6">
+ <div class="fl-karte sk" style="left:330px;top:62px;width:900px;height:684px">
+  <div class="hd">KI findet Websites mit hoher Autorität</div>
+  <div class="sfeld"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-schritt="5" data-art="still" data-tippen data-warte="350">Astronomie Unterrichtsmaterial Links</span></div>
+  <div class="lclip">
+   <div class="lrolle">
+    <div class="lrow" style="--n:0"><div class="d"><b>uzh.ch</b></div><span class="drp hoch">DR 87</span></div>
+    <div class="lrow" style="--n:1"><div class="d"><b>itp.uni-frankfurt.de</b><small>Physik-FAQ · Links</small></div><span class="drp hoch">DR 84</span></div>
+    <div class="lrow" style="--n:2"><div class="d"><b>zum.de</b><small>Zentrale für Unterrichtsmedien</small></div><span class="drp hoch">DR 78</span></div>
+    <div class="lrow wahl" style="--n:3"><div class="d"><b>bildungsserver.berlin-brandenburg.de</b><small>Unterrichtsmaterial Astronomie</small></div><span class="drp hoch">DR 77</span></div>
+    <div class="lrow" style="--n:4"><div class="d"><b>wienxtra.at</b></div><span class="drp hoch">DR 71</span></div>
+    <div class="lrow" style="--n:5"><div class="d"><b>phsg.ch</b></div><span class="drp hoch">DR 66</span></div>
+    <div class="lrow" style="--n:6"><div class="d"><b>simplyscience.ch</b></div><span class="drp">DR 59</span></div>
+    <div class="lrow" style="--n:7"><div class="d"><b>nume.ch</b></div><span class="drp">DR 57</span></div>
+    <div class="lrow" style="--n:8"><div class="d"><b>darksky.ch</b></div><span class="drp">DR 49</span></div>
+    <div class="lrow" style="--n:9"><div class="d"><b>sternwarte-radebeul.de</b></div><span class="drp">DR 42</span></div>
+   </div>
+   <i class="fl-scan" data-ab="5" style="--sw:522px"></i>
+  </div>
+ </div>
+</div>
+
+<!-- Klick 6: Er geht auf die Seite des Empfängers, findet den kaputten Link und schreibt die persönliche Mail -->
+<svg width="0" height="0" style="position:absolute"><symbol id="kette" viewBox="0 0 24 24"><g fill="none" stroke="#9AA0A9" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></g></symbol></svg>
+<div class="stn" data-schritt="6" data-art="still" data-bis="7">
+ <div class="fl-karte site">
+  <div class="urlz"><i></i><i></i><i></i><span>bildungsserver.berlin-brandenburg.de</span></div>
+  <div class="inh">
+   <div class="kl">Materialseite</div>
+   <h3>Unterrichtsmaterial Astronomie</h3>
+   <div class="kl">21 externe Links</div>
+   <div class="gitter">
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl kap"><svg width="24" height="24"><use href="#kette"/></svg><b>404</b></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+    <div class="tl"><svg width="24" height="24"><use href="#kette"/></svg></div>
+   </div>
+  </div>
+  <i class="fl-scan" data-ab="6" style="--sw:420px"></i>
+ </div>
+ <span class="fl-pille fl-reise" data-ab="6" style="left:1160px;top:520px;background:#D64545;font-size:18px;--fx:-732px;--fy:-76px;--i:7">404</span>
+ <div class="fl-karte mail">
+  <div class="hd">Persönliche Mail mit Bezug auf die Seite</div>
+  <div class="von">Von: Sterngucker.de · an: Bildungsserver</div>
+  <div class="betr">Vorschlag für Ihre Linkliste: kostenlose Astronomie-Tools</div>
+  <p><span data-schritt="6" data-art="still" data-tippen data-warte="1000">„Ich habe mir Ihre Website angesehen: Ihre Materialseite führt 21 externe Links …“</span></p>
+  <p data-schritt="6" style="--i:19">„Der dort verlinkte Dienst <mark class="fl-lies" data-ab="6" style="--i:11">antwortet zurzeit mit einer Fehlerseite (404)</mark>.“</p>
+ </div>
+</div>
+
+<!-- Klick 7: Er führt das Gespräch -->
+<div class="stn" data-schritt="7" data-art="still" data-bis="8">
+ <div class="fl-karte chat">
+  <div class="hd">KI-Mitarbeiter führt das Gespräch</div>
+  <div class="bl" data-schritt="7" data-art="links" style="--i:4"><small>Antwort Bildungsserver</small>„gern kann ich Ihre Werkzeuge mit aufnehmen …“</div>
+  <div class="bl wir" data-schritt="7" style="--i:9"><small>KI-Mitarbeiter</small>drei fertige Textbausteine zum Einfügen</div>
+  <div class="bl" data-schritt="7" data-art="links" style="--i:14"><small>Antwort Bildungsserver</small>„Ich habe die Sachen entsprechend eingepflegt.“</div>
+ </div>
+</div>
+
+<!-- Klick 8: Er prüft online, ob der Link wirklich gesetzt ist. Scan nur über den Screenshot, dann zwei Ringe auf den Links, dann der Haken -->
+<div class="stn" data-schritt="8" data-art="still">
+ <div class="hd pruefhd">KI prüft: Ist der Link online?</div>
+ <div class="fl-fenster pruef">
+  <div class="urlz"><i></i><i></i><i></i><span>bildungsserver.berlin-brandenburg.de/unterrichtsmaterial-astronomie</span></div>
+  <div class="shot">
+   <img src="img/backlinks-bildungsserver-link.png" alt="">
+   <i class="fl-scan" data-ab="8" style="--sw:480px"></i>
+   <div class="fl-ring" data-schritt="8" style="left:36px;top:101px;width:219px;height:44px;--i:16"></div>
+   <div class="fl-ring" data-schritt="8" style="left:36px;top:264px;width:524px;height:44px;--i:19"></div>
+  </div>
+ </div>
+ <div class="gesetzt" data-schritt="8" data-art="pop" style="--i:23"><span class="fl-haken"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Link gesetzt · DR 77</div>
+</div>
+
+<!-- Klick 9 (Zähler „57 kostenlose Top-Backlinks“) auf Flos Wunsch am 30.11.2026 entfernt: Nach „Link gesetzt“ geht es direkt zur Wert-Folie. -->
+
+<!-- Der Roboter: handelnde Figur. Kommt bei Klick 2 herein, wandert danach je Klick weiter -->
+<div class="rb"><span class="rbin">
+ <span class="fl-robo"><svg width="150" height="190" viewBox="0 0 260 330">
+  <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+  <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+  <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/></g><g class="auge zw"><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+  <path class="zu" d="M143 124 Q158 108 173 124" stroke="#5BE39A" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+  <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+  <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+  <g class="arm"><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/></g>
+  <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+ </svg></span></span>
+ <span class="fl-denkt st s3">überlegt</span>
+ <span class="fl-denkt st s4">erstellt</span>
+ <span class="fl-denkt st s5">sucht</span>
+ <span class="fl-denkt st s6">schreibt</span>
+ <span class="fl-denkt st s7">antwortet</span>
+ <span class="fl-denkt st s8">prüft</span>
+</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

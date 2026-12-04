@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de" style="font-size:20px"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Landingpage aus Bausteinen</title>
+<link rel="stylesheet" href="../folien/basis.css"><link rel="stylesheet" href="kris.css"><link rel="stylesheet" href="look.css">
+<style>
+/* Nur diese Folie: Landingpage aus Bausteinen. Prinzip eines Landingpage-Skills, gezeigt an einer Beispielseite
+   eines anderen Kunden; es gibt dazu keinen Lauf des Skills, deshalb stehen in K keine Zahlen aus einem Lauf, sondern wie der Skill gebaut ist.
+   Phasen: L Claude liest den Text und lädt den Baustein-Katalog, W Aufbau zur Abnahme, B die Bausteine werden gefüllt (hier ohne API-Tür),
+   P ein Skript prüft den Bau, F veröffentlichen, K wie der Skill gebaut ist.
+   Seitenbilder: assets/tp/ (Aufnahme der öffentlichen Seite vom 26.11.2026, ohne Fußbereich). */
+.lp-doc { left: 260px !important; width: 330px !important; height: 396px !important; }
+.lp-doc .seite { padding: 14px 22px 0 !important; }
+.lp-doc p { margin-top: 9px; font-size: 14.5px; line-height: 1.45; color: var(--tinte-3); }
+.lp-doc p b { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--tinte-2); }
+.lp-fen { left: 614px !important; width: 866px !important; }
+.lp-raster { position: absolute; left: 18px; right: 18px; top: 58px; bottom: 14px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 1fr); gap: 12px 14px; }
+.lp-sl { position: relative; border: 1.5px dashed #B4B8C0; border-radius: 12px; background: #FBFBFC; overflow: hidden; display: grid; place-items: center; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8E8E93; }
+.lp-sl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; opacity: 0; }
+.lp-sl u { position: absolute; z-index: 2; left: 9px; top: 9px; text-decoration: none; background: #1D1D1F; color: #fff; border-radius: 980px; padding: 4px 10px; font-size: 10.5px; letter-spacing: .08em; opacity: 0; }
+.lp-sl em { position: relative; z-index: 1; font-style: normal; text-align: center; text-transform: none; letter-spacing: -.005em; font-size: 17px; font-weight: 500; color: var(--tinte); opacity: 0; }
+.lp-sl em b { display: block; margin-bottom: 5px; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--ki); }
+/* B: Karte geht (1,4 s), der Aufbau steht in den Feldern, dann füllt sich Baustein für Baustein */
+body.ph-B .lp-sl span { animation: ab-weg .3s ease 1.5s both; }
+body.ph-B .lp-sl em { animation: ab-kurz calc(var(--d) - 1.4s) linear 1.7s both; }
+body.ph-B .lp-sl { animation: lp-fest .3s ease var(--d) both; }
+body.ph-B .lp-sl img, body.ph-B .lp-sl u { animation: ab-auf .5s ease var(--d) both; }
+@keyframes lp-fest { to { border-color: transparent; } }
+.lp-gut { position: absolute; z-index: 5; left: 425px; top: 590px; opacity: 0; font-style: normal; background: #1D1D1F; color: #fff; border-radius: 980px; padding: 6px 13px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(0 0 0 / .6); --x: 425px; --y: 590px; }
+body.ph-B .lp-gut { animation: ab-raus 1.1s cubic-bezier(.5,0,.3,1) calc(var(--d) - 1s) both; }
+/* F: die Felder werden zur fertigen Seite, die langsam durchläuft */
+.lp-live { position: absolute; z-index: 3; left: 0; right: 0; top: 44px; bottom: 0; overflow: hidden; background: #fff; opacity: 0; transition: opacity .5s ease .9s; }
+.lp-live img { display: block; width: 100%; }
+body.ph-F .lp-live { opacity: 1; }
+body.ph-F .ab .lp-live img { animation: lp-lauf 22s cubic-bezier(.4,0,.6,1) 2.2s both !important; }   /* !important: kris.css kürzt in Phase F sonst jede Animation auf den Endstand */
+@keyframes lp-lauf { to { transform: translateY(calc(-100% + 668px)); } }
+</style></head>
+<body id="uc-landingpage" class="uc">
+<div class="ab" data-ph="L2 W3 B4 P5 F6" style="--tw:.1s;--tc:.1s;--te:3.2s;--lx:-1192px;--ly:20px;--lz:1.12;--fl:640px">
+    <div class="mark-box">
+      <div class="blog ganz lp-doc"><div class="leiste"><i></i><i></i><i></i><span>Text vom Marketing</span></div>
+        <div class="seite">
+          <p><b>Titel</b><span class="ab-l" style="--d:.5s">Flottenmanagement: smarte Lösungen für jede Fuhrparkgröße</span></p>
+          <p><b>Einführung</b><span class="ab-l" style="--d:.9s">Was ist Flottenmanagement? Für wen lohnt es sich?</span></p>
+          <p><b>Vorteile</b><span class="ab-l" style="--d:1.3s">Ortung in Echtzeit, Effizienz steigern, Kosten senken …</span></p>
+          <p><b>Funktionen</b><span class="ab-l" style="--d:1.7s">Fahrzeugortung, Fahrtenbuch, Navigation, mobile Verwaltung …</span></p>
+          <p><b>Fragen</b><span class="ab-l" style="--d:2.1s">Sieben häufige Fragen mit Antwort</span></p>
+        </div><i class="ab-scan"></i></div>
+      <div class="ab-ktx" style="left:260px;top:418px;width:330px;height:294px;--d:2.2s"><i class="mark-tag">Kontext</i>Bausteine
+        <small>Katalog der Website</small><ul><li style="--d:2.5s">Hero</li><li style="--d:2.6s">Text + Bild</li><li style="--d:2.7s">Icon-Boxen</li><li style="--d:2.8s">Aufklapper</li><li style="--d:2.9s">FAQ</li><li style="--d:3s">Produkte</li><li style="--d:3.1s">Formular</li><li style="--d:3.2s">Banner</li></ul>
+        <small>Regel</small><ul><li style="--d:3.4s">Das Design steht fest</li></ul></div>
+      <div class="blog ganz lp-fen"><div class="leiste"><i></i><i></i><i></i><span>https://…/flottenmanagement/</span><em class="e1">noch keine Seite</em><em class="e2 ab-hk">veröffentlicht</em></div>
+        <div class="lp-raster">
+          <div class="lp-sl" style="--d:2.6s"><span>Baustein 1</span><em><b>Hero</b>Titel, Unterzeile, zwei Knöpfe</em><img src="assets/tp/b1.jpg" alt=""><u>Hero</u></div>
+          <div class="lp-sl" style="--d:3s"><span>Baustein 2</span><em><b>Text + Bild</b>Was ist Flottenmanagement?</em><img src="assets/tp/b2.jpg" alt=""><u>Text + Bild</u></div>
+          <div class="lp-sl" style="--d:3.4s"><span>Baustein 3</span><em><b>Icon-Boxen</b>Sechs Vorteile</em><img src="assets/tp/b3.jpg" alt=""><u>Icon-Boxen</u></div>
+          <div class="lp-sl" style="--d:3.8s"><span>Baustein 4</span><em><b>Text + Bild</b>Für wen lohnt es sich?</em><img src="assets/tp/b4.jpg" alt=""><u>Text + Bild</u></div>
+          <div class="lp-sl" style="--d:4.2s"><span>Baustein 5</span><em><b>8 × Text + Bild</b>Acht Funktionen</em><img src="assets/tp/b5.jpg" alt=""><u>8 × Text + Bild</u></div>
+          <div class="lp-sl" style="--d:4.6s"><span>Baustein 6</span><em><b>Produkte</b>Drei Empfehlungen</em><img src="assets/tp/b6.jpg" alt=""><u>Produkte</u></div>
+          <div class="lp-sl" style="--d:5s"><span>Baustein 7</span><em><b>FAQ</b>Sieben Fragen</em><img src="assets/tp/b7.jpg" alt=""><u>FAQ</u></div>
+          <div class="lp-sl" style="--d:5.4s"><span>Baustein 8</span><em><b>Formular</b>Beratung anfordern</em><img src="assets/tp/b8.jpg" alt=""><u>Formular</u></div>
+        </div>
+        <div class="lp-live"><img src="assets/tp/seite.jpg" alt="Die fertige Landingpage"></div>
+      </div>
+      <div class="mark-h frei" style="left:0;top:200px;text-align:right;--d:.6s"><i class="mark-tag">Ausgangsmaterial</i><br>Nur der Text<small>kein Layout, kein Code</small></div>
+      <div class="mark-h frei mark-f" style="left:1512px;top:200px;--d:.9s"><i class="mark-tag">Fehlt</i><br>Die Landingpage<small>im Design der Website. Ohne Agentur, ohne Entwickler.</small></div>
+      <svg width="1740" height="730" fill="none" style="--d:1.1s"><defs><marker id="hf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#FF9F0A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="hg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#1F9D55" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g stroke-width="2.5" stroke-linecap="round"><path d="M236 200 L254 200" stroke="#1F9D55" marker-end="url(#hg)"/><path d="M1504 200 L1486 200" stroke="#FF9F0A" marker-end="url(#hf)"/></g></svg>
+      <div class="ab-status" data-schritt="2" data-art="still"><span class="ab-t12"><i class="mark-tag t1">Skill läuft</i><i class="mark-tag ta">Wartet auf Auswahl</i><i class="mark-tag t2">Wartet auf Freigabe</i></span><i class="mark-tag t3 ab-hk">Veröffentlicht</i><br>/landingpage-erstellen<small>Flottenmanagement</small></div>
+      <ol class="ab-liste" data-schritt="2" data-art="still">
+        <li class="pa" style="--d:.3s;--l:3.2s"><i class="ab-st" style="--d:.3s"></i><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><b>liest den Text</b><small>und kennt die Bausteine</small></li>
+        <li class="p2"><i class="ab-st"></i><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><b>schlägt den Aufbau vor</b><small>Ein Mensch nimmt ihn ab.</small></li>
+        <li class="pb" style="--d:1.6s;--l:4.2s"><i class="ab-st" style="--d:1.6s"></i><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><b>füllt die Bausteine</b><small>Das Design steht fest.</small></li>
+        <li class="pp" style="--d:.1s;--l:3s"><i class="ab-st" style="--d:.1s"></i><span class="logo grau">Skript</span><b>prüft den Bau</b><small>ohne KI</small></li>
+        <li class="frei"><i class="ab-st"></i><span class="mensch">Mensch</span><b>veröffentlicht</b></li>
+      </ol>
+      <i class="lp-gut" style="--tx:836px;--ty:134px;--d:2.6s">Baustein</i><i class="lp-gut" style="--tx:1258px;--ty:134px;--d:3s">Baustein</i><i class="lp-gut" style="--tx:836px;--ty:297px;--d:3.4s">Baustein</i><i class="lp-gut" style="--tx:1258px;--ty:297px;--d:3.8s">Baustein</i><i class="lp-gut" style="--tx:836px;--ty:460px;--d:4.2s">Baustein</i><i class="lp-gut" style="--tx:1258px;--ty:460px;--d:4.6s">Baustein</i><i class="lp-gut" style="--tx:836px;--ty:623px;--d:5s">Baustein</i><i class="lp-gut" style="--tx:1258px;--ty:623px;--d:5.4s">Baustein</i>
+      <div class="ab-pop"><div class="ab-karte">
+        <p class="ab-pk"><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span>schlägt den Aufbau vor<i class="mark-tag">Wartet auf Auswahl</i></p>
+        <ol>
+          <li style="--d:.15s"><i></i><div><small>Oben</small>Hero, Einführung, sechs Vorteile</div></li>
+          <li style="--d:.35s"><i></i><div><small>Mitte</small>Acht Funktionen, jede mit Bild</div></li>
+          <li style="--d:.55s"><i></i><div><small>Unten</small>Produkte, sieben Fragen, Formular</div></li>
+          <li style="--d:.75s"><i></i><div><small>Dazu</small>Seitentitel und Beschreibung für Google</div></li>
+        </ol>
+        <p class="ab-pf"><span class="mensch">Ein Mensch nimmt ab</span><span class="ab-knopf">Aufbau abnehmen</span></p>
+      </div></div>
+      <div class="ab-chk"><div class="ab-karte">
+        <p class="ab-pk"><span class="logo grau">Skript</span>prüft die Seite, ohne KI<i class="mark-tag">Wartet auf Freigabe</i></p>
+        <ol>
+          <li style="--d:.4s;--l:1.6s"><i></i><div><small>Bau</small>Baut die Seite fehlerfrei?</div><em>ja</em></li>
+          <li style="--d:.7s;--l:1.8s"><i></i><div><small>Adresse</small>Ist die Seite verlinkt und erreichbar?</div><em>ja</em></li>
+          <li style="--d:1s;--l:2s"><i></i><div><small>Vorschau</small>Liegt die Vorschau im Browser bereit?</div><em>ja</em></li>
+        </ol>
+        <p class="ab-pf"><span class="mensch">Ein Mensch sieht die Vorschau an</span><span class="ab-knopf">Veröffentlichen</span></p>
+      </div></div>
+      <div class="ab-ok" data-schritt="6" style="--i:21"><p><i></i><b>Erledigt.</b>Die Seite steht im Netz, im Design der Website.</p></div>
+    </div>
+    <div class="ab-pr"><div class="ab-feld">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="ab-teil ab-cmd"><span class="ab-t" data-schritt="1" data-tippen data-warte="550">/landingpage-erstellen</span><small><b>Slash-Befehl</b>startet den Skill</small></span>
+      <span class="ab-teil"><span class="ab-t" data-schritt="1" data-tippen data-warte="1050">Flottenmanagement, Text anbei</span><i class="caret"></i><small><b>Prompt</b>das Thema und der Text</small></span>
+      <span class="ab-senden"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg></span>
+    </div></div>
+  </div>
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

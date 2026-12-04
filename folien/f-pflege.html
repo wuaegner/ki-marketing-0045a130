@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Pflege-Folie „Autonome Produktempfehlungen: Der KI-Content-Manager hält die Website aktuell“, 3 Klicks
+     (Fassung 3, 29.11.2026: Die Preis-Szene entfällt, es geht nur noch um die Produktempfehlung.
+     Die Fassung davor liegt als Sicherung in f-pflege-fassung-2026-11-29b.html.)
+     Start: nur die Website, groß in der Mitte. Die Empfehlungs-Box (bisheriges Produkt, unkenntlich) ist grün markiert,
+            Etikett „Produktempfehlung“, darunter „in Echtzeit, basierend auf Daten“. Kein Roboter.
+     Klick 1: Die Website rückt nach links, der KI-Content-Manager erscheint. Daten laufen von den Datenquellen zu ihm,
+              Scan über die Datenquellen, Aufgabe 1 „Daten auswerten“ mit Zusatz „täglich“ (Ladering 3,4 s, dann Haken).
+     Klick 2: Aufgabe 2 „Beliebtestes Produkt erkennen“ (Ladering, Haken, Schild „Aktuell beliebt“),
+              danach im selben Klick die Regeln-Karte: zwei Zeilen nacheinander (je Ladering 2,4 s, dann Haken).
+     Klick 3: Aufgabe 3 „Empfehlung austauschen“: Die Box auf der Website tauscht ihr Produkt. Danach im selben Klick
+              „Performance wird gemessen“, Zusatz „Klicks im Vergleich zum Vorgänger“: zwei gleich hohe, neutrale Balken
+              „vorher“ / „neu“ ohne Zahlen. Es wird gemessen, ein Ergebnis wird nicht behauptet (deshalb kein Haken).
+     Ladering und Haken sind Kris' Baustein nachgebaut (kris/kris.css, .ab-st und .ab-chk li > i, Keyframes ab-dreh/ab-da/ab-haken).
+     Die Animationen laufen nur an Elementen mit der Klasse .jetzt (Skript am Ende: data-ab = aktueller Klick, nur beim Vorwärtsklicken).
+     Ohne .jetzt gilt der Endstand über .an, deshalb setzt Rückwärtsblättern sauber zurück und nichts dreht ein zweites Mal. -->
+<style>
+:root{--ki:#2D6CF0;--ki-rgb:45 108 240;--l:3.4s}
+svg.lin{position:absolute;left:0;top:0;pointer-events:none}
+.kl{font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinte-2)}
+.kl.g{color:#14713B}
+
+/* Aufgabe mit Ladering und Haken, wie bei Kris: leerer Kreis, Ring dreht (--d Start, --l Dauer), dann springt der Haken auf */
+.tk{opacity:.34}
+.tk.an{opacity:1}
+.st{flex:none;position:relative;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid #C4C7CC;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:600;color:var(--tinte-2)}
+.st::before{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:2.5px solid rgb(var(--ki-rgb)/.22);border-top-color:var(--ki);opacity:0}
+.st::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;opacity:0;transform:scale(.5);background:var(--ki) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-8.5' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.tk.an .st::after{opacity:1;transform:none}
+.tk.jetzt{animation:p-wach .4s ease var(--d) both}
+.tk.jetzt .st::before{animation:p-dreh .8s linear infinite,p-da var(--l) linear var(--d)}
+.tk.jetzt .st::after{animation:p-haken .35s cubic-bezier(.3,1.6,.5,1) calc(var(--d) + var(--l)) both}
+@keyframes p-wach{from{opacity:.34}to{opacity:1}}
+@keyframes p-dreh{to{transform:rotate(360deg)}}
+@keyframes p-da{0%,100%{opacity:1}}
+@keyframes p-haken{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+/* Bausteine aus flo-look.css laufen hier nur in ihrem eigenen Klick */
+.fl-scan.an:not(.jetzt),.fl-reise.an:not(.jetzt),.fl-daten.rg:not(.jetzt){animation:none}
+.fl-daten.rg.jetzt{animation-iteration-count:3}
+/* basis.css setzt bei data-art="pop" die Verzögerung zurück; hier soll die Staffelung --i auch dafür gelten */
+[data-schritt][data-art="pop"][style].an{transition-delay:calc(var(--i,0)*.14s)}
+
+/* Website: steht beim Start in der Mitte und rückt mit Klick 1 nach links (Platz für den KI-Content-Manager) */
+.web{position:absolute;left:0;top:0;width:0;height:0;transform:translate(356px,62px);transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.web.an{transform:none}
+body.statisch .web{transition:none}
+.shotB{left:24px;top:16px;width:1040px;background:#fff}
+.leiste{height:36px;background:#F1F2F4;border-bottom:1px solid var(--haar);display:flex;align-items:center;gap:8px;padding:0 14px}
+.leiste i{width:11px;height:11px;border-radius:50%;background:#D5D8DD}
+.leiste span{margin-left:12px;flex:1;height:24px;border-radius:7px;background:#fff;border:1px solid var(--haar);font-size:16px;font-weight:500;color:var(--tinte-2);display:flex;align-items:center;padding:0 10px}
+/* Empfehlungs-Box: die bisherige Empfehlung (unkenntlich, grau) fährt nach links hinaus, die neue von rechts herein */
+.bxw{position:absolute;left:759px;top:190px;width:252px;height:388px;background:#F3F5F9;overflow:hidden}
+.bxw img{position:absolute;left:0;top:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.5,0,.2,1)}
+.bxw .bisher{filter:grayscale(1) blur(7px);opacity:.4}
+.bxw .neu{transform:translateX(104%)}
+.bxw.an .bisher{transform:translateX(-104%)}
+.bxw.an .neu{transform:none}
+.bxw.jetzt img{transition-delay:1.5s}
+body.statisch .bxw img{transition:none}
+.ringB{left:778px;top:201px;width:264px;height:394px}
+/* Etikett an der Markierung, sitzt in der freien Kopfzeile der Website */
+.etk{position:absolute;left:778px;top:62px;width:264px;height:66px;z-index:5;background:#fff;border:2px solid #1F9D55;border-radius:16px;box-shadow:0 14px 30px -16px rgb(31 157 85/.5);display:flex;flex-direction:column;justify-content:center;text-align:center}
+.etk b{font-size:20px;font-weight:600;letter-spacing:-.01em;color:#14713B;line-height:1.2}
+.etk span{font-size:16px;font-weight:500;color:var(--tinte-2);line-height:1.3}
+.etk::after{content:"";position:absolute;left:170px;top:100%;margin:2px 0 0 -2px;width:4px;height:66px;border-radius:2px;background:#2BB869}
+
+/* Rechts: KI-Content-Manager, Datenquellen, Regeln */
+.dq{left:1380px;width:396px;padding:14px 18px;display:flex;gap:16px;align-items:center}
+.dq .i{flex:none;width:44px;height:44px;border-radius:12px;background:rgb(31 157 85/.1);display:grid;place-items:center}
+.dq .fl-t{font-size:23px}
+.clip{position:absolute;left:1380px;top:44px;width:396px;height:228px;overflow:hidden;border-radius:24px;pointer-events:none}
+.clip .fl-scan.an{animation-delay:1.7s}
+.rg-k{left:1380px;top:316px;width:396px;padding:6px 22px}
+.rz{display:flex;align-items:center;gap:16px;font-size:21px;font-weight:500;letter-spacing:-.01em;color:var(--tinte);padding:13px 0;--l:2.4s}
+.rz + .rz{border-top:1px solid rgb(0 0 0/.07)}
+.rl{position:absolute;left:1080px;top:286px;width:240px;text-align:center}
+.rl .fl-t{font-size:23px}
+.erk{left:1084px;top:334px;width:232px;padding:12px 10px;text-align:center}
+.erk .fl-t{font-size:21px;margin-top:3px}
+
+/* Klick 3, nach dem Tausch: Performance wird gemessen. Zwei gleich hohe, neutrale Balken, kein Ergebnis. */
+.pm{left:1084px;top:474px;width:692px;padding:18px 26px;display:flex;align-items:center;gap:20px}
+.pm .i{flex:none;width:56px;height:56px;border-radius:14px;background:rgb(31 157 85/.1);display:grid;place-items:center}
+.pm .i svg{animation:p-lupe 2.8s ease-in-out infinite}
+@keyframes p-lupe{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}}
+.pm .fl-s{font-size:19px;margin-top:4px}
+.mb{margin-left:auto;display:flex;gap:22px;align-items:flex-end;padding:0 6px}
+.mb div{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:17px;font-weight:500;color:var(--tinte-2)}
+.mb i{display:block;position:relative;overflow:hidden;width:58px;height:54px;border-radius:9px 9px 3px 3px;background:#D9DCE1}
+.mb i::after{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(to top,rgb(255 255 255/0),rgb(255 255 255/.8),rgb(255 255 255/0));animation:p-mess 1.8s linear infinite}
+@keyframes p-mess{from{transform:translateY(100%)}to{transform:translateY(-100%)}}
+
+/* Ablauf unten: Pillen wie Kris' Stationen, vorn der Status (Nummer, Ladering, Haken) */
+.ablauf{position:absolute;left:24px;top:652px;width:1752px;display:flex;align-items:center;justify-content:center;gap:18px}
+.ab{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--haar);border-radius:980px;box-shadow:var(--schatten);padding:11px 26px 11px 12px;font-size:23px;font-weight:600;letter-spacing:-.01em;color:var(--tinte)}
+.ab.jetzt{animation:p-wach .4s ease var(--d) both,p-dran var(--l) linear var(--d)}
+@keyframes p-dran{0%,100%{border-color:rgb(var(--ki-rgb)/.55);box-shadow:0 0 0 6px rgb(var(--ki-rgb)/.1)}}
+.ab small{font-size:16px;font-weight:600;letter-spacing:0;color:#14713B;background:rgb(31 157 85/.12);border-radius:980px;padding:4px 12px;margin-left:2px}
+.pf{font-size:22px;font-weight:500;color:var(--tinte-2);opacity:.5}
+</style></head><body>
+
+<!-- ================= Website mit markierter Empfehlungs-Box (Start: Mitte, ab Klick 1: links) ================= -->
+<div class="web" data-ab="1">
+ <div class="fl-fenster shotB">
+  <div class="leiste"><i></i><i></i><i></i><span>sterngucker.de/teleskop-kaufen/teleskop-fuer-einsteiger/</span></div>
+  <img src="img/pflege-einsteiger.jpg" alt="">
+  <!-- Box „Aktuell beliebt“: bisherige Empfehlung steht unkenntlich da, bei Klick 3 fährt sie hinaus und die neue herein -->
+  <div class="bxw" data-ab="3"><img class="bisher" src="img/pflege-box-beliebt.jpg" alt=""><img class="neu" src="img/pflege-box-beliebt.jpg" alt=""></div>
+ </div>
+ <div class="fl-ring ringB an"></div>
+ <div class="etk"><b>Produktempfehlung</b><span>in Echtzeit, basierend auf Daten</span></div>
+</div>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <g data-schritt="1" data-art="still" class="fl-linie strich lauf" style="--i:8">
+  <path d="M1376 80 C 1320 80, 1330 140, 1282 148"/>
+  <path d="M1376 158 C 1330 158, 1320 164, 1282 164"/>
+  <path d="M1376 236 C 1330 236, 1330 188, 1282 180"/>
+ </g>
+ <path data-schritt="2" data-art="still" class="fl-linie strich lauf" style="--i:33" d="M1376 378 C 1340 378, 1345 215, 1282 204"/>
+ <path data-schritt="3" data-art="zeichnen" pathLength="1" class="fl-linie" style="stroke-width:5" d="M1130 200 C 1104 206, 1082 240, 1056 286" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="still" class="fl-linie strich lauf" style="--i:30" d="M1048 533 L1082 533"/>
+</svg>
+<!-- Klick 1: Daten laufen von den Datenquellen zum KI-Content-Manager -->
+<i class="fl-daten" data-ab="1" style="offset-path:path('M1376 80 C 1320 80, 1330 140, 1282 148');--i:3"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M1376 158 C 1330 158, 1320 164, 1282 164');--i:4"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M1376 236 C 1330 236, 1330 188, 1282 180');--i:5"></i>
+<!-- Klick 2: der Abgleich läuft auf der Regel-Linie, solange die zwei Zeilen geprüft werden -->
+<i class="fl-daten rg" data-ab="2" style="offset-path:path('M1282 204 C 1345 215, 1340 378, 1376 378');--i:11"></i>
+
+<div class="kl" data-schritt="1" data-art="still" style="position:absolute;left:1382px;top:14px;--i:5">Datenquellen</div>
+<div class="fl-karte dq" style="top:44px;--i:5" data-schritt="1" data-art="pop"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-2 9H8z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div><div class="fl-t">Kaufanalyse</div></div>
+<div class="fl-karte dq" style="top:122px;--i:6" data-schritt="1" data-art="pop"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><div class="fl-t">Auswertung</div></div>
+<div class="fl-karte dq" style="top:200px;--i:7" data-schritt="1" data-art="pop"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3l1 13 3-3 3 6 2-1-3-6h4z"/></svg></div><div class="fl-t">Klicks auf Kauf-Links</div></div>
+<!-- Scan nur über das, was er gerade liest: die Datenquellen -->
+<div class="clip"><i class="fl-scan" data-ab="1" style="--sw:246px"></i></div>
+
+<!-- Klick 2, nach dem Haken von Aufgabe 2: die Regeln, Zeile für Zeile geprüft -->
+<div class="kl" data-schritt="2" data-art="still" style="position:absolute;left:1382px;top:288px;--i:33">Regeln</div>
+<div class="fl-karte rg-k" data-schritt="2" data-art="pop" style="--i:33">
+ <div class="rz tk" data-ab="2" style="--d:5.2s"><i class="st"></i>nur aktuell lieferbare Produkte</div>
+ <div class="rz tk" data-ab="2" style="--d:7.9s"><i class="st"></i>Produkte mit hoher Marge</div>
+</div>
+
+<span class="fl-denkt" data-schritt="1" data-art="still" style="position:absolute;left:1124px;top:40px;font-size:16px;--i:4">wertet aus</span>
+<span class="fl-robo" data-schritt="1" data-art="pop" style="left:1125px;top:86px;--i:4"><svg width="150" height="190" viewBox="0 0 260 330">
+   <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+   <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+   <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+   <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+   <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+   <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+   <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+   <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+   <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </svg></span>
+<div class="rl" data-schritt="1" data-art="still" style="--i:4"><div class="fl-t">KI-Content-Manager</div></div>
+
+<!-- Klick 2, mit dem Haken von Aufgabe 2: beliebtestes Produkt erkannt -->
+<div class="fl-karte gruen erk" data-schritt="2" style="--i:29"><div class="kl g" style="letter-spacing:.06em">Aktuell beliebt</div><div class="fl-t">ZWO Seestar S50 Pro</div></div>
+
+<!-- Klick 3: Empfehlung fährt in die Box, die Box tauscht ihr Produkt -->
+<span class="fl-pille fl-reise" data-ab="3" style="left:815px;top:380px;--fx:290px;--fy:-12px;--i:3">ZWO Seestar S50 Pro</span>
+
+<!-- Klick 3, nach dem Haken von Aufgabe 3: Die Klicks der Box werden gemessen. Bewusst ohne Zahlen und ohne Ergebnis. -->
+<i class="fl-daten" data-ab="3" style="offset-path:path('M1048 533 L1082 533');--i:10;--dauer:1.4s"></i>
+<div class="fl-karte pm" data-schritt="3" style="--i:30">
+ <div class="i"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></div>
+ <div><div class="fl-t">Performance wird gemessen</div><div class="fl-s">Klicks im Vergleich zum Vorgänger</div></div>
+ <div class="mb"><div><i></i>vorher</div><div><i></i>neu</div></div>
+</div>
+
+<div class="ablauf" data-schritt="1" data-art="still" style="--i:6">
+ <div class="ab tk" data-ab="1" style="--d:1.6s"><i class="st">1</i>Daten auswerten<small>täglich</small></div><span class="pf">→</span>
+ <div class="ab tk" data-ab="2" style="--d:.4s"><i class="st">2</i>Beliebtestes Produkt erkennen</div><span class="pf">→</span>
+ <div class="ab tk" data-ab="3" style="--d:.4s"><i class="st">3</i>Empfehlung austauschen</div>
+</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+<script>
+// .jetzt = dieses Element gehört zum gerade erreichten Klick (nur beim Vorwärtsklicken). Nur dort laufen Ladering, Scan und Tausch;
+// beim Zurückblättern oder Hineinspringen (body.statisch) steht sofort der Endstand.
+document.addEventListener('schritt', function (e) {
+  var sofort = document.body.classList.contains('statisch');
+  document.querySelectorAll('[data-ab]').forEach(function (el) {
+    el.classList.toggle('jetzt', !sofort && +el.getAttribute('data-ab') === e.detail);
+  });
+});
+</script>
+</body></html>

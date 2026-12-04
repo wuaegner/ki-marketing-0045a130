@@ -1,0 +1,63 @@
+/* Facelift nach underlens.de, für helle Folien (Kris, 26.11.2026). Wird als letzte Stildatei geladen.
+   Was es übernimmt: Systemschrift (am Mac SF Pro, sonst Albert Sans), Überschriften 600 mit enger Laufweite, kleine Schilder in Versalien,
+   volle Pillen, flache Karten mit Haarlinie, Verläufe sparsam (Überschrift im Rahmen, Kernsatz). Weiß und Grün bleiben.
+   Der Rahmen (Überschrift, Kapitelmarke, Hintergrund) steht oben in folien.html und gilt für <section data-look>. */
+@font-face { font-family: "Albert Sans"; src: url("assets/fonts/albert-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --sans: -apple-system, BlinkMacSystemFont, "Albert Sans", system-ui, "Helvetica Neue", sans-serif;
+  --tinte: #1D1D1F; --tinte-2: #6E6E73; --tinte-3: #424245; --haar: rgb(0 0 0 / .09);
+  --gruen-lauf: linear-gradient(135deg, #2BB869, #1F9D55 45%, #16834A);
+  --hinweis: #FF9F0A; --hinweis-t: #94570A; --hinweis-hell: rgb(255 159 10 / .14);   /* Bernstein für „fehlt“: nur als Fläche und Linie, nie als große Schrift */
+  --schatten: 0 1px 2px rgb(0 0 0 / .04), 0 6px 16px -10px rgb(0 0 0 / .07);
+}
+*, *::before, *::after { font-family: var(--sans) !important; }
+pre, pre *, code, code *, .mono, .mono *, .f, .f *, .name { font-family: var(--mono, ui-monospace, Menlo, monospace) !important; }
+html, body { background: transparent !important; -webkit-font-smoothing: antialiased; color: var(--tinte); }
+.uc .stufe { background: transparent; }
+
+/* Befehlsfeld */
+.uc .zeile { font-weight: 500; border-color: var(--haar); box-shadow: var(--schatten); }   /* nur das Befehlsfeld der Use Cases; Erklärfolien nutzen .zeile für anderes */
+.tipp b { font-weight: 600; }
+
+/* Fenster: Blogartikel, Produktseite */
+.blog { border-color: var(--haar); border-radius: 24px; box-shadow: var(--schatten); }
+.blog .leiste { background: #F5F5F7; }
+.blog .leiste span { font-weight: 500; color: var(--tinte-2); }
+.blog h1 { font-weight: 600; letter-spacing: -.02em; line-height: 1.08; }
+.blog h2 { font-weight: 600; letter-spacing: -.015em; }
+.blog p { font-weight: 400; color: var(--tinte-3); }
+.blog figure img { border-radius: 14px; }
+.blog figure::after, .blog .leiste em { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; border-radius: 980px; padding: 5px 11px; }
+.blog figure::after { background: var(--gruen-lauf); }
+.blog .leiste em { color: var(--hinweis-t); background: var(--hinweis-hell); }
+.blog.ganz figure::after { display: none; }
+.mark-slot { border: 1.5px dashed #B4B8C0; border-radius: 14px; background: #FBFBFC; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8E8E93; }
+
+/* Vermerke an Pfeilen */
+.mark-h { font-size: 28px; font-weight: 600; letter-spacing: -.015em; line-height: 1.1; }
+.mark-h.mark-f { color: var(--tinte); }
+.mark-tag { background: var(--gruen-lauf); color: #fff; }
+.mark-f .mark-tag { background: var(--hinweis-hell); color: var(--hinweis-t); }
+.mark-h small { font-weight: 500; color: var(--tinte-2); letter-spacing: 0; line-height: 1.3; margin-top: 5px; }
+
+/* Schilder und Kernsatz */
+.logo, .agent, .mensch { border-radius: 980px; font-weight: 600; }
+.kernsatz, .balken { background: var(--gruen-lauf); font-weight: 600; letter-spacing: -.01em; border-radius: 980px; }
+.hg-weg { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gruen-t, #1E6B41); }
+.hg-kopf small { font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.hg-skill { background: rgb(0 0 0 / .045); }
+.hg .kernsatz { border-radius: 980px; }
+
+/* ===== Erklärfolien (k-ueberblick, k-skill-datei, k-agent-datei, k-begriffe, k-werkzeuge, k-fehler, k-kontext, k-fundament, k-prompt-skill, k-skizze, k-praxis) =====
+   Gemeinsame Bausteine. Die festen Positionen und alles Eigene stehen im <style> der jeweiligen Datei; diese Datei wird danach geladen.
+   Regeln: Gewichte 600 (Titel, Schilder) und 500 (Text), nie 700 oder 800. Karten weiß mit Haarlinie, Radius 24, kaum Schatten.
+   Kleine Schilder in Versalien (11,5 bis 13 px, Laufweite .1em). Pfeile 2,5 px mit offener Spitze. Grün bleibt die Akzentfarbe, Rot nur für Fehler. */
+.card { border: 1px solid var(--haar); border-radius: 24px; box-shadow: var(--schatten); }
+.card .i { border-radius: 16px; background: rgb(31 157 85 / .1); }
+.card .t { font-weight: 600; letter-spacing: -.02em; color: var(--tinte); }
+.card .t small { font-weight: 500; color: var(--tinte-2); letter-spacing: 0; }
+.lab { font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tinte-2); }
+.w { font-size: 12.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #14713B; }
+.balken { font-size: 24px; padding: 17px 28px; }
+.unterz { font-weight: 600; letter-spacing: -.01em; }
+svg.arr g { stroke-width: 2.5; }

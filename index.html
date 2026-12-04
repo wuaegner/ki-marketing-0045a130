@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI im Marketing · Praxisvortrag · 2. Dezember 2026</title>
+<style>
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(assets/schrift/inter-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#FAFAFA;overflow:hidden}
+body{font-family:Inter,'Segoe UI',sans-serif;color:#151719;user-select:none}
+body.ruhe{cursor:none}
+#buehne{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;background:#FAFAFA;overflow:hidden}
+.folie{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.folie.aktiv{opacity:1;visibility:visible;transition:opacity .35s ease}
+.titel{position:absolute;left:96px;top:58px;width:1560px;font-size:58px;font-weight:700;letter-spacing:-.02em;line-height:1.14}
+.kapitel{position:absolute;right:96px;top:34px;font-size:19px;font-weight:700;color:#8A909B;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.kapitel::before{content:"";width:10px;height:10px;border-radius:50%;background:#1F9D55}
+.grafik{position:absolute;left:96px;top:241px;width:1728px;display:block}
+.rahmen{position:absolute;left:96px;top:241px;width:1800px;height:760px;border:0;transform:scale(.96);transform-origin:0 0;background:#FAFAFA}
+.voll{position:absolute;inset:0;width:1920px;height:1080px;display:block}
+video{position:absolute;display:block;object-fit:cover;background:#000}
+.unter{position:absolute;left:96px;font-size:30px;font-weight:600;color:#5B6270;width:1728px}
+/* Schritte direkt in der Praesentation */
+.folie [data-schritt]{opacity:0;transform:translateY(16px);transition:opacity .45s ease,transform .45s ease}
+.folie [data-schritt].an{opacity:1;transform:none}
+.folie.sofort [data-schritt]{transition:none}
+/* Fortschritt und Zaehler */
+#leiste{position:absolute;left:0;bottom:0;height:5px;background:#1F9D55;transition:width .35s ease;z-index:5}
+#zahl{position:absolute;right:30px;bottom:18px;font-size:17px;font-weight:600;color:#B4B9C1;z-index:5}
+/* Uebergabe an Kris */
+.ueber{position:absolute;left:96px;right:96px;top:300px;display:flex;gap:36px}
+.ueber .k{flex:1;height:420px;background:#fff;border:1px solid #E2E4E8;border-radius:26px;box-shadow:0 16px 40px rgba(20,25,60,.08);padding:44px 40px;display:flex;flex-direction:column;gap:26px}
+.ueber .i{width:96px;height:96px;border-radius:24px;background:#E7F4EC;display:grid;place-items:center}
+.ueber .t{font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.ueber .s{font-size:26px;font-weight:600;color:#6B7280;line-height:1.35;margin-top:auto}
+.kris{position:absolute;left:96px;top:200px;display:flex;align-items:center;gap:22px;font-size:30px;font-weight:700;color:#4A5160}
+.kris img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px rgba(20,25,60,.15)}
+/* Gemeinsamer Look für Florians Folien (27.11.2026): Kapitelmarke wie bei Kris als Schild unten links. Gilt für data-kapitel="Florian …". */
+.folie[data-kapitel^="Florian"] .kapitel{right:auto;left:30px;top:auto;bottom:16px;white-space:nowrap;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Albert Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73;background:rgb(0 0 0/.05);border-radius:980px;padding:8px 14px 8px 12px;gap:8px}
+.folie[data-kapitel^="Florian"] .kapitel::before{width:7px;height:7px}
+.folie.auftakt[data-kapitel^="Florian"] .kapitel{background:rgb(255 255 255/.16);color:#fff}
+/* Schild unten links zeigt auf allen Folien die Quelle: „Vertraulich: applytheai.de“. Die Domain bleibt klein geschrieben. */
+.kapitel b{font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:none}
+.rahmen.ganz{left:0;top:0;width:1920px;height:1080px;transform:none;background:transparent}
+/* Zählung „Beispiel n von N“ über der Überschrift (erzeugt von _werkzeug/deck_bauen.py) */
+.bsp{position:absolute;left:0;right:0;top:22px;display:flex;justify-content:center;align-items:center;gap:8px;font:600 17px/1 -apple-system,BlinkMacSystemFont,"Albert Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73}
+.bsp span{margin-right:16px}.bsp b{font-weight:600;font-size:26px;color:#14713B;letter-spacing:0}
+.bsp i{width:11px;height:11px;border-radius:50%;background:rgb(0 0 0/.12)}.bsp i.war{background:rgb(31 157 85/.45)}.bsp i.ist{width:34px;border-radius:11px;background:#1F9D55}
+</style></head><body>
+<div id="buehne">
+
+<!-- ===================== EINSTIEG ===================== -->
+<section class="folie" id="titel"><iframe class="rahmen ganz" data-src="folien/f-titel.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian und Kris · Einstieg"><h1 class="titel">Wer hier spricht</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-wer.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian und Kris · Einstieg"><h1 class="titel">Was Sie heute erwartet</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-erwartet.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Einstieg"><h1 class="titel">ChatGPT ausprobiert. Und dann?</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-chat.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Einstieg"><h1 class="titel">Währenddessen: Das hat KI gerade gemacht</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-kiwoche.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Einstieg"><iframe class="rahmen" style="top:160px;clip-path:inset(0 0 3px)" data-src="folien/f-statement.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Einstieg"><h1 class="titel">Fast alle probieren KI. Kaum jemand nutzt sie professionell.</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-trichter.html"></iframe></section>
+
+
+<!-- ===================== KAPITEL 01: MEHR BESUCHER ===================== -->
+
+<section class="folie auftakt" data-kapitel="Florian · Mehr Besucher"><b class="at-nr">01</b><h1 class="titel">Mehr Besucher</h1><p class="at-neu"><i>Kapitel 1 von 3</i>Von 9.000 auf über 100.000 Besucher im Monat: was ein KI-Team an einer Website bewegt.</p><div class="at-weg"><i class="ist"></i><i class=""></i><i class=""></i><span>1 von 3</span></div></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><h1 class="titel">Use Case: Affiliate-Website verzehnfacht Besucher und Umsatz durch KI</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-besucher.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><h1 class="titel">Was dahintersteckt: vier Hebel</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-hebel.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>1</b> von 4 · Website</span><i class="ist"></i><i class=""></i><i class=""></i><i class=""></i></div><h1 class="titel">KI-Website-Redesign mit Claude Design</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-website.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>1</b> von 4 · Website</span><i class="ist"></i><i class=""></i><i class=""></i><i class=""></i></div><h1 class="titel">Autonome Produktempfehlungen: Der KI-Content-Manager hält die Website aktuell</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-pflege.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>2</b> von 4 · SEO</span><i class="war"></i><i class="ist"></i><i class=""></i><i class=""></i></div><h1 class="titel">SEO auf Autopilot dank angebundenem Tracking</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-tracking.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>2</b> von 4 · SEO</span><i class="war"></i><i class="ist"></i><i class=""></i><i class=""></i></div><h1 class="titel">Contentplan auf Autopilot: der KI-Content-Manager steuert</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-projektmanager.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>3</b> von 4 · GEO</span><i class="war"></i><i class="war"></i><i class="ist"></i><i class=""></i></div><h1 class="titel">GEO: Gefunden werden in Google und KI-Antworten</h1><iframe class="rahmen" style="top:171px;clip-path:inset(0 0 3px)" data-src="folien/f-geo.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>3</b> von 4 · GEO</span><i class="war"></i><i class="war"></i><i class="ist"></i><i class=""></i></div><h1 class="titel">KI-Tools bringen kostenlos Besucher (GEO)</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-ki-tools.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>4</b> von 4 · Backlinks</span><i class="war"></i><i class="war"></i><i class="war"></i><i class="ist"></i></div><h1 class="titel">Ranking-Faktor Backlinks: KI organisiert sie kostenlos</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-backlinks.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Besucher"><div class="bsp"><span>Hebel <b>4</b> von 4 · Backlinks</span><i class="war"></i><i class="war"></i><i class="war"></i><i class="ist"></i></div><h1 class="titel">Backlinks im Wert von mindestens 16.000 € generiert</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-backlink-wert.html"></iframe></section>
+
+
+<!-- ===================== KAPITEL 02: MEHR KUNDEN ===================== -->
+
+<section class="folie auftakt" data-kapitel="Florian · Mehr Kunden"><b class="at-nr">02</b><h1 class="titel">Mehr Kunden</h1><p class="at-neu"><i>Kapitel 2 von 3</i>Die KI berät Kunden, verwaltet Anzeigen, beobachtet den Wettbewerb und antwortet. Sie geben frei.</p><div class="at-weg"><i class="war"></i><i class="ist"></i><i class=""></i><span>2 von 3</span></div></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Kunden"><h1 class="titel">Automatisierte Kundenberatung dank KI-Mitarbeiter</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-beratung.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Kunden"><h1 class="titel">KI verwaltet Google Ads und Meta Ads (Facebook, Instagram)</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-ads.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Kunden"><h1 class="titel">Instagram-Agent beobachtet den Wettbewerb, jeden Tag</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-wettbewerb.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Kunden"><h1 class="titel">Social-Media-Manager auf Autopilot</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-social.html"></iframe></section>
+
+
+<!-- ===================== KAPITEL 03: MEHR ZEIT ===================== -->
+
+<section class="folie auftakt" data-kapitel="Florian · Mehr Zeit"><b class="at-nr">03</b><h1 class="titel">Mehr Zeit</h1><p class="at-neu"><i>Kapitel 3 von 3</i>Neue Vorgaben, voller Posteingang, ein eigenes Tool, alle Kanäle auf einen Blick.</p><div class="at-weg"><i class="war"></i><i class="war"></i><i class="ist"></i><span>3 von 3</span></div></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Zeit"><h1 class="titel">Neue Compliance-Vorgaben: der Agent setzt sie um</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-compliance.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Zeit"><h1 class="titel">E-Mail-Triage: Morgens liegt die Übersicht bereit</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-email.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Zeit"><h1 class="titel">Immobilienmakler: KI erstellt Verkaufstool in einer Stunde</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-immobilien.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Mehr Zeit"><h1 class="titel">KPI-Dashboard: alle Kanäle auf einen Blick</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-kpi.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Übergabe an Kris"><h1 class="titel">Ein Firmenwissen für alle – im Team und unterwegs</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-wissen.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian · Übergabe an Kris"><iframe class="rahmen" style="top:160px;clip-path:inset(0 0 3px)" data-src="folien/f-bruecke.html"></iframe></section>
+
+<!-- ===================== UEBERGABE AN KRIS ===================== -->
+<!-- KRIS-UEBERGABE-ANFANG -->
+<section class="folie auftakt" data-kapitel="Kris · Deep Dive"><h1 class="titel">Automatisierungen im Detail</h1><p class="at-neu"><i>Jetzt gehen wir tiefer</i>So sieht eine Automatisierung von innen aus.</p></section>
+<section class="folie" data-look data-kapitel="Kris · Warum das alles"><h1 class="titel">KI-Bilder erstellen OHNE Kontext</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-fehler.html"></iframe></section>
+<section class="folie" data-look data-kapitel="Kris · Überblick"><h1 class="titel">Automatisierungen mit einem Befehl starten</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="kris/k-ueberblick.html"></iframe></section>
+<!-- KRIS-UEBERGABE-ENDE -->
+
+<!-- Kris' Folien folgen hier als eigenes Kapitel (data-kapitel="Kris · …") -->
+
+<!-- KRIS-ANFANG: Dieser Block kommt aus kris/folien.html (python3 kris/einbauen.py). Nicht hier ändern. -->
+<style>/* Facelift nach underlens.de: gilt für <section data-look>. Überschrift mittig mit Verlauf ins Grün, Kapitelmarke als Schild in Versalien, ein Hauch Grün im Hintergrund. Innenleben: kris/look.css */ @font-face{font-family:"Albert Sans";src:url(kris/assets/fonts/albert-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap} .folie[data-look]{font-family:-apple-system,BlinkMacSystemFont,"Albert Sans",system-ui,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;background:radial-gradient(60% 80% at 100% 108%,rgb(31 157 85/.13),transparent 70%),radial-gradient(45% 55% at 0% -8%,rgb(31 157 85/.06),transparent 70%)} .folie[data-look] .titel{left:50%;top:70px;width:max-content;max-width:1728px;transform:translateX(-50%);text-align:center;font-size:66px;font-weight:600;letter-spacing:-.024em;line-height:1.05;padding-bottom:.1em;background:linear-gradient(95deg,#1D1D1F 38%,#1F9D55 122%);-webkit-background-clip:text;background-clip:text;color:transparent} .folie[data-kapitel^="Kris"] .kapitel{right:auto;left:30px;top:auto;bottom:16px;white-space:nowrap;font:600 12px/1 -apple-system,BlinkMacSystemFont,"Albert Sans",system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73;background:rgb(0 0 0/.05);border-radius:980px;padding:8px 14px 8px 12px;gap:8px} .folie[data-kapitel^="Kris"] .kapitel::before{width:7px;height:7px} .folie[data-look] .rahmen{background:transparent}.folie.auftakt{background:linear-gradient(125deg,#2FBF6E 0%,#1F9D55 48%,#147A40 100%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Albert Sans","Helvetica Neue",sans-serif}.folie.auftakt .at-nr{position:absolute;left:150px;top:140px;font-size:300px;font-weight:600;letter-spacing:-.05em;line-height:.9;color:rgb(255 255 255/.3)}.folie.auftakt .titel{left:150px;top:456px;width:1560px;transform:none;font-size:96px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:#fff;background:none;-webkit-text-fill-color:#fff}.folie.auftakt .at-neu{position:absolute;left:150px;top:716px;width:1400px;font-size:38px;font-weight:500;letter-spacing:-.01em;line-height:1.25}.at-neu i{display:block;font-style:normal;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.78;margin-bottom:12px}.at-weg{position:absolute;left:150px;bottom:112px;display:flex;align-items:center;gap:14px}.at-weg i{width:14px;height:14px;border-radius:50%;border:2px solid rgb(255 255 255/.55)}.at-weg i.war{background:rgb(255 255 255/.55);border-color:transparent}.at-weg i.ist{width:44px;border-radius:980px;background:#fff;border-color:#fff}.at-weg span{margin-left:14px;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.82}.folie.auftakt .kapitel{background:rgb(255 255 255/.16);color:#fff}.folie.auftakt .kapitel::before{background:#fff}.folie.auftakt.praxis .titel{left:134px;top:84px;width:1650px;font-size:64px;letter-spacing:-.028em}.folie[data-look] .unter{left:0;right:0;width:auto;text-align:center;top:992px!important;font-size:22px!important;font-weight:500;color:#6E6E73}.folie[data-look] .unter b{font-weight:600}</style>
+
+<section class="folie" data-look data-kapitel="Kris · Skills und Agenten"><h1 class="titel">Was ist ein Skill?</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-skill-datei.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · Skills und Agenten"><h1 class="titel">Was ist ein Agent?</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-agent-datei.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · Skills und Agenten"><h1 class="titel">Agenten neue Fähigkeiten beibringen</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-begriffe.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · Skills und Agenten"><h1 class="titel">Agenten trainieren: drei Agenten, drei Fachgebiete</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-pruefer.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · API und MCP"><h1 class="titel">API &amp; MCP: So steuert dein Agent andere Programme</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-werkzeuge.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Warum das alles"><h1 class="titel">Bessere KI-Bilder generieren</h1><p class="at-neu"><i>Unser Weg</i>Kontext schaffen. Die KI weiß nur, was man ihr mitgibt.</p></section>
+
+<section class="folie" data-look data-kapitel="Kris · Warum das alles"><h1 class="titel">KI-Bilder erstellen MIT Kontext</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-kontext.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · Warum das alles"><h1 class="titel">Kontext ist King</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-kontext-king.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · 1 Wissen"><h1 class="titel">Die KI ist wie ein neuer Kollege: Sie kennt euer Produkt nicht</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-fundament.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · 1 Wissen"><h1 class="titel">Technische Produkte: erst die Skizze, dann das Bild</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-skizze.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Kris · 2 Skill"><h1 class="titel">Prompt vs. Skill: die Unterschiede</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-prompt-skill.html"></iframe></section>
+
+<section class="folie auftakt praxis" data-kapitel="Kris · Praxis"><h1 class="titel">Praxis: ein Befehl, eine Kette, ein fertiges Ergebnis</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px);background:transparent" allow="autoplay" data-src="kris/k-praxis.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 1 · Bilder"><h1 class="titel">KI-Blogbilder</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 1 · Bilder"><h1 class="titel">KI-Blogbilder</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-artikel-bilder.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 2 · Bilder"><h1 class="titel">Kreative KI-Kampagnenbilder</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 2 · Bilder"><h1 class="titel">Kreative KI-Kampagnenbilder</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-kampagne.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 3 · Dokument"><h1 class="titel">Produktdatenblätter mit fester Vorlage</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 3 · Dokument"><h1 class="titel">Produktdatenblätter mit fester Vorlage</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-datenblatt.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 4 · Markenfigur"><h1 class="titel">KI-Markenfiguren</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 4 · Markenfigur"><h1 class="titel">KI-Markenfiguren</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-maskottchen.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 5 · Stimme"><h1 class="titel">KI-Stimmerzeugung</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 5 · Stimme"><h1 class="titel">KI-Stimmerzeugung</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-fuchs-stimme.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 6 · Markenfigur"><h1 class="titel">KI-Videos</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 6 · Markenfigur"><h1 class="titel">KI-Videos</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-comic-video.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 7 · Video"><h1 class="titel">Produktvideo</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 7 · Video"><h1 class="titel">Produktvideo</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-produktfilm.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 8 · Videoschnitt"><h1 class="titel">YouTube-Videos editieren</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 8 · Videoschnitt"><h1 class="titel">YouTube-Videos editieren</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-rohvideo.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 9 · Videoschnitt"><h1 class="titel">Themenfindung &amp; Shortform-Video-Erstellung</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 9 · Videoschnitt"><h1 class="titel">Themenfindung &amp; Shortform-Video-Erstellung</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-short.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 10 · Ausspielen"><h1 class="titel">Automatisierter Upload auf alle Kanäle</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 10 · Ausspielen"><h1 class="titel">Automatisierter Upload auf alle Kanäle</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-ausspielen.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 11 · Website"><h1 class="titel">Landingpage aus Bausteinen</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 11 · Website"><h1 class="titel">Landingpage aus Bausteinen</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-landingpage.html"></iframe></section>
+
+<section class="folie auftakt" data-kapitel="Kris · Use Case 12 · 3D und Video"><h1 class="titel">KI-3D-Modellierung</h1></section>
+<section class="folie" data-look data-kapitel="Kris · Use Case 12 · 3D und Video"><h1 class="titel">KI-3D-Modellierung</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" allow="autoplay" data-src="kris/k-uc-blender.html"></iframe></section>
+
+<section class="folie" data-look data-kapitel="Florian und Kris · Wie es weitergeht"><h1 class="titel">Fragen zu KI? Schreiben Sie uns.</h1><iframe class="rahmen" style="clip-path:inset(0 0 3px)" data-src="folien/f-kontakt.html"></iframe></section>
+
+<section class="folie" id="danke"><iframe class="rahmen ganz" data-src="folien/f-danke.html"></iframe></section>
+
+<style>.folie.auftakt.danke .titel{top:150px;font-size:230px;letter-spacing:-.045em;line-height:1}.folie.auftakt.danke .at-neu{top:440px}.dk-wer{position:absolute;left:150px;top:650px;display:flex;gap:70px}.dk-wer span{display:flex;align-items:center;gap:22px}.dk-wer u{position:relative;flex:none;width:124px;height:124px;border-radius:50%;overflow:hidden;border:4px solid rgb(255 255 255/.7)}.dk-wer img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}.dk-wer img.flo{left:-60px;top:-80px;width:236px;height:auto}.dk-satz{position:absolute;left:1090px;top:190px;width:680px;font-size:68px;font-weight:600;letter-spacing:-.03em;line-height:1.08;color:rgb(255 255 255/.95)}.dk-satz i{display:block;font-style:normal;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.78;margin-bottom:22px}.dk-wer b{font-size:34px;font-weight:600;letter-spacing:-.02em;line-height:1.1}.dk-wer small{display:block;margin-top:6px;font-size:20px;font-weight:500;opacity:.8;letter-spacing:0}.dk-fr{position:absolute;left:150px;bottom:104px;background:#fff;color:#14713B;border-radius:980px;padding:18px 34px;font-size:30px;font-weight:600;letter-spacing:-.015em}#zahl{cursor:pointer;padding:8px 10px;margin:-8px -10px;border-radius:10px;transition:color .2s,background .2s}#zahl:hover,#zahl.auf{color:#151719;background:rgb(0 0 0/.06)}#sprung-h{position:absolute;inset:0;z-index:20;display:none}#sprung-h.auf{display:block}#sprung{position:absolute;right:30px;bottom:56px;width:660px;max-height:900px;overflow-y:auto;overscroll-behavior:contain;background:#fff;border:1px solid rgb(0 0 0/.08);border-radius:18px;box-shadow:0 24px 70px rgb(0 0 0/.22);padding:8px;font-size:17px;cursor:default}#sprung a{display:flex;gap:14px;align-items:baseline;padding:7px 12px;border-radius:10px;color:#3A3F47;font-weight:500;cursor:pointer;white-space:nowrap}#sprung a:hover{background:#F0F1F3}#sprung a i{flex:0 0 30px;text-align:right;font-style:normal;font-variant-numeric:tabular-nums;font-weight:600;color:#A0A5AE}#sprung a span{overflow:hidden;text-overflow:ellipsis}#sprung a.kopf{margin-top:6px;font-weight:700;color:#151719}#sprung a.kopf i{color:#1F9D55}#sprung a.hier{background:#E7F5EC;color:#14713B}#sprung a.hier i{color:#14713B}</style><script>addEventListener('DOMContentLoaded',function(){var zahl=document.getElementById('zahl'),P=window.praesentation,folien=[].slice.call(document.querySelectorAll('.folie'));if(!zahl||!P)return;var h=document.createElement('div');h.id='sprung-h';var m=document.createElement('div');m.id='sprung';h.appendChild(m);zahl.parentNode.appendChild(h);folien.forEach(function(f,i){var t=f.querySelector('.titel,h1,h2'),a=document.createElement('a');a.innerHTML='<i>'+(i+1)+'</i><span></span>';var b=f.querySelector('img'),n=b?b.getAttribute('src').replace(/^.*\/|\.\w+$/g,''):'';a.lastChild.textContent=((t&&t.innerHTML.replace(/<br[^>]*>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&'))||f.dataset.kapitel||f.textContent).replace(/\s+/g,' ').trim().slice(0,90)||(n?n.charAt(0).toUpperCase()+n.slice(1):'Folie '+(i+1));if(f.classList.contains('auftakt'))a.className='kopf';a.onclick=function(e){e.stopPropagation();zu();P.zeige(i,0,true);};m.appendChild(a);});function zu(){h.classList.remove('auf');zahl.classList.remove('auf');}zahl.addEventListener('click',function(e){e.stopPropagation();if(h.classList.toggle('auf')){zahl.classList.add('auf');var n=parseInt(zahl.textContent,10)-1;[].forEach.call(m.children,function(a,i){a.classList.toggle('hier',i===n);});m.scrollTop=m.children[n].offsetTop-m.clientHeight/2;}else zu();});h.addEventListener('click',function(e){e.stopPropagation();zu();});h.addEventListener('contextmenu',function(e){e.stopPropagation();e.preventDefault();zu();});addEventListener('keydown',function(e){if(e.key==='Escape')zu();});});</script>
+<!-- KRIS-ENDE -->
+
+<div id="leiste"></div><div id="zahl"></div>
+</div>
+
+<script>
+(function () {
+  var folien = Array.prototype.slice.call(document.querySelectorAll('.folie'));
+  var buehne = document.getElementById('buehne');
+  var idx = 0, schritt = 0;
+
+  // Kapitel-Hinweis oben rechts
+  folien.forEach(function (f) {
+    if (f.dataset.kapitel) { var k = document.createElement('div'); k.className = 'kapitel'; k.innerHTML = 'Vertraulich: <b>applytheai.de</b>'; f.appendChild(k);  /* statt Sprecher und Thema (data-kapitel), 01.12.2026 */ }
+    f._max = 0;
+    f.querySelectorAll('[data-schritt]').forEach(function (el) { f._max = Math.max(f._max, +el.dataset.schritt); });
+    f._rahmen = f.querySelector('iframe.rahmen');
+    if (f._rahmen) f._rahmen.src = f._rahmen.dataset.src;
+  });
+
+  // Animierte Folien melden ihre Schrittzahl
+  window.addEventListener('message', function (e) {
+    var d = e.data || {};
+    var f = folien.find(function (x) { return x._rahmen && x._rahmen.contentWindow === e.source; });
+    if (d.typ === 'bereit' && f) {
+      f._max = Math.max(f._max, d.schritte || 0);
+      if (folien[idx] === f) { zeige(idx, schritt, true); f._rahmen.contentWindow.postMessage({ typ: 'aktiv', an: true }, '*'); }
+    }
+    if (d.typ === 'taste') taste(d.key);
+  });
+
+  function skaliere() {
+    var s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    buehne.style.transform = 'scale(' + s + ') translate(-50%,-50%)';
+  }
+  addEventListener('resize', skaliere); skaliere();
+
+  function zeige(i, n, sofort) {
+    var alt = folien[idx];
+    idx = Math.max(0, Math.min(i, folien.length - 1));
+    var f = folien[idx];
+    schritt = Math.max(0, Math.min(n, f._max));
+    if (alt !== f) {
+      alt.classList.remove('aktiv');
+      alt.querySelectorAll('video').forEach(function (v) { v.pause(); });
+      if (alt._rahmen) alt._rahmen.contentWindow.postMessage({ typ: 'aktiv', an: false }, '*');
+      f.classList.add('aktiv');
+      f.querySelectorAll('video').forEach(function (v) { v.currentTime = 0; v.play().catch(function () {}); });
+      if (f._rahmen) f._rahmen.contentWindow.postMessage({ typ: 'aktiv', an: true }, '*');
+    }
+    f.classList.toggle('sofort', !!sofort);
+    f.querySelectorAll('[data-schritt]').forEach(function (el) { el.classList.toggle('an', +el.dataset.schritt <= schritt); });
+    if (f._rahmen) f._rahmen.contentWindow.postMessage({ typ: 'schritt', n: schritt, sofort: !!sofort }, '*');
+    if (sofort) setTimeout(function () { f.classList.remove('sofort'); }, 30);
+    document.getElementById('zahl').textContent = (idx + 1) + ' / ' + folien.length;
+    document.getElementById('leiste').style.width = ((idx + 1) / folien.length * 100) + '%';
+    history.replaceState(null, '', '#' + (idx + 1) + (schritt ? '.' + schritt : ''));
+  }
+  function weiter() { var f = folien[idx]; if (schritt < f._max) zeige(idx, schritt + 1); else if (idx < folien.length - 1) zeige(idx + 1, 0); }
+  function zurueck() { if (schritt > 0) zeige(idx, schritt - 1, true); else if (idx > 0) zeige(idx - 1, 99, true); }
+  function taste(k) {
+    if (k === 'klick' || k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter' || k === 'ArrowDown') weiter();
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace' || k === 'ArrowUp') zurueck();
+    else if (k === 'Home') zeige(0, 0, true);
+    else if (k === 'End') zeige(folien.length - 1, 99, true);
+    else if (k === 'f' || k === 'F') { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(function () {}); else document.exitFullscreen(); }
+  }
+  addEventListener('keydown', function (e) { taste(e.key); if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp'].indexOf(e.key) >= 0) e.preventDefault(); });
+  addEventListener('click', function () { taste('klick'); });
+  addEventListener('contextmenu', function (e) { e.preventDefault(); taste('ArrowLeft'); });
+
+  // Mauszeiger nach 2 s Ruhe ausblenden
+  var ruhe; addEventListener('mousemove', function () { document.body.classList.remove('ruhe'); clearTimeout(ruhe); ruhe = setTimeout(function () { document.body.classList.add('ruhe'); }, 2000); });
+
+  // Start: #12 oder #12.3 springt direkt dorthin
+  var m = (location.hash || '').match(/^#(\d+)(?:\.(\d+))?/);
+  folien[0].classList.add('aktiv');
+  zeige(m ? m[1] - 1 : 0, m && m[2] ? +m[2] : 0, true);
+  window.praesentation = { zeige: zeige, weiter: weiter, anzahl: function () { return folien.length; }, max: function (i) { return folien[i]._max; } };
+})();
+</script>
+</body></html>

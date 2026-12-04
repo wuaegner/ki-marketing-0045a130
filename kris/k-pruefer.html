@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Agenten trainieren: drei Agenten, drei Fachgebiete</title>
+<link rel="stylesheet" href="../folien/basis.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:760px;background:#FAFAFA;font-family:Inter,sans-serif;position:relative;overflow:hidden;color:#151719}
+</style><link rel="stylesheet" href="look.css">
+<style>
+/* Die drei Prüfer als Figuren (26.11.), Gegenstück zu k-begriffe.html (der Agent wächst mit Skills). 3 Klicks (seit 1.12.: nur Agenten und Training, Befunde am Kampagnenbild und Schleife mit Mensch entfernt), kris.js liefert body[data-s]:
+   0 drei gleiche Agenten ohne Fach.   1 bis 3 je einer wird geschult: Die Unterlagen erscheinen, er wird größer, die Augen gehen an,
+   er bekommt sein Aussehen (Anwalt, Gestalter, Techniker) und seinen Namen.
+   */
+[data-schritt].an.an{transition-delay:calc(var(--i,0)*.12s)}
+.ag{position:absolute;top:0;width:540px}
+.robo{display:block;width:300px;height:336px;margin:0 auto;overflow:visible;transform:scale(.74);transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,1.5,.5,1) .25s}
+body:not([data-s="0"]) .a1 .robo,body:not([data-s="0"],[data-s="1"]) .a2 .robo,body:is([data-s="3"],[data-s="4"],[data-s="5"]) .a3 .robo{transform:none}
+.robo .zu{transform-box:fill-box;transform-origin:center;transform:scale(.5);transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.6,.5,1)}
+.robo .zu.an{transform:none}
+.ag-name{position:relative;height:70px;margin-top:8px;text-align:center}
+.ag-name span{position:absolute;left:0;right:0;top:0;font-size:31px;font-weight:600;letter-spacing:-.02em;color:#1D1D1F}
+.ag-name small{display:block;margin-top:5px;font-size:18.500px;font-weight:500;letter-spacing:0;color:#6E6E73}
+.ag-name .alt{color:#8E8E93;transition:opacity .3s ease}
+.ag-name .neu[data-schritt]{transform:none}
+.ag-name:has(.neu.an) .alt{opacity:0}
+.ag-lab{margin-top:14px;transition:opacity .3s ease;text-align:center;font-size:11.500px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73}
+.ag-wissen{margin-top:9px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;list-style:none;min-height:80px;transition:opacity .3s ease}
+/* ab Klick 4 machen die Unterlagen Platz für den Befund */
+body:is([data-s="4"],[data-s="5"]) :is(.ag-lab,.ag-wissen){opacity:0}
+.ag-wissen li{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 11px;border-radius:10px;background:#fff;border:1px solid var(--haar);box-shadow:var(--schatten);font-size:16.500px;font-weight:500;color:#1D1D1F;white-space:nowrap}
+.ag-wissen li::before{content:"";width:12px;height:15px;border-radius:3px;border:1.500px solid #1F9D55}
+/* Klick 4: was jeder am Beispiel gefunden hat */
+.ag-bef{position:absolute;left:24px;right:24px;top:432px;padding:14px 18px 13px;border-radius:18px 18px 18px 6px;background:#fff;border:1px solid var(--haar);box-shadow:var(--schatten)}
+.ag-bef p{font-size:19px;font-weight:500;line-height:1.3;color:#1D1D1F}
+.ag-bef i{display:inline-block;margin-top:9px;font-style:normal;border-radius:980px;padding:5px 12px;font-size:11.500px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.ag-bef small{display:block;margin-top:6px;font-size:14px;font-weight:500;color:#6E6E73}
+.ag-bef.rot i{background:rgb(214 69 69/.12);color:#B83232}
+.ag-bef.gelb i{background:var(--hinweis-hell);color:var(--hinweis-t)}
+.ag-bef.gruen i{background:rgb(31 157 85/.12);color:#14713B}
+/* unten: das Beispiel, die Schleife, der Mensch */
+.unten{position:absolute;left:40px;top:566px;width:1720px;height:104px;display:flex;align-items:center;gap:22px}
+.bsp{display:flex;align-items:center;gap:16px;flex:none}
+.bsp img{width:104px;height:104px;object-fit:cover;border-radius:14px;border:1px solid var(--haar);box-shadow:var(--schatten)}
+.bsp p{font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.bsp small{display:block;margin-bottom:5px;font-size:11.500px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73}
+.schl{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:500;color:#1D1D1F;white-space:nowrap}
+.schl b{background:#F5F5F7;border-radius:980px;padding:8px 15px;font-weight:500}
+.schl u{text-decoration:none;color:#1F9D55}
+.schl small{margin-left:8px;font-size:16px;color:#6E6E73}
+.ent{flex:none;display:flex;align-items:center;gap:14px;padding:14px 22px 14px 16px;border-radius:22px;border:1.500px solid #1F9D55;box-shadow:0 0 0 6px rgb(31 157 85/.08);background:#fff;font-size:21px;font-weight:600;letter-spacing:-.015em;line-height:1.2}
+.ent small{display:block;font-size:16px;font-weight:500;letter-spacing:0;color:#6E6E73;margin-bottom:3px}
+.ent i{flex:none;width:44px;height:44px;border-radius:50%;background:#1F9D55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8.500' r='4' fill='%23fff'/%3E%3Cpath d='M4.500 21a7.500 7.500 0 0 1 15 0z' fill='%23fff'/%3E%3C/svg%3E") center/26px no-repeat}
+body{top:22px}
+</style></head><body data-s="0">
+
+<div class="ag a1" style="left:40px">
+ <svg class="robo" viewBox="0 0 420 470">
+  <g><rect x="163" y="306" width="36" height="62" rx="12" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="221" y="306" width="36" height="62" rx="12" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="151" y="358" width="56" height="26" rx="13" fill="#2B3445"/><rect x="213" y="358" width="56" height="26" rx="13" fill="#2B3445"/></g>
+  <g><path d="M284 236 Q336 246 344 292" fill="none" stroke="#2B3445" stroke-width="24" stroke-linecap="round"/><path d="M284 236 Q336 246 344 292" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="346" cy="300" r="17" fill="#fff" stroke="#2B3445" stroke-width="7"/></g>
+  <g><path d="M136 236 Q84 246 76 292" fill="none" stroke="#2B3445" stroke-width="24" stroke-linecap="round"/><path d="M136 236 Q84 246 76 292" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="74" cy="300" r="17" fill="#fff" stroke="#2B3445" stroke-width="7"/></g>
+  <line x1="210" y1="32" x2="210" y2="68" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="210" cy="28" r="13" fill="#C4C7CC"/>
+  <rect x="120" y="66" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="142" y="90" width="136" height="80" rx="24" fill="#1B2233"/>
+  <circle cx="182" cy="130" r="14" fill="#3A465A"/><circle cx="238" cy="130" r="14" fill="#3A465A"/>
+  <g class="zu" data-schritt="1"><circle cx="182" cy="130" r="14" fill="#5BE39A"/><circle cx="238" cy="130" r="14" fill="#5BE39A"/><path d="M192 156 Q210 166 228 156" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <rect x="102" y="114" width="20" height="40" rx="8" fill="#2B3445"/><rect x="298" y="114" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="138" y="206" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <g class="zu" data-schritt="1"><rect x="138" y="206" width="144" height="104" rx="28" fill="#1D1D1F" stroke="#2B3445" stroke-width="7"/><path d="M190 208 h40 l-7 46 -13 14 -13 -14z" fill="#fff"/><path d="M210 214 v44" stroke="#C4C7CC" stroke-width="3"/></g>
+  <circle cx="134" cy="226" r="23" fill="#fff" stroke="#2B3445" stroke-width="7"/><circle cx="286" cy="226" r="23" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <g class="zu" data-schritt="1" style="--i:3"><circle cx="134" cy="226" r="23" fill="#1D1D1F" stroke="#2B3445" stroke-width="7"/><circle cx="286" cy="226" r="23" fill="#1D1D1F" stroke="#2B3445" stroke-width="7"/><g fill="none" stroke="#fff" stroke-width="4.500"><rect x="160" y="113" width="44" height="34" rx="7"/><rect x="216" y="113" width="44" height="34" rx="7"/><path d="M204 128 h12"/></g><g transform="translate(74 300) rotate(-10)"><rect x="-38" y="-52" width="76" height="96" rx="8" fill="#7A1F2B" stroke="#2B3445" stroke-width="6"/><rect x="-38" y="-52" width="14" height="96" rx="6" fill="#5A1620"/><text x="6" y="16" text-anchor="middle" font-family="Georgia,serif" font-size="58" font-weight="700" fill="#fff">§</text></g><circle cx="210" cy="28" r="13" fill="#1F9D55"/></g>
+</svg>
+ <p class="ag-name"><span class="alt">Agent<small>noch ohne Fach</small></span><span class="neu" data-schritt="1" data-art="still" style="--i:5">Wettbewerbsjurist<small>prüft Werbeaussagen, Rechte und KI-Kennzeichnung</small></span></p>
+ <p class="ag-lab" data-schritt="1" data-art="still" style="--i:1">Geschult mit</p>
+ <ul class="ag-wissen"><li data-schritt="1" data-art="pop" style="--i:1">Regel zu Superlativen</li><li data-schritt="1" data-art="pop" style="--i:2">Prüfwörter</li><li data-schritt="1" data-art="pop" style="--i:3">Liste der Wettbewerber</li><li data-schritt="1" data-art="pop" style="--i:4">offene Rechtsfragen</li></ul>
+</div>
+<div class="ag a2" style="left:630px">
+ <svg class="robo" viewBox="0 0 420 470">
+  <g><rect x="163" y="306" width="36" height="62" rx="12" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="221" y="306" width="36" height="62" rx="12" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="151" y="358" width="56" height="26" rx="13" fill="#2B3445"/><rect x="213" y="358" width="56" height="26" rx="13" fill="#2B3445"/></g>
+  <g><path d="M284 236 Q336 246 344 292" fill="none" stroke="#2B3445" stroke-width="24" stroke-linecap="round"/><path d="M284 236 Q336 246 344 292" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="346" cy="300" r="17" fill="#fff" stroke="#2B3445" stroke-width="7"/></g>
+  <g><path d="M136 236 Q84 246 76 292" fill="none" stroke="#2B3445" stroke-width="24" stroke-linecap="round"/><path d="M136 236 Q84 246 76 292" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="74" cy="300" r="17" fill="#fff" stroke="#2B3445" stroke-width="7"/></g>
+  <line x1="210" y1="32" x2="210" y2="68" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="210" cy="28" r="13" fill="#C4C7CC"/>
+  <rect x="120" y="66" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="142" y="90" width="136" height="80" rx="24" fill="#1B2233"/>
+  <circle cx="182" cy="130" r="14" fill="#3A465A"/><circle cx="238" cy="130" r="14" fill="#3A465A"/>
+  <g class="zu" data-schritt="2"><circle cx="182" cy="130" r="14" fill="#5BE39A"/><circle cx="238" cy="130" r="14" fill="#5BE39A"/><path d="M192 156 Q210 166 228 156" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <rect x="102" y="114" width="20" height="40" rx="8" fill="#2B3445"/><rect x="298" y="114" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="138" y="206" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <g class="zu" data-schritt="2"><g><circle cx="182" cy="258" r="13" fill="#1F9D55"/><circle cx="210" cy="258" r="13" fill="#1D1D1F"/><circle cx="238" cy="258" r="13" fill="#FF9F0A"/></g></g>
+  <circle cx="134" cy="226" r="23" fill="#fff" stroke="#2B3445" stroke-width="7"/><circle cx="286" cy="226" r="23" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <g class="zu" data-schritt="2" style="--i:3"><g fill="none" stroke="#fff" stroke-width="4.500"><circle cx="182" cy="130" r="22"/><circle cx="238" cy="130" r="22"/><path d="M204 130 h12"/></g><g transform="rotate(-9 205 60)"><ellipse cx="200" cy="64" rx="104" ry="30" fill="#1D1D1F"/><path d="M118 56 Q200 -6 300 50" fill="#1D1D1F"/><rect x="204" y="14" width="8" height="18" rx="4" fill="#1D1D1F"/></g><g transform="translate(346 300) rotate(28)"><rect x="-9" y="-104" width="18" height="96" rx="3" fill="#FFC53D" stroke="#2B3445" stroke-width="5"/><path d="M-9 -104 L0 -130 L9 -104 Z" fill="#F3E3C2" stroke="#2B3445" stroke-width="5" stroke-linejoin="round"/><path d="M-3 -121 L0 -130 L3 -121 Z" fill="#2B3445"/><rect x="-9" y="-20" width="18" height="14" fill="#E58A8A" stroke="#2B3445" stroke-width="5"/></g></g>
+</svg>
+ <p class="ag-name"><span class="alt">Agent<small>noch ohne Fach</small></span><span class="neu" data-schritt="2" data-art="still" style="--i:5">Markenlektor<small>prüft Schreibweisen, Ton und Gestaltung</small></span></p>
+ <p class="ag-lab" data-schritt="2" data-art="still" style="--i:1">Geschult mit</p>
+ <ul class="ag-wissen"><li data-schritt="2" data-art="pop" style="--i:1">Glossar</li><li data-schritt="2" data-art="pop" style="--i:2">Tonalität</li><li data-schritt="2" data-art="pop" style="--i:3">Designsystem</li><li data-schritt="2" data-art="pop" style="--i:4">Aussprache</li></ul>
+</div>
+<div class="ag a3" style="left:1220px">
+ <svg class="robo" viewBox="0 0 420 470">
+  <g><rect x="163" y="306" width="36" height="62" rx="12" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="221" y="306" width="36" height="62" rx="12" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="151" y="358" width="56" height="26" rx="13" fill="#2B3445"/><rect x="213" y="358" width="56" height="26" rx="13" fill="#2B3445"/></g>
+  <g><path d="M284 236 Q336 246 344 292" fill="none" stroke="#2B3445" stroke-width="24" stroke-linecap="round"/><path d="M284 236 Q336 246 344 292" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="346" cy="300" r="17" fill="#fff" stroke="#2B3445" stroke-width="7"/></g>
+  <g><path d="M136 236 Q84 246 76 292" fill="none" stroke="#2B3445" stroke-width="24" stroke-linecap="round"/><path d="M136 236 Q84 246 76 292" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><circle cx="74" cy="300" r="17" fill="#fff" stroke="#2B3445" stroke-width="7"/></g>
+  <line x1="210" y1="32" x2="210" y2="68" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="210" cy="28" r="13" fill="#C4C7CC"/>
+  <rect x="120" y="66" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="142" y="90" width="136" height="80" rx="24" fill="#1B2233"/>
+  <circle cx="182" cy="130" r="14" fill="#3A465A"/><circle cx="238" cy="130" r="14" fill="#3A465A"/>
+  <g class="zu" data-schritt="3"><circle cx="182" cy="130" r="14" fill="#5BE39A"/><circle cx="238" cy="130" r="14" fill="#5BE39A"/><path d="M192 156 Q210 166 228 156" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+  <rect x="102" y="114" width="20" height="40" rx="8" fill="#2B3445"/><rect x="298" y="114" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="138" y="206" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <g class="zu" data-schritt="3"><rect x="138" y="206" width="144" height="104" rx="28" fill="#FF9F0A" stroke="#2B3445" stroke-width="7"/><rect x="141.500" y="262" width="137" height="14" fill="#F5F5F7"/><rect x="174" y="210" width="12" height="96" fill="#F5F5F7"/><rect x="234" y="210" width="12" height="96" fill="#F5F5F7"/></g>
+  <circle cx="134" cy="226" r="23" fill="#fff" stroke="#2B3445" stroke-width="7"/><circle cx="286" cy="226" r="23" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <g class="zu" data-schritt="3" style="--i:3"><path d="M112 86 Q112 12 210 12 Q308 12 308 86 Z" fill="#FFC53D" stroke="#2B3445" stroke-width="7" stroke-linejoin="round"/><rect x="96" y="78" width="228" height="20" rx="10" fill="#FFC53D" stroke="#2B3445" stroke-width="7"/><rect x="198" y="14" width="24" height="62" rx="8" fill="#F0A800"/><g transform="translate(346 300) rotate(-32)"><rect x="-8" y="-96" width="16" height="92" rx="6" fill="#9AA0A8" stroke="#2B3445" stroke-width="5"/><path d="M-22 -112 a22 22 0 1 0 44 0 l-12 0 0 14 -20 0 0 -14 z" fill="#9AA0A8" stroke="#2B3445" stroke-width="5" stroke-linejoin="round"/></g></g>
+</svg>
+ <p class="ag-name"><span class="alt">Agent<small>noch ohne Fach</small></span><span class="neu" data-schritt="3" data-art="still" style="--i:5">Anwendungstechniker<small>prüft Zahlen, Normen und den Einbau</small></span></p>
+ <p class="ag-lab" data-schritt="3" data-art="still" style="--i:1">Geschult mit</p>
+ <ul class="ag-wissen"><li data-schritt="3" data-art="pop" style="--i:1">Datenblätter</li><li data-schritt="3" data-art="pop" style="--i:2">Verarbeitungsrichtlinien</li><li data-schritt="3" data-art="pop" style="--i:3">Einbauskizzen</li><li data-schritt="3" data-art="pop" style="--i:4">freigegebene Fakten</li></ul>
+</div>
+
+
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

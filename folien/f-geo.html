@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- GEO-Folie, Fassung 3 (29.11.2026), 4 Klicks. Erst zeigen, dann erklären, dann beziffern. Zahlen, Kernsatz und Quellenzeile wörtlich aus Fassung 1/2.
+     Start: ChatGPT-Fenster mit leerem Eingabefeld, sonst nichts · Klick 1 Frage tippt sich ein, Antwort baut sich als neutrale Zeilen auf,
+     Quellen-Chip sterngucker.de leuchtet auf · 2 Erklärung „Generative Engine Optimization“ gleitet oben herein, Pfeil zeigt auf „GEO“ in der
+     Überschrift (Wortmitte gemessen im Deck: x = 180 in Foliekoordinaten) · 3 Erklärung wird klein, Chat rückt nach links, daneben
+     „Erwähnungen in KI-Antworten“: sterngucker.de 5.500 (Balken wächst), Quellenzeile · 4 loba.de 58, Vergleichswerte, Kernsatz (leicht verzögert).
+     Die Frage ist die Suchanfrage „seestar s50 pro erfahrungen“ aus f-ki-tools.html (dort der echte Screenshot als Beleg). Logo: logos/openai.svg. -->
+<style>
+/* ---------- Chatfenster ---------- */
+.chat{left:550px;top:72px;width:700px;height:540px;overflow:hidden;transition:left .8s cubic-bezier(.5,0,.2,1)}
+.chat.an{left:40px}
+body.statisch .chat{transition:none}
+.ckopf{display:flex;align-items:center;gap:14px;height:66px;padding:0 26px;border-bottom:1px solid var(--haar);font-size:22px;font-weight:600;letter-spacing:-.015em;color:var(--tinte)}
+.ckopf img{width:32px;height:32px;display:block}
+/* Frage als Sprechblase (erscheint, sobald die Frage abgeschickt ist) */
+.blase{position:absolute;right:26px;top:84px;max-width:470px;background:#F0F1F3;border-radius:22px 22px 6px 22px;padding:14px 22px;font-size:21px;font-weight:500;line-height:1.32;color:var(--tinte);opacity:0;transform-origin:100% 100%}
+.blase.an{animation:g-blase .4s cubic-bezier(.3,1.4,.5,1) 1.65s both}
+@keyframes g-blase{from{opacity:0;transform:translateY(40px) scale(.9)}to{opacity:1;transform:none}}
+/* Antwort: neutrale Textzeilen als Balken, keine erfundenen Sätze */
+.antw{position:absolute;left:26px;top:180px;width:648px;display:flex;gap:16px}
+.antw .ava{flex:none;width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--haar);display:grid;place-items:center;opacity:0}
+.antw .ava img{width:22px;height:22px;display:block}
+.zl{height:16px;border-radius:8px;background:#E4E6EA;margin-bottom:13px;width:var(--b);transform-origin:0 50%;opacity:0}
+.chips{display:flex;align-items:center;gap:12px;margin-top:20px}
+.chip{display:flex;align-items:center;gap:10px;height:46px;padding:0 18px 0 12px;border-radius:980px;background:#fff;border:1.5px solid var(--haar);font-size:20px;font-weight:600;letter-spacing:-.01em;color:var(--tinte);opacity:0}
+.chip img{width:26px;height:26px;display:block}
+.chip.leer{width:120px;background:#F0F1F3;border-color:transparent}
+.antw.an .ava{animation:g-ein .3s ease 1.9s both}
+.antw.an .zl{animation:g-zl .45s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(1.95s + var(--i,0)*.12s)}
+.antw.an .chip{animation:g-ein .35s ease 2.55s both}
+.antw.an .chip.stg{animation:g-ein .35s ease 2.55s both,g-leucht .35s ease 2.85s forwards}
+@keyframes g-ein{from{opacity:0}to{opacity:1}}
+@keyframes g-zl{from{opacity:0;transform:scaleX(0)}to{opacity:1;transform:none}}
+@keyframes g-leucht{to{border-color:#1F9D55;color:#14713B;background:rgb(31 157 85/.08);box-shadow:0 0 0 6px rgb(43 184 105/.2)}}
+/* Eingabefeld */
+.ein{position:absolute;left:24px;right:24px;bottom:20px;height:64px;border:1.5px solid var(--haar);border-radius:20px;background:#fff;display:flex;align-items:center;padding:0 12px 0 20px;font-size:20px;font-weight:500;color:var(--tinte);white-space:nowrap}
+.ein .ph{position:absolute;left:32px;color:#A1A5AD;display:none}
+body:not([data-s]) .ein .ph,body[data-s="0"] .ein .ph{display:block}
+.ein .cur{flex:none;width:2px;height:26px;margin-left:2px;background:#0D0D0D;animation:fl-puls 1s steps(1) infinite}
+.ein .ab{flex:none;margin-left:auto;width:40px;height:40px;border-radius:50%;background:#0D0D0D;display:grid;place-items:center}
+.ein [data-tippen]{display:inline-block;overflow:hidden}
+.ein [data-tippen]:not(.an){position:absolute;visibility:hidden}
+.ein [data-tippen].an{animation:g-weg .2s ease 1.6s forwards}
+@keyframes g-weg{to{opacity:0;max-width:0}}
+
+/* ---------- Zahlen daneben ---------- */
+.zk{left:780px;top:72px;width:980px;height:540px;padding:24px 40px 0}
+.zt{font-size:30px;font-weight:600;letter-spacing:-.025em;color:var(--tinte);padding-bottom:18px;border-bottom:1px solid var(--haar)}
+.rei{margin-top:20px}
+.lt{display:flex;justify-content:space-between;align-items:center;height:52px}
+.dom{display:flex;align-items:center;gap:14px;font-size:27px;font-weight:600;letter-spacing:-.02em;color:var(--tinte)}
+.dom .fl-ic{width:48px;height:48px;border-radius:13px}
+.dom .fl-ic img{width:32px;height:32px}
+.wert{font-size:46px;font-weight:600;letter-spacing:-.03em;line-height:1;color:#1F9D55}
+.lob .wert{color:var(--tinte-2)}
+.rei .fl-balken{margin-top:12px;height:16px}
+.lob .fl-balken i{min-width:10px}
+/* übrige Vergleichswerte, kompakt */
+.tab{margin-top:24px;border-top:1px solid var(--haar);padding-top:8px}
+.tz{display:grid;grid-template-columns:1fr 250px 190px;align-items:center;height:50px;padding:0 16px;margin:0 -16px;border-radius:14px;font-size:22px;font-weight:500;color:var(--tinte-2)}
+.tz b{font-weight:600;font-size:27px;letter-spacing:-.02em;color:var(--tinte);text-align:right}
+.tz.tk{height:38px;font-size:17px}
+.tz.tk b{font-size:17px;letter-spacing:0;color:var(--tinte-2)}
+.tz.dr{background:rgb(31 157 85/.1);color:var(--tinte)}
+.tz.dr b.l{color:#14713B}
+.tz .fl-pille{margin-right:12px;padding:5px 13px;vertical-align:4px}
+
+.schluss{position:absolute;left:260px;width:1280px;top:628px;background:#fff;border:2px solid #1F9D55;border-radius:980px;padding:16px 36px;font-size:28px;font-weight:600;letter-spacing:-.015em;white-space:nowrap;text-align:center;color:var(--tinte);box-shadow:0 18px 44px -18px rgb(31 157 85/.35)}
+.schluss span{color:#14713B}
+.herkunft{position:absolute;left:0;right:0;top:722px;text-align:center;font-size:16px;font-weight:500;color:var(--tinte-2)}
+
+/* ---------- Erklärung des Begriffs: gleitet oben herein, Pfeil zeigt auf „GEO“ in der Überschrift (x = 180) ---------- */
+.geo{position:absolute;left:30px;top:0;z-index:5}
+.geo[data-schritt]{visibility:hidden;transform:translateY(-90px);transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s linear .7s}
+.geo[data-schritt].an{visibility:visible;transform:none;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.geo .spitze{position:absolute;left:140px;top:0;display:block}
+.geo .stiel{position:absolute;left:148.5px;top:3px;width:3px;height:33px;border-radius:2px;background:#1F9D55;transition:height .6s cubic-bezier(.5,0,.2,1)}
+.geo .gk{margin-top:36px;background:#fff;border:2px solid #1F9D55;border-radius:22px;padding:16px 26px 17px;box-shadow:0 18px 44px -18px rgb(31 157 85/.35);white-space:nowrap;transition:margin-top .6s cubic-bezier(.5,0,.2,1),padding .6s cubic-bezier(.5,0,.2,1),border-color .6s ease,box-shadow .6s ease}
+.geo .gw{font-size:31px;font-weight:500;letter-spacing:-.02em;line-height:1.2;color:var(--tinte);transition:font-size .6s cubic-bezier(.5,0,.2,1)}
+.geo .gw b{font-weight:600;color:#14713B;text-decoration:underline;text-decoration-thickness:.1em;text-underline-offset:.16em}
+.geo .gu{font-size:20px;font-weight:500;line-height:26px;color:var(--tinte-2);margin-top:6px;max-height:26px;overflow:hidden;transition:max-height .6s cubic-bezier(.5,0,.2,1),margin-top .6s cubic-bezier(.5,0,.2,1),opacity .3s ease}
+/* ab Klick 3 dezent: einzeilig, klein, bleibt unter „GEO“ stehen */
+.geo.alt .stiel{height:11px}
+.geo.alt .gk{margin-top:14px;padding:8px 18px 9px;border-color:var(--haar);box-shadow:none}
+.geo.alt .gw{font-size:20px}
+.geo.alt .gu{max-height:0;margin-top:0;opacity:0}
+body.statisch .geo,body.statisch .geo *{transition:none!important}
+</style></head><body>
+
+<!-- Chatfenster: steht von Anfang an, rückt bei Klick 3 nach links -->
+<div class="fl-karte chat" data-ab="3">
+ <div class="ckopf"><img src="logos/openai.svg" alt="">ChatGPT</div>
+ <div class="blase" data-ab="1">Welche Erfahrungen gibt es mit dem Seestar S50 Pro?</div>
+ <div class="antw" data-ab="1">
+  <div class="ava"><img src="logos/openai.svg" alt=""></div>
+  <div style="flex:1;padding-top:11px">
+   <div class="zl" style="--b:100%;--i:0"></div>
+   <div class="zl" style="--b:92%;--i:1"></div>
+   <div class="zl" style="--b:97%;--i:2"></div>
+   <div class="zl" style="--b:58%;--i:3"></div>
+   <div class="zl" style="--b:95%;--i:4;margin-top:24px"></div>
+   <div class="zl" style="--b:71%;--i:5"></div>
+   <div class="chips">
+    <div class="chip stg"><img src="logos/sterngucker-icon.png" alt="">sterngucker.de</div>
+    <div class="chip leer"></div>
+    <div class="chip leer" style="width:92px"></div>
+   </div>
+  </div>
+ </div>
+ <div class="ein"><span class="ph">Frage stellen</span><span data-schritt="1" data-art="still" data-tippen data-warte="300">Welche Erfahrungen gibt es mit dem Seestar S50 Pro?</span><i class="cur"></i><span class="ab"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+</div>
+
+<!-- Klick 2: Was heißt GEO? Pfeil sitzt bei x = 180 genau unter dem Wort in der Überschrift. Ab Klick 3 klein. -->
+<div class="geo" data-schritt="2" data-bis="3" data-bis-art="alt">
+ <svg class="spitze" width="20" height="12" viewBox="0 0 20 12" fill="none" stroke="#1F9D55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l7-7.5 7 7.5"/></svg><i class="stiel"></i>
+ <div class="gk"><div class="gw"><b>G</b>enerative <b>E</b>ngine <b>O</b>ptimization</div><div class="gu">gefunden werden in KI-Antworten</div></div>
+</div>
+
+<!-- Klick 3: die Zahl dazu, Quellenzeile · Klick 4: loba.de, die übrigen Werte und der Kernsatz -->
+<div class="fl-karte zk" data-schritt="3" style="--i:3">
+ <div class="zt">Erwähnungen in KI-Antworten</div>
+ <div class="rei">
+  <div class="lt"><div class="dom"><span class="fl-ic"><img src="logos/sterngucker-icon.png" alt=""></span>sterngucker.de</div><div class="wert">5.500</div></div>
+  <div class="fl-balken" style="--w:100%;--i:4"><i></i></div>
+ </div>
+ <div class="rei lob" data-schritt="4" data-art="still">
+  <div class="lt"><div class="dom"><span class="fl-ic"><img src="logos/loba-icon.png" alt=""></span>loba.de</div><div class="wert">58</div></div>
+  <div class="fl-balken grau" style="--w:1.1%"><i></i></div>
+ </div>
+ <div class="tab" data-schritt="4" style="--i:4">
+  <div class="tz tk"><span></span><b>loba.de</b><b>sterngucker.de</b></div>
+  <div class="tz"><span>Besucher pro Monat über Google</span><b>827</b><b>77.100</b></div>
+  <div class="tz"><span>Suchbegriffe, bei denen man gefunden wird</span><b>58</b><b>5.300</b></div>
+  <div class="tz dr"><span>Domain-Stärke (DR)</span><b class="l"><span class="fl-pille"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>stärker</span>68</b><b>38</b></div>
+ </div>
+</div>
+
+<div class="schluss" data-schritt="4" style="--i:9">Die starke Domain ist schon da. <span>Mit KI lässt sich viel mehr daraus machen.</span></div>
+<div class="herkunft" data-schritt="3" data-art="still" style="--i:7">Quelle: Ahrefs Site Explorer, Abruf 24.11.2026, Schätzwerte. Beide Seiten gefiltert auf Websitebesucher aus Deutschland.</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

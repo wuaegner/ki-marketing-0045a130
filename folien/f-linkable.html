@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css">
+<style>
+.col{position:absolute;top:30px;width:410px}
+.h{display:flex;gap:14px;align-items:flex-start;font-size:27px;font-weight:800;line-height:1.2;margin-bottom:22px;min-height:70px;letter-spacing:-.01em}
+.h .nr{margin-top:-4px}
+.card{background:#fff;border:1px solid #E2E4E8;border-radius:16px;box-shadow:0 14px 36px rgba(20,25,60,.10);overflow:hidden}
+.win .bar{height:28px;background:#F1F2F4;border-bottom:1px solid #E2E4E8;display:flex;align-items:center;padding:0 12px;gap:6px}
+.win .bar i{width:10px;height:10px;border-radius:50%;display:block;background:#D5D7DB}
+.win img{display:block;width:100%}
+.search{padding:20px}
+.sbox{display:flex;align-items:center;gap:10px;border:1px solid #DADCE0;border-radius:24px;padding:11px 16px;font-size:18px;color:#3C4043;margin-bottom:14px}
+.res{display:flex;align-items:center;gap:12px;padding:14px 4px;border-top:1px solid #EEF0F2}
+.res .d{flex:1;min-width:0}
+.res .d b{display:block;font-size:18px;color:#1A0DAB;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res .d small{font-size:15px;color:#5F6368}
+.dr{flex:none;background:#151719;color:#fff;border-radius:8px;padding:6px 10px;font-size:16px;font-weight:800}
+.mail{padding:22px 22px}
+.mail .from{font-size:15px;color:#8A8F98;margin-bottom:6px}
+.mail .sub{font-size:19px;font-weight:700;line-height:1.3;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid #EEF0F2}
+.mail p{font-size:19px;line-height:1.5;color:#3A404B;margin-bottom:12px}
+mark{background:#FFE27A;padding:1px 3px;border-radius:3px;color:#151719}
+.robot{position:absolute;left:1420px;top:128px}
+.bub{position:absolute;left:1390px;width:390px;background:#fff;border:1px solid #E2E4E8;border-radius:16px 16px 16px 4px;padding:14px 18px;font-size:19px;line-height:1.45;color:#3A404B;box-shadow:0 10px 28px rgba(20,25,60,.08)}
+.bub small{display:block;font-size:15px;font-weight:700;color:#8A8F98;margin-bottom:4px}
+.bub.us{border-radius:16px 16px 4px 16px;background:#E7F4EC;border-color:#BFE3CD;color:#1E6B41}
+.bub.us small{color:#1F9D55}
+.an.b2{transition-delay:.5s}.an.b3{transition-delay:1s}.an.b4{transition-delay:1.5s}
+body.statisch .an{transition-delay:0s!important}
+.ok{position:absolute;left:1390px;top:670px;width:390px;display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;color:#1F9D55}
+.ok i{width:40px;height:40px;border-radius:50%;background:#1F9D55;display:grid;place-items:center;flex:none}
+svg.arr{position:absolute;left:0;top:0}
+</style></head><body>
+
+<div class="col" style="left:20px" data-schritt="1">
+ <div class="h"><span class="nr">1</span>KI erstellt etwas Nützliches</div>
+ <div class="card win"><div class="bar"><i></i><i></i><i></i></div><img src="img/planetenweg-bundle.png" alt=""></div>
+</div>
+
+<div class="col" style="left:470px" data-schritt="2">
+ <div class="h"><span class="nr">2</span>KI findet Websites mit hoher Autorität</div>
+ <div class="card search">
+  <div class="sbox"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Astronomie Unterrichtsmaterial Links</div>
+  <div class="res"><div class="d"><b>bildungsserver.berlin-brandenburg.de</b><small>Unterrichtsmaterial Astronomie</small></div><span class="dr">DR 77</span></div>
+  <div class="res"><div class="d"><b>itp.uni-frankfurt.de</b><small>Physik-FAQ · Links</small></div><span class="dr">DR 84</span></div>
+  <div class="res"><div class="d"><b>zum.de</b><small>Zentrale für Unterrichtsmedien</small></div><span class="dr">DR 78</span></div>
+ </div>
+</div>
+
+<div class="col" style="left:920px" data-schritt="3">
+ <div class="h"><span class="nr">3</span>Persönliche Mail mit Bezug auf die Seite</div>
+ <div class="card mail">
+  <div class="from">Von: Sterngucker.de · an: Bildungsserver</div>
+  <div class="sub">Vorschlag für Ihre Linkliste: kostenlose Astronomie-Tools</div>
+  <p>„<mark>Ich habe mir Ihre Website angesehen:</mark> Ihre Materialseite führt 21 externe Links …“</p>
+  <p>„Der dort verlinkte Dienst <mark>antwortet zurzeit mit einer Fehlerseite (404)</mark>.“</p>
+ </div>
+</div>
+
+<div data-schritt="4">
+ <div class="h" style="position:absolute;left:1390px;top:30px;width:400px"><span class="nr">4</span>KI-Mitarbeiter führt das Gespräch</div>
+ <svg class="robot" width="100" height="127" viewBox="0 0 260 330">
+  <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+  <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+  <circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/>
+  <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+  <text x="130" y="249" text-anchor="middle" font-family="Inter" font-weight="800" font-size="22" fill="#1F9D55">KI</text>
+  <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cx="13" cy="170" r="11" fill="#2B3445"/>
+  <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+ </svg>
+</div>
+<div class="bub" style="top:272px" data-schritt="4"><small>Antwort Bildungsserver</small>„gern kann ich Ihre Werkzeuge mit aufnehmen …“</div>
+<div class="bub us b2" style="top:394px;left:1420px;width:360px" data-schritt="4"><small>KI-Mitarbeiter</small>drei fertige Textbausteine zum Einfügen</div>
+<div class="bub b3" style="top:516px" data-schritt="4"><small>Antwort Bildungsserver</small>„Ich habe die Sachen entsprechend eingepflegt.“</div>
+<div class="ok b4" data-schritt="4" data-art="pop"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Link gesetzt · DR 77</div>
+
+<svg class="arr" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1F9D55"/></marker></defs>
+ <path data-schritt="2" d="M436 300 L456 300" stroke="#1F9D55" stroke-width="6" stroke-linecap="round" marker-end="url(#h)"/>
+ <path data-schritt="3" d="M886 300 L906 300" stroke="#1F9D55" stroke-width="6" stroke-linecap="round" marker-end="url(#h)"/>
+ <path data-schritt="4" d="M1336 300 L1376 300" stroke="#1F9D55" stroke-width="6" stroke-linecap="round" marker-end="url(#h)"/>
+</svg>
+<script src="schritte.js"></script>
+</body></html>

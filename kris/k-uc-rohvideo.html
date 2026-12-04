@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de" style="font-size:20px"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>YouTube-Videos editieren</title>
+<link rel="stylesheet" href="../folien/basis.css"><link rel="stylesheet" href="kris.css"><link rel="stylesheet" href="look.css">
+<style>
+/* Nur diese Folie: Das Video steht im Vordergrund und füllt die ganze Breite (Kris, 26.11.). 3 Klicks, data-ph "L2 K3":
+   0 links die Rohaufnahme, rechts fehlt der Film.   1 der Befehl.   2 das Vorher-Nachher-Video läuft (mit Ton).   3 die Zahlen.
+   Die sieben Stationen unter dem Video hängen an der Laufzeit des Videos, nicht an Klicks: Das Skript unten setzt .jetzt und .war
+   aus data-von/data-bis (Sekunden). Das Video ist auf den Streifen mit beiden Hälften zugeschnitten (1920 × 650).
+   Quelle: video-editor/projects/longform/idee/ki_videoschnitt_demo (final_vorher_nachher.mp4, cut/_plan.json, edl/, _bau/ton.log, _kosten.jsonl). */
+.rv-buehne { position: absolute; left: 0; top: 0; width: 1740px; height: 589px; border-radius: 18px; overflow: hidden; background: #0E0E12; box-shadow: var(--schatten); }
+.rv-buehne video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #0E0E12; }
+.rv-film[data-schritt] { transform: none; }
+.rv-roh { position: absolute; left: 35px; top: 79px; width: 818px; height: 460px; object-fit: cover; }
+.rv-slot { position: absolute; left: 887px; top: 79px; width: 818px; height: 460px; border: 1.5px dashed rgb(255 255 255 / .38); border-radius: 6px; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: #fff; font-size: 34px; font-weight: 600; letter-spacing: -.02em; }
+.rv-slot small, .rv-kopf small { display: block; font-size: 18px; font-weight: 500; letter-spacing: 0; color: rgb(255 255 255 / .7); }
+.rv-slot i, .rv-kopf i { font-style: normal; border-radius: 980px; padding: 5px 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.rv-slot i { background: #FF9F0A; color: #fff; }
+.rv-kopf { position: absolute; left: 35px; top: 18px; display: flex; align-items: center; gap: 12px; color: #fff; font-size: 22px; font-weight: 600; letter-spacing: -.015em; }
+.rv-kopf i { background: #1F9D55; color: #fff; }
+.rv-vor { transition: opacity .4s ease; }
+body.ph-L .rv-vor { opacity: 0; }
+.rv-alles { transition: opacity .4s ease, transform .6s cubic-bezier(.5,0,.2,1); }
+body.ph-K .rv-buehne { opacity: 0; transform: translateY(-30px) scale(.97); pointer-events: none; }
+/* Stationen unter dem Video */
+.rv-st { position: absolute; left: 0; top: 606px; width: 1740px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; list-style: none; opacity: 0; transition: opacity .4s ease .3s, transform .8s cubic-bezier(.5,0,.2,1) .2s; }
+body.ph-L .rv-st { opacity: 1; }
+.rv-st li { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; padding: 12px 4px 0; border-top: 3px solid #D8DADF; opacity: .34; transition: opacity .35s ease, border-color .35s ease; }
+.rv-st li .logo, .rv-st li .mensch { font-size: 13px; padding: 4px 10px 4px 6px; gap: 6px; border-radius: 980px; }
+.rv-st li > .logo, .rv-st li > .mensch { justify-self: start; align-self: center; }
+.rv-st li .logo img { width: 16px; height: 16px; }
+.rv-st li .mensch::before { width: 18px; height: 18px; background-size: 12px; }
+.rv-st li b { display: block; margin-top: 9px; font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--tinte); }
+.rv-st li small { display: block; margin-top: 4px; font-size: 16.5px; font-weight: 500; line-height: 1.25; color: var(--tinte-2); }
+.rv-st li.jetzt { opacity: 1; border-color: var(--ki, #2D6CF0); }
+.rv-st li.war, body.ph-K .rv-st li { opacity: 1; border-color: #1F9D55; }
+.rv-st li.jetzt::after { content: ""; position: absolute; left: 0; top: -3px; height: 3px; width: 100%; background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / .8), rgb(255 255 255 / 0)) 0 0 / 40% 100% no-repeat; animation: rv-lauf 1.4s linear infinite; }
+@keyframes rv-lauf { from { background-position: -40% 0; } to { background-position: 140% 0; } }
+/* Klick 3: die Reihe rückt in die Mitte, jede Station zeigt ihre Zahl */
+.rv-fk { margin-top: 18px; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.rv-fk strong { display: block; font-size: 84px; font-weight: 600; letter-spacing: -.045em; line-height: 1; color: #14713B; }
+.rv-fk span { display: block; margin-top: 8px; font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--tinte); }
+.rv-fk em { display: block; margin-top: 7px; font-style: normal; font-size: 16.5px; font-weight: 500; line-height: 1.3; color: var(--tinte-2); }
+body.ph-K .rv-st { transform: translateY(-470px); }
+body.ph-K .rv-fk { opacity: 1; transform: none; transition-delay: calc(1s + var(--k) * .14s); }
+.rv-fkopf { position: absolute; left: 0; top: 78px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tinte-2); }
+</style></head>
+<body id="uc-rohvideo" class="uc">
+<div class="ab" data-ph="L2 K3">
+    <div class="mark-box">
+      <div class="rv-buehne rv-alles">
+        <img class="rv-roh rv-vor" src="assets/rv/roh.jpg" alt="Rohaufnahme vor grünem Tuch">
+        <p class="rv-kopf rv-vor"><i>Ausgangsmaterial</i>Die Rohaufnahme<small>76 Sekunden vor grünem Tuch, mit Versprecher</small></p>
+        <div class="rv-slot rv-vor"><i>Fehlt</i>Der fertige Film<small>Schnitt, Hintergrund, Grafik, Ton.<br>Von Hand sitzt man dafür Stunden im Schnittprogramm.</small></div>
+        <div class="rv-film" data-schritt="2" data-art="still"><video id="film" data-auto controls playsinline preload="none" poster="assets/rv/poster.jpg" src="assets/rv/vorher-nachher.mp4"></video></div>
+      </div>
+      <ol class="rv-st"><li data-von="0" data-bis="12.7" style="--k:0"><span class="logo grau">Skript</span><div class="rv-kp"><b>tauscht den Hintergrund</b><small>grünes Tuch raus, Raum rein</small></div><div class="rv-fk"><strong>1</strong><span>Rohaufnahme</span><em>76 Sekunden vor grünem Tuch, in einem Stück. Mehr liefert der Mensch nicht.</em></div></li><li data-von="12.7" data-bis="29" style="--k:1"><span class="logo"><img src="assets/logos/elevenlabs.svg" alt="">ElevenLabs</span><div class="rv-kp"><b>hört zu</b><small>schreibt jedes Wort mit</small></div><div class="rv-fk"><strong>177</strong><span>Wörter mitgeschrieben</span><em>jedes mit Zeitmarke. Kosten: 8 Cent.</em></div></li><li data-von="29" data-bis="37.4" style="--k:2"><span class="logo grau">Skript</span><div class="rv-kp"><b>schneidet</b><small>Versprecher, Pausen, Atem</small></div><div class="rv-fk"><strong>8</strong><span>Schnitte</span><em>sechs Atemholer, ein Versprecher, eine Pause. Aus 76 werden 68 Sekunden.</em></div></li><li data-von="37.4" data-bis="50" style="--k:3"><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><div class="rv-kp"><b>gestaltet</b><small>Grafik zu jedem Stichwort</small></div><div class="rv-fk"><strong>16</strong><span>Abschnitte</span><em>5 davon als Vollbild-Grafik, dazu 11 Einblendungen neben dem Sprecher.</em></div></li><li data-von="50" data-bis="56.2" style="--k:4"><span class="logo grau">Skript</span><div class="rv-kp"><b>mischt den Ton</b><small>Geräusche, Musik, Lautstärke</small></div><div class="rv-fk"><strong>102</strong><span>Geräusche</span><em>an den Schnitten, dazu Musik. Lautstärke −14,5 LUFS, das Maß für YouTube.</em></div></li><li data-von="56.2" data-bis="67.6" style="--k:5"><span class="mensch">Mensch</span><div class="rv-kp"><b>sichtet jede Szene</b><small>und sagt, was raus muss</small></div><div class="rv-fk"><strong>0</strong><span>Schnitte von Hand</span><em>Der Mensch sieht jede Szene an. Geschnitten hat er nichts.</em></div></li><li data-von="67.6" data-bis="999" style="--k:6"><span class="logo grau">HeyGen</span><div class="rv-kp"><b>Avatar übernimmt</b><small>nicht gedreht, nur Text</small></div><div class="rv-fk"><strong>16</strong><span>Sekunden ohne Dreh</span><em>KI-Avatar mit geklonter Stimme, im Video so gekennzeichnet.</em></div></li></ol>
+      <p class="rv-fkopf" data-schritt="3" data-art="still" style="--i:7">Zahlen aus dem echten Lauf · Befehl /produktion</p>
+    </div>
+    <div class="ab-pr"><div class="ab-feld">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="ab-teil ab-cmd"><span class="ab-t" data-schritt="1" data-tippen data-warte="550">/produktion</span><small><b>Slash-Befehl</b>startet den Skill</small></span>
+      <span class="ab-teil"><span class="ab-t" data-schritt="1" data-tippen data-warte="1050">meine Rohaufnahme, fertig machen für YouTube</span><i class="caret"></i><small><b>Prompt</b>welche Aufnahme, für welchen Kanal</small></span>
+      <span class="ab-senden"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg></span>
+    </div></div>
+  </div>
+<script>
+// Stationen an die Laufzeit des Videos hängen
+(function () {
+  var film = document.getElementById('film'), st = Array.prototype.slice.call(document.querySelectorAll('.rv-st li'));
+  var setze = function () {
+    var t = film.currentTime, laeuft = t > 0.05 || !film.paused;
+    st.forEach(function (li) {
+      li.classList.toggle('jetzt', laeuft && t >= +li.dataset.von && t < +li.dataset.bis);
+      li.classList.toggle('war', laeuft && t >= +li.dataset.bis);
+    });
+  };
+  ['timeupdate', 'seeked', 'play', 'ended', 'emptied'].forEach(function (e) { film.addEventListener(e, setze); });
+})();
+</script>
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

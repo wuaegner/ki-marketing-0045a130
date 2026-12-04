@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de" style="font-size:20px"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>KI-Videos</title>
+<link rel="stylesheet" href="../folien/basis.css"><link rel="stylesheet" href="kris.css"><link rel="stylesheet" href="look.css">
+<style>
+/* Nur diese Folie: Comic-Video. Phasen: L Recherche, W Geschichten zur Wahl, B Storyboard, V Stimme, X Clips, S Schnitt und Zahlen, F Abnahme. Seit 30.11. ohne die Phase P (Prüfung und Kostenfreigabe).
+   Stationen, API-Tür, Felder, Karten und Befehlsfeld kommen aus dem Abschnitt „Ablauf-Folie“ in kris.css. */
+.cv-sheet { position: absolute; left: 260px; top: 0; width: 300px; height: 200px; border-radius: 24px; overflow: hidden; border: 1px solid rgb(0 0 0 / .09); transition: opacity .35s ease; }
+.cv-sheet img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cv-sheet .mark-tag { position: absolute; left: 14px; top: 14px; margin: 0; background: #1D1D1F; color: #fff; }
+body.ph-K .cv-sheet, body.ph-K .cv-film { opacity: 0 !important; pointer-events: none; }
+.cv-tl { margin: 14px 0 7px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tinte-2); display: flex; justify-content: space-between; }
+.cv-tl span { letter-spacing: 0; text-transform: none; font-size: 13.5px; font-weight: 500; opacity: 0; }
+.cv-reihe { display: flex; justify-content: space-between; }
+.cv-reihe .mark-slot { width: 150px; height: 267px; margin: 0; }
+.ab .cv-reihe .mark-slot .b { font-size: 15px; line-height: 1.3; padding: 0 10px; }
+.cv-kf { position: absolute; grid-area: auto !important; z-index: 2; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+body.ph-B .cv-kf { animation: ab-auf .45s ease var(--d) both; }
+body.ph-B .ab .ab-th { animation: ab-heim .9s cubic-bezier(.3,.9,.3,1) var(--d) both, ab-weg2 .3s ease calc(var(--d) + 1s) forwards; }
+body.ph-B .ab .ab-gut.cv-g1, body.ph-X .ab .ab-gut.cv-g3 { animation: ab-raus 1.1s cubic-bezier(.5,0,.3,1) var(--d) both; }
+body.ph-S .ab .ab-gut.cv-g1, body.ph-S .ab .ab-gut.cv-g3 { animation: none; }
+.cv-welle { height: 46px; display: flex; align-items: center; gap: 4px; padding: 0 14px; border-radius: 14px; background: rgb(0 0 0 / .04); }
+.cv-welle i { flex: 1; border-radius: 3px; background: var(--ki); transform: scaleY(0); }
+body.ph-V .cv-welle i { animation: cv-bar .35s cubic-bezier(.3,1.5,.5,1) calc(2s + var(--n) * 16ms) both; }
+body.ph-V .cv-tl .v { animation: ab-auf .4s ease 3.4s both; }
+.cv-clips { display: flex; gap: 14px; }
+.cv-clip { flex: 1; height: 62px; display: flex; align-items: center; gap: 12px; padding: 0 16px; border-radius: 14px; background: #1D1D1F; color: #fff; font-size: 16px; font-weight: 600; opacity: 0; }
+.cv-clip::before { content: ""; width: 0; height: 0; border-left: 13px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+.cv-clip small { margin-left: auto; font-size: 13.5px; font-weight: 500; opacity: .7; }
+body.ph-X .cv-clip { animation: ab-rein .45s cubic-bezier(.3,1.3,.5,1) var(--d) both; }
+.cv-ret { position: absolute; z-index: 3; left: var(--x); top: var(--y); --w: 60px; --h: 28px; opacity: 0; font-style: normal; background: var(--ki); color: #fff; border-radius: 980px; padding: 6px 14px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+body.ph-X .cv-ret { animation: ab-heim .9s cubic-bezier(.3,.9,.3,1) var(--d) both, ab-weg2 .3s ease calc(var(--d) + .9s) forwards; }
+/* Türen und Aufträge der eigenen Phasen */
+.ab .ab-api.cv-t, .ab .ab-pkt.cv-p { animation: none; }
+body.ph-V .ab .ab-api.cv-t2 { animation: ab-kurz 3s linear .3s both; }
+body.ph-X .ab .ab-api.cv-t3 { animation: ab-kurz 4.2s linear .2s both; }
+body.ph-V .ab .ab-pkt.cv-p2, body.ph-X .ab .ab-pkt.cv-p3 { animation: ab-raus 1.1s cubic-bezier(.5,0,.3,1) var(--d) both; }
+body.ph-V .ab-liste li.pv, body.ph-X .ab-liste li.px { animation: ab-wach .4s ease var(--d) both; }
+body.ph-V li.pv .ab-st::before, body.ph-X li.px .ab-st::before { animation: ab-dreh .8s linear infinite, ab-da var(--l, 3s) linear var(--d); }
+body.ph-V li.pv .ab-st::after, body.ph-X li.px .ab-st::after { animation: ab-auf .3s ease calc(var(--d) + var(--l, 3s)) both; }
+/* Eine Geschichte wird gewählt, die anderen treten zurück */
+body.ph-B .ab .ab-pop li.nein > i::after { animation: none; }
+body.ph-B .ab .ab-pop li.nein { opacity: .35; transition: opacity .3s ease .3s; }
+.cv-film { position: absolute; z-index: 6; left: 584px; top: 0; width: 896px; height: 712px; display: grid; place-items: center; border-radius: 24px; background: rgb(255 255 255 / .72); backdrop-filter: blur(6px); }
+.cv-film video { height: 640px; aspect-ratio: 9 / 16; border-radius: 26px; background: #000; box-shadow: 0 30px 70px -30px rgb(0 0 0 / .55), 0 0 0 6px #1D1D1F; }
+@keyframes cv-bar { to { transform: scaleY(1); } }
+</style></head>
+<body id="uc-comic-video" class="uc">
+<div class="ab" data-ph="L2 W2 B3 V4 X5 S6 F7" style="--tw:3s;--tx:1480px;--ty:203px;--tf:1.5s;--tb:1.8s;--ts:3.4s;--tl:1.2s;--ta:3.6s;--lx:-1192px;--ly:6px;--lz:1;--fl:620px">
+    <div class="mark-box">
+      <div class="cv-sheet"><img src="assets/fox/sheet.jpg" alt="Character Sheet des Fuchses"><i class="mark-tag">Kontext · Character Sheet</i></div>
+      <div class="ab-ktx" style="left:260px;top:220px;width:300px;height:292px;--d:.6s"><i class="mark-tag">Recherche</i>Zahlen
+        <small>Aus öffentlichen Quellen</small><ul><li class="s" style="--d:1.2s" data-c="0">Preisspanne</li><li style="--d:1.5s">Handelsstart</li><li class="s" style="--d:1.8s" data-c="1">Umsatz</li><li style="--d:2.1s">Verlust</li></ul>
+        <small>Regel</small><ul><li style="--d:2.5s">Jede Zahl mit Quelle</li></ul></div>
+      <div class="blog ganz" style="left:584px;width:896px"><div class="leiste"><i></i><i></i><i></i><span>Comic-Video · Der Börsengang-Coup</span><em class="e1">noch kein Bild</em><em class="e2 ab-hk">25,6 Sekunden</em></div>
+        <div class="seite" style="padding:8px 28px 0">
+          <p class="cv-tl">Storyboard</p>
+          <div class="cv-reihe"><div class="mark-slot" data-z="0"><span class="a">Bild 1</span><span class="b"><b>Szene</b>Am Seil in die Halle</span><img class="cv-kf" src="assets/fox/s2-a.jpg" alt="" style="--d:5.50s"><img class="ab-fin" src="assets/fox/s2-m.jpg" alt="" style="--d:1.60s"></div><div class="mark-slot" data-z="1"><span class="a">Bild 2</span><span class="b"><b>Szene</b>Durch die Laser</span><img class="cv-kf" src="assets/fox/s3-m.jpg" alt="" style="--d:5.64s"></div><div class="mark-slot" data-z="2"><span class="a">Bild 3</span><span class="b"><b>Szene</b>Am Rad des Tresors</span><img class="cv-kf" src="assets/fox/s4-a.jpg" alt="" style="--d:5.78s"></div><div class="mark-slot" data-z="3"><span class="a">Bild 4</span><span class="b"><b>Szene</b>An der Waage</span><img class="cv-kf" src="assets/fox/s5-a.jpg" alt="" style="--d:5.92s"><img class="ab-fin" src="assets/fox/s5-e.jpg" alt="" style="--d:1.75s"></div><div class="mark-slot" data-z="4"><span class="a">Bild 5</span><span class="b"><b>Szene</b>Das Finale</span><img class="cv-kf" src="assets/fox/poster.jpg" alt="" style="--d:6.06s"></div></div>
+          <p class="cv-tl">Stimme<span class="v">ElevenLabs · Stimme „Kalle“ · 31 Wörter</span></p>
+          <div class="cv-welle"><i style="--n:0;height:70%"></i><i style="--n:1;height:38%"></i><i style="--n:2;height:84%"></i><i style="--n:3;height:22%"></i><i style="--n:4;height:30%"></i><i style="--n:5;height:64%"></i><i style="--n:6;height:30%"></i><i style="--n:7;height:70%"></i><i style="--n:8;height:40%"></i><i style="--n:9;height:22%"></i><i style="--n:10;height:64%"></i><i style="--n:11;height:46%"></i><i style="--n:12;height:22%"></i><i style="--n:13;height:30%"></i><i style="--n:14;height:84%"></i><i style="--n:15;height:84%"></i><i style="--n:16;height:30%"></i><i style="--n:17;height:46%"></i><i style="--n:18;height:30%"></i><i style="--n:19;height:64%"></i><i style="--n:20;height:84%"></i><i style="--n:21;height:22%"></i><i style="--n:22;height:40%"></i><i style="--n:23;height:30%"></i><i style="--n:24;height:46%"></i><i style="--n:25;height:40%"></i><i style="--n:26;height:22%"></i><i style="--n:27;height:40%"></i><i style="--n:28;height:40%"></i><i style="--n:29;height:84%"></i><i style="--n:30;height:22%"></i><i style="--n:31;height:46%"></i><i style="--n:32;height:22%"></i><i style="--n:33;height:64%"></i><i style="--n:34;height:38%"></i><i style="--n:35;height:58%"></i><i style="--n:36;height:84%"></i><i style="--n:37;height:38%"></i><i style="--n:38;height:64%"></i><i style="--n:39;height:30%"></i><i style="--n:40;height:40%"></i><i style="--n:41;height:58%"></i><i style="--n:42;height:64%"></i><i style="--n:43;height:38%"></i><i style="--n:44;height:30%"></i><i style="--n:45;height:40%"></i><i style="--n:46;height:40%"></i><i style="--n:47;height:46%"></i><i style="--n:48;height:70%"></i><i style="--n:49;height:30%"></i><i style="--n:50;height:64%"></i><i style="--n:51;height:30%"></i><i style="--n:52;height:40%"></i><i style="--n:53;height:22%"></i><i style="--n:54;height:40%"></i><i style="--n:55;height:46%"></i><i style="--n:56;height:100%"></i><i style="--n:57;height:64%"></i><i style="--n:58;height:84%"></i><i style="--n:59;height:70%"></i><i style="--n:60;height:100%"></i><i style="--n:61;height:40%"></i><i style="--n:62;height:100%"></i><i style="--n:63;height:70%"></i><i style="--n:64;height:58%"></i><i style="--n:65;height:46%"></i><i style="--n:66;height:38%"></i><i style="--n:67;height:46%"></i><i style="--n:68;height:30%"></i><i style="--n:69;height:40%"></i><i style="--n:70;height:58%"></i><i style="--n:71;height:64%"></i><i style="--n:72;height:100%"></i><i style="--n:73;height:70%"></i><i style="--n:74;height:100%"></i><i style="--n:75;height:58%"></i><i style="--n:76;height:40%"></i><i style="--n:77;height:30%"></i><i style="--n:78;height:30%"></i><i style="--n:79;height:64%"></i><i style="--n:80;height:84%"></i><i style="--n:81;height:38%"></i><i style="--n:82;height:70%"></i><i style="--n:83;height:38%"></i></div>
+          <p class="cv-tl">Clips</p>
+          <div class="cv-clips"><div class="cv-clip" data-k="0" style="--d:4.2s">Clip 1<small>8 s · Kling</small></div><div class="cv-clip" data-k="1" style="--d:4.35s">Clip 2<small>8 s · Seedance</small></div><div class="cv-clip" data-k="2" style="--d:4.5s">Clip 3<small>8 s · Kling</small></div></div>
+        </div></div>
+      <div class="mark-h frei" style="left:0;top:100px;text-align:right;--d:.6s"><i class="mark-tag">Ausgangsmaterial</i><br>Die Figur<small>liegt im Kontext, seit dem letzten Beispiel</small></div>
+      <div class="mark-h frei mark-f" style="left:1512px;top:260px;--d:.9s"><i class="mark-tag">Fehlt</i><br>Ein Video<small>Bilder, Stimme, Bewegung, Zahlen</small></div>
+      <svg width="1740" height="730" fill="none" style="--d:1.1s"><defs><marker id="hf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#FF9F0A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="hg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#1F9D55" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g stroke-width="2.5" stroke-linecap="round"><path d="M236 100 L288 100" stroke="#1F9D55" marker-end="url(#hg)"/><path d="M1504 260 L1444 260" stroke="#FF9F0A" marker-end="url(#hf)"/></g></svg>
+      <div class="ab-status" data-schritt="2" data-art="still"><span class="ab-t12"><i class="mark-tag t1">Skill läuft</i><i class="mark-tag ta">Wartet auf Auswahl</i></span><i class="mark-tag t3 ab-hk">Abgenommen</i><br>/comic-video-erstellen<small>Börsengang als Comic-Story</small></div>
+      <ol class="ab-liste" data-schritt="2" data-art="still" style="top:6px;gap:10px">
+        <li class="pa" style="--d:.3s;--l:2.4s"><i class="ab-st" style="--d:.3s"></i><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><b>recherchiert</b></li>
+        <li class="p2"><i class="ab-st"></i><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><b>macht Vorschläge</b></li>
+        <li class="pb" style="--d:2.3s;--l:3.5s"><i class="ab-st" style="--d:2.3s"></i><span class="logo"><img src="../folien/logos/openai.svg" alt="">OpenAI</span><b>malt die Szenen</b><small>Das Sheet geht mit.</small></li>
+        <li class="pv" style="--d:.2s;--l:3.2s"><i class="ab-st" style="--d:.2s"></i><span class="logo"><img src="assets/logos/elevenlabs.svg" alt="">ElevenLabs</span><b>spricht den Fuchs</b></li>
+        <li class="px" style="--d:.3s;--l:4.2s"><i class="ab-st" style="--d:.3s"></i><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.500v5l4.500-2.500z" fill="#1D1D1F"/></svg>Video-KI</span><b>baut 3 Clips</b><small>Kling und Seedance</small></li>
+        <li class="ps" style="--d:.1s;--l:2.3s"><i class="ab-st" style="--d:.1s"></i><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>Skript</span><b>setzt die Zahlen</b></li>
+        <li class="frei"><i class="ab-st"></i><span class="mensch">Mensch</span><b>nimmt ab</b></li>
+      </ol>
+      <svg class="ab-leit" width="1740" height="730" fill="none"><g stroke="#2D6CF0" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"><path d="M688 248 L1480 203"/><path d="M860 248 L1480 203"/><path d="M1032 248 L1480 203"/><path d="M1204 248 L1480 203"/><path d="M1376 248 L1480 203"/></g></svg>
+      <i class="ab-pkt" style="--x:688px;--y:248px;--d:2.50s">Auftrag</i><i class="ab-pkt" style="--x:860px;--y:248px;--d:2.62s">Auftrag</i><i class="ab-pkt" style="--x:1032px;--y:248px;--d:2.74s">Auftrag</i><i class="ab-pkt" style="--x:1204px;--y:248px;--d:2.86s">Auftrag</i><i class="ab-pkt" style="--x:1376px;--y:248px;--d:2.98s">Auftrag</i><img class="ab-th" src="assets/fox/s2-a.jpg" alt="" style="--w:56px;--h:100px;--x:660px;--y:198px;--d:4.40s"><img class="ab-th" src="assets/fox/s3-m.jpg" alt="" style="--w:56px;--h:100px;--x:832px;--y:198px;--d:4.54s"><img class="ab-th" src="assets/fox/s4-a.jpg" alt="" style="--w:56px;--h:100px;--x:1004px;--y:198px;--d:4.68s"><img class="ab-th" src="assets/fox/s5-a.jpg" alt="" style="--w:56px;--h:100px;--x:1176px;--y:198px;--d:4.82s"><img class="ab-th" src="assets/fox/poster.jpg" alt="" style="--w:56px;--h:100px;--x:1348px;--y:198px;--d:4.96s"><i class="ab-gut cv-g1" style="--x:410px;--y:100px;--tx:1480px;--ty:203px;--d:2.2s">Character Sheet</i><i class="ab-pkt cv-p cv-p2" style="--x:1032px;--y:450px;--ty:308px;--d:.6s">Sprechtext</i><i class="ab-pkt cv-p cv-p3" style="--x:774px;--y:248px;--ty:387px;--d:0.60s">Startbild + Schlüsselbilder</i><i class="ab-pkt cv-p cv-p3" style="--x:1032px;--y:248px;--ty:387px;--d:0.75s">Startbild + Schlüsselbilder</i><i class="ab-pkt cv-p cv-p3" style="--x:1290px;--y:248px;--ty:387px;--d:0.90s">Startbild + Schlüsselbilder</i><i class="ab-gut cv-g3" style="--x:410px;--y:100px;--tx:1480px;--ty:387px;--d:.4s">Figur</i><i class="cv-ret" style="--x:718px;--y:534px;--ty:387px;--d:3.10s">Clip</i><i class="cv-ret" style="--x:1002px;--y:534px;--ty:387px;--d:3.25s">Clip</i><i class="cv-ret" style="--x:1286px;--y:534px;--ty:387px;--d:3.40s">Clip</i><i class="ab-gut" style="--x:348px;--y:326px;--tx:688px;--ty:178px;--d:.4s">Zahl</i><i class="ab-gut" style="--x:470px;--y:365px;--tx:1204px;--ty:178px;--d:.55s">Zahl</i>
+      <div class="ab-api">API<small>die Tür nach draußen</small></div><div class="ab-api cv-t cv-t2" style="--ty:308px">API<small>die Tür nach draußen</small></div><div class="ab-api cv-t cv-t3" style="--ty:387px">API<small>die Tür nach draußen</small></div>
+      <div class="ab-pop"><div class="ab-karte">
+        <p class="ab-pk"><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span>schlägt drei Geschichten vor<i class="mark-tag">Wartet auf Auswahl</i></p>
+        <ol>
+          <li class="nein" style="--d:.15s"><i></i><div><small>Vorschlag A</small>Die Verfolgungsjagd</div></li>
+          <li style="--d:.3s"><i></i><div><small>Vorschlag B</small>Der Einbruch<em>der Fuchs steigt in die Börse ein und wägt die Zahlen ab</em></div></li>
+          <li class="nein" style="--d:.45s"><i></i><div><small>Vorschlag C</small>Die Reise</div></li>
+        </ol>
+        <p class="ab-pf"><span class="mensch">Ein Mensch wählt</span><span class="ab-knopf">Vorschlag B nehmen</span></p>
+      </div></div>
+      <div class="cv-film" data-schritt="7" data-art="still"><video data-auto controls playsinline preload="none" poster="assets/fox/poster.jpg" src="assets/fox/coup.mp4"></video></div>
+    </div>
+    <div class="ab-pr"><div class="ab-feld" style="width:1560px">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="ab-teil ab-cmd"><span class="ab-t" data-schritt="1" data-tippen data-warte="550">/comic-video-erstellen</span><small><b>Slash-Befehl</b>startet den Skill</small></span>
+      <span class="ab-teil"><span class="ab-t" data-schritt="1" data-tippen data-warte="1050">Börsengang: Der Fuchs erzählt in 25 bis 30 Sekunden eine Comic-Story</span><i class="caret"></i><small><b>Prompt</b>das Thema und die Länge</small></span>
+      <span class="ab-senden"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg></span>
+    </div></div>
+  </div>
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

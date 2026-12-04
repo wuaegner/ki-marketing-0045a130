@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css">
+<link rel="stylesheet" href="flo-look.css">
+<style>
+/* Folie 3. Kris' Zeile (data-schritt="2" class="kris") setzt kris/einbauen.py aus kris/uebergabe/erwartet.html ein: Aufbau der Zeile nicht ändern. */
+.wer{position:absolute;left:30px;display:flex;flex-direction:column;align-items:center;gap:14px;width:170px;font-size:24px;font-weight:600;letter-spacing:-.015em;color:var(--tinte)}
+.wer img{width:128px;height:128px;border-radius:50%;object-fit:cover;border:4px solid #fff;box-shadow:0 1px 2px rgb(0 0 0/.06),0 12px 26px -10px rgb(0 0 0/.28)}
+.wer .was{margin-top:-8px;font-size:15px;font-weight:600;letter-spacing:.02em;color:#14713B;white-space:nowrap}
+.reihe{position:absolute;left:240px;right:40px;display:flex;gap:22px}
+.c{position:relative;flex:1;background:#fff;border:1px solid var(--haar);border-radius:24px;box-shadow:var(--schatten);padding:30px;display:flex;flex-direction:column;justify-content:space-between}
+.c .i{flex:none;width:60px;height:60px;border-radius:18px;background:rgb(31 157 85/.1);display:grid;place-items:center}
+.c .t{font-size:30px;font-weight:600;line-height:1.14;letter-spacing:-.025em;color:var(--tinte)}
+.c .t small{display:block;margin-bottom:10px;font-size:14px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#14713B}
+.c .t b{font-weight:600;color:#14713B}
+.c .t .gross{display:block;font-size:58px;letter-spacing:-.04em;line-height:1;margin-bottom:4px;color:#14713B}
+.kris .c{background:#F5F5F7;box-shadow:none}
+.kris .c .i{background:#fff}
+/* Karten kommen nacheinander */
+.an .wer,.an .c{animation:rein .6s cubic-bezier(.2,.7,.2,1) both}
+.an .c:nth-child(1){animation-delay:.12s}.an .c:nth-child(2){animation-delay:.24s}.an .c:nth-child(3){animation-delay:.36s}.an .c:nth-child(4){animation-delay:.48s}
+@keyframes rein{from{opacity:0;transform:translateY(22px) scale(.96)}to{opacity:1;transform:none}}
+.end{position:absolute;left:600px;width:600px;top:650px;display:flex;justify-content:center;align-items:center;gap:14px;background:#fff;border:1.5px solid #1F9D55;border-radius:980px;padding:14px 34px;font-size:26px;font-weight:600;letter-spacing:-.015em;color:#14713B;white-space:nowrap}
+</style></head><body>
+<div data-schritt="1" class="flo">
+ <div class="wer" style="top:82px"><img src="../assets/bilder/flo-portrait.jpg" alt="">Florian<span class="was">Was möglich ist</span></div>
+ <div class="reihe" style="top:50px;height:250px">
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><div class="t"><small>Mehr Besucher</small>Besucher und Umsatz <b>verzehnfacht mit KI</b></div></div>
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></div><div class="t"><small>Mehr Kunden</small>KI-Agent steuert <b>Google und Meta Ads</b></div></div>
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><div class="t"><small>Mehr Zeit</small>KI spart <b>10 Stunden pro Woche</b></div></div>
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><div class="t"><small>Die Grundlage</small><b>Ein Firmenwissen</b> für Mensch und Agent</div></div>
+ </div>
+</div>
+<div data-schritt="2" class="kris">
+ <div class="wer" style="top:372px"><img src="../assets/bilder/kris-portrait.jpg" alt="">Kris<span class="was">Wie es funktioniert</span></div>
+ <div class="reihe" style="top:340px;height:250px">
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg></div><div class="t"><small>Grundlagen</small>Skills, Agenten und <b>Schnittstellen</b></div></div>
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg></div><div class="t"><small>Kontext</small>Die KI weiß nur, <b>was man ihr mitgibt</b></div></div>
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div><div class="t"><small>Praxis</small><b>12 Use Cases</b> von Bild bis Video</div></div>
+  <div class="c"><div class="i"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div><div class="t"><small>Qualität</small>Agenten prüfen, <b>der Mensch gibt frei</b></div></div>
+ </div>
+</div>
+<div class="end" data-schritt="2" style="transition-delay:1.2s"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Zum Schluss: Ihre Fragen</div>
+<script src="schritte.js"></script>
+</body></html>

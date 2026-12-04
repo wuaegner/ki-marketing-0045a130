@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- „Use Case: Affiliate-Website verzehnfacht Besucher und Umsatz durch KI“ (bis 29.11.2026 „SEO: Websitebesucher 10× durch KI“): echter GA4-Screenshot, Texte und Zahlen wie bisher.
+     Start: Kurve bis Juli, rechts „vorher 9.000“ · Klick 1: Roboter fährt zum August, „ab August: KI-Team an Bord“
+     · Klick 2: Verlauf ab August wird aufgedeckt, 100.000+ zählt hoch (Klick 3 mit grüner Markierung entfernt, Flo 29.11.2026). -->
+<style>
+.ga{left:24px;top:20px;width:1300px;height:683px;background:#fff}
+/* Deckel über dem Verlauf ab August, wird beim Klick nach rechts weggezogen; davor läuft eine grüne Lesekante */
+.deckel{position:absolute;left:866px;top:235px;width:434px;height:388px;background:#fff;transform-origin:100% 50%;transition:transform 1.5s cubic-bezier(.5,0,.2,1)}
+.deckel.an{transform:scaleX(0)}
+.kante{position:absolute;left:866px;top:235px;width:70px;height:388px;margin-left:-70px;opacity:0;background:linear-gradient(to right,rgb(43 184 105/0),rgb(43 184 105/.3));border-right:3px solid #2BB869;pointer-events:none}
+.kante.an{animation:kante 1.5s cubic-bezier(.5,0,.2,1) both}
+@keyframes kante{0%{opacity:0;transform:none}8%,88%{opacity:1}100%{opacity:0;transform:translateX(434px)}}
+body.statisch .deckel{transition:none}
+svg.lin{position:absolute;left:0;top:0;pointer-events:none}
+.rb{left:246px;top:262px;opacity:0;--rx:-215px;--ry:60px}
+.fl-robo.rb[data-ab]{transition:transform 1.1s cubic-bezier(.5,0,.2,1),opacity .35s ease}
+.rb.an{opacity:1}
+.tag{position:absolute;left:414px;top:286px;font-size:31px;font-weight:600;letter-spacing:-.02em;color:var(--tinte);line-height:1.2}
+.tag span{color:#1F9D55}
+.tag[data-schritt].an{transition-delay:.8s}
+.kreis{transform-box:fill-box;transform-origin:center;animation:dreh 9s linear infinite}
+@keyframes dreh{to{transform:rotate(360deg)}}
+.erg{position:absolute;left:1372px;width:404px}
+.erg .kl{font-size:24px;font-weight:600;letter-spacing:-.01em;color:var(--tinte-2)}
+.erg .za{display:block;font-size:58px;font-weight:600;letter-spacing:-.03em;color:#8E8E93;margin-top:4px;line-height:1.05}
+.erg.neu .kl{color:#14713B}
+.erg.neu .za{font-size:80px;color:#1F9D55;letter-spacing:-.04em}
+.erg .ein{margin-top:12px;font-size:24px;font-weight:500;color:var(--tinte-2)}
+.pf{position:absolute;left:1380px;top:268px}
+.her{position:absolute;left:24px;top:722px;font-size:16px;font-weight:500;color:#8E8E93}
+</style></head><body>
+<div class="fl-fenster ga"><img src="img/ga4-besucher.png" alt="">
+ <div class="deckel" data-ab="2"></div><i class="kante" data-ab="2"></i>
+</div>
+
+<!-- Klick 1: Roboter kommt an Bord, Pfeil zum August -->
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.2" markerHeight="4.2" orient="auto"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <path data-schritt="1" data-art="zeichnen" pathLength="1" style="transition-delay:1s" d="M431 410 C 606 398, 761 427, 846 524" fill="none" stroke="#1F9D55" stroke-width="6" stroke-linecap="round" marker-end="url(#h)"/>
+ <g data-schritt="1" data-art="still" style="transition-delay:1.7s"><circle class="kreis" cx="880" cy="559" r="29" fill="none" stroke="#1F9D55" stroke-width="5" stroke-dasharray="8 7"/></g>
+</svg>
+<span class="fl-robo rb" data-ab="1"><svg width="150" height="190" viewBox="0 0 260 330">
+ <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+ <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+ <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+ <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+ <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+ <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+ <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+ <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+ <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg></span>
+<div class="tag" data-schritt="1">ab August:<br><span>KI-Team</span> an Bord</div>
+
+<!-- rechts: vorher steht von Anfang an, Klick 2 zählt hoch -->
+<div class="erg" style="top:120px"><div class="kl">vorher, Ø pro Monat</div><b class="za">9.000</b></div>
+<svg class="pf" width="40" height="50" viewBox="0 0 40 50" data-schritt="2"><path d="M20 4v38M8 30l12 14 12-14" fill="none" stroke="#1F9D55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="erg neu" style="top:346px" data-schritt="2" data-art="still"><div class="kl">mit KI-Team</div><b class="za" data-zahl="100000" data-nach="+" data-dauer="1700"></b><div class="ein">Besucher pro Monat</div></div>
+
+<div class="her">Google Analytics 4, sterngucker.de, Januar bis November 2026</div>
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

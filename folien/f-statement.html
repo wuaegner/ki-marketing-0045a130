@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Aussage-Folie ohne Überschrift (ersetzt assets/bilder/statement.png). Der Satz steht von Anfang an.
+     Läuft seit 29.11.2026 von selbst (data-automatisch, Flo: kein Extra-Klick): „das meiste Potenzial“ wird markiert und grün, dann die Zeile darunter. -->
+<style>
+.strich{position:absolute;left:112px;top:142px;width:9px;height:350px;border-radius:9px;background:var(--gruen-lauf);transform-origin:50% 0;animation:wachs .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes wachs{from{transform:scaleY(0)}}
+.satz{position:absolute;left:162px;top:136px;font-size:96px;font-weight:600;line-height:1.24;letter-spacing:-.035em;color:var(--tinte);white-space:nowrap}
+.satz mark{transition:color .5s ease;transition-delay:calc(.45s + var(--i,0)*.22s);padding:0 8px;margin:0 -8px;border-radius:10px}
+.satz mark.an{color:#1F9D55}
+body.statisch .satz mark{transition:none}
+.unten{position:absolute;left:162px;top:566px;font-size:42px;font-weight:500;letter-spacing:-.015em;color:var(--tinte-2);display:flex;align-items:center;gap:20px;white-space:nowrap}
+</style></head><body data-automatisch>
+<div class="strich"></div>
+<div class="satz">Wer nach dem ersten Versuch sagt<br>„KI kann das nicht“, lässt <mark class="fl-lies" data-ab="1">das meiste</mark><br><mark class="fl-lies" data-ab="1" style="--i:2">Potenzial</mark> liegen.</div>
+<div class="unten" data-schritt="1" data-art="links" style="transition-delay:1.2s"><svg width="44" height="28" viewBox="0 0 44 28" fill="none" stroke="#1F9D55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h36M28 4l11 10-11 10"/></svg>Heute zeigen wir, was mit einem richtigen KI-System schon geht.</div>
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

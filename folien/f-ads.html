@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Ads-Folie als Ablauf, 7 Klicks. Der Roboter wandert von Station zu Station. Texte wörtlich aus den früheren Grafiken (assets/bilder/ads.png) bzw. von Florian vorgegeben.
+     Alle Stationen stehen von Anfang an blass da (.st), die aktive leuchtet (.glN), erledigte bekommen einen Haken (.ok).
+     Klick 1 liest die Wissensbasis · 2 erstellt Anzeigen · 3 legt Zielgruppen an (Retargeting) · 4 setzt Kampagnen per API auf, Regeln eingehalten
+     · 5 überwacht: drei Beispiele unten rechts (.wach: Klickpreise, Ad Frequency, Empfehlung zur Budgetanpassung) leuchten nacheinander auf, jedes mit pulsierendem Punkt (kein Haken, Überwachen ist nie fertig); vom dritten läuft eine Linie mit Datenpunkt zum Menschen („Sie“)
+     · 6 der Mensch liest im Marketing-Cockpit die Karte „Empfohlene Maßnahmen“ (drei Punkte erscheinen nacheinander, Lesebalken je Zeile), Knopf erscheint · 7 Klick auf Freigeben, dann live.
+     Stand 29.11.2026: Sprechblase in Klick 5 ersetzt durch drei Überwachungs-Beispiele, die Zeilen in der Manager-Karte (.mon) entfallen; in Klick 6 ersetzt die Maßnahmen-Karte den rollenden Freigabe-Brief
+     (img/ads-brief-oben.png und ads-brief-zahlen.png bleiben liegen, werden hier nicht mehr verwendet). Sicherung der Fassung davor: f-ads-fassung-2026-11-29b.html. -->
+<style>
+body{--hx:536px;--hy:155px;--rx:0px;--ry:0px;--rs:1;--wy:103px}
+body.statisch *{transition:none!important}
+svg.lin{position:absolute;left:0;top:0}
+/* Stationen: blass, bis ihr Klick erreicht ist */
+.st{opacity:.3;transition:opacity .5s ease;transition-delay:calc(var(--i,0)*.14s)}
+.st.an{opacity:1}
+.fl-karte.st,.api.st{transition:opacity .5s ease,box-shadow .4s ease,border-color .4s ease}
+body[data-s="1"] .gl1,body[data-s="3"] .gl3,body[data-s="4"] .gl4{border-color:#1F9D55;box-shadow:0 0 0 5px rgb(43 184 105/.18),0 18px 40px -18px rgb(31 157 85/.45)}
+/* kleiner Haken für erledigte Stationen */
+.fl-haken.ok{width:24px;height:24px;opacity:0;transform:scale(.4);transition:opacity .3s ease,transform .4s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(var(--i,0)*.14s)}
+.fl-haken.ok svg{width:13px;height:13px}
+.fl-haken.ok.an{opacity:1;transform:none}
+.fl-haken.ok.an svg{animation-delay:calc(.2s + var(--i,0)*.14s)}
+
+.src{left:24px;width:360px;height:150px;padding:0 22px;display:flex;align-items:center;gap:20px}
+.api{position:absolute;left:408px;top:345px;width:70px;height:40px;border-radius:20px;background:var(--gruen-lauf);color:#fff;font-size:17px;font-weight:600;letter-spacing:.04em;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgb(31 157 85/.5)}
+.retar{position:absolute;left:63px;top:222px;z-index:4}
+.kb{left:500px;top:40px;width:650px;height:360px;padding:28px 34px}
+.kb .kopf{display:flex;align-items:center;gap:10px;height:25px}
+.kb .stand{margin-left:auto;display:grid}
+.kb .stand .fl-denkt{grid-area:1/1;justify-self:end;font-size:12px;padding:5px 11px;opacity:0;transition:opacity .4s ease}
+body[data-s="6"] .kb .stand .h6,body[data-s="7"] .kb .stand .h7{opacity:1;transition-delay:1s}
+.fl-linie.strich{animation:fl-marsch 1s linear infinite}
+.mgr{display:flex;align-items:center;gap:30px;margin-top:60px}
+.mgr .t{font-size:38px;font-weight:600;letter-spacing:-.025em;color:var(--tinte)}
+/* Der Roboter: steht in der Karte, wandert je Klick über --rx/--ry (Ziel minus Heimatplatz --hx/--hy) und wird unterwegs kleiner */
+.platz{position:relative;flex:none;width:104px;height:132px}
+.platz .fl-robo{left:0;top:0;z-index:7;transform-origin:0 0;transform:translate(var(--rx),var(--ry)) scale(var(--rs));transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.wort{position:absolute;left:0;top:0;width:78px;height:0;z-index:7;transform:translate(var(--rx),var(--ry));transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+.wort .fl-denkt{position:absolute;left:50%;top:var(--wy);transform:translateX(-50%);white-space:nowrap;font-size:12px;letter-spacing:.06em;padding:5px 9px;gap:6px;opacity:0;transition:opacity .3s ease}
+body[data-s="1"]{--rx:calc(410px - var(--hx));--ry:calc(498px - var(--hy));--rs:.75}
+body[data-s="2"]{--rx:calc(1652px - var(--hx));--ry:calc(357px - var(--hy));--rs:.75}
+body[data-s="3"]{--rx:calc(404px - var(--hx));--ry:calc(130px - var(--hy));--rs:.75}
+body[data-s="4"]{--rx:calc(404px - var(--hx));--ry:calc(240px - var(--hy));--rs:.75;--wy:-29px}
+body[data-s="5"]{--rx:calc(1376px - var(--hx));--ry:calc(566px - var(--hy));--rs:.75}
+body[data-s="1"] .wort .w1,body[data-s="2"] .wort .w2,body[data-s="3"] .wort .w3,body[data-s="4"] .wort .w4,body[data-s="5"] .wort .w5{opacity:1;transition-delay:1s}
+/* Station 5: drei Beispiele, was laufend überwacht wird. Stehen blass da, leuchten in Klick 5 nacheinander auf, sobald der Roboter angekommen ist. Punkt pulsiert = läuft. */
+.wach{position:absolute;left:1508px;top:566px;width:268px;display:flex;flex-direction:column;gap:8px}
+.bsp{box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:46px;padding:8px 12px;background:#fff;border:1.5px solid var(--haar);border-radius:14px;font-size:20px;font-weight:600;line-height:1.2;letter-spacing:-.01em;color:var(--tinte)}
+.bsp.st{transform:translateX(16px);transition:opacity .45s ease,transform .5s cubic-bezier(.2,.7,.2,1),border-color .4s ease,box-shadow .4s ease;transition-delay:calc(var(--i,0)*.14s)}
+.bsp.st.an{transform:none}
+.bsp .zi{flex:none;width:30px;height:30px;border-radius:9px;background:rgb(31 157 85/.1);display:grid;place-items:center}
+.bsp .lf{flex:none;margin-left:auto;width:10px;height:10px;border-radius:50%;background:#1F9D55}
+.bsp.an .lf{animation:blink 1.8s infinite;animation-delay:calc(var(--i,0)*.14s)}
+body[data-s="5"] .bsp.an{border-color:#1F9D55}
+body[data-s="5"] .bsp.zu.an{box-shadow:0 0 0 4px rgb(43 184 105/.18)}
+body[data-s="6"] .bsp.an{opacity:0;transition-delay:0s}
+body[data-s="7"] .bsp.an{opacity:.55;transition-delay:1.9s}
+/* die Empfehlung geht zum Menschen: Linie und Datenpunkt nur in Klick 5 */
+.emp{opacity:0;transition:opacity .4s ease}
+body[data-s="5"] .emp{opacity:1;transition-delay:2.9s}
+body[data-s="5"] .z5{animation:fl-bahn 1.6s linear infinite;animation-delay:3.1s}
+body[data-s="5"] .sie b{box-shadow:0 0 0 5px rgb(43 184 105/.2);transition:box-shadow .4s ease 3.6s}
+@keyframes blink{50%{opacity:.25}}
+.chip{top:450px;width:202px;height:178px;padding:18px 20px}
+.chip .i{width:40px;height:40px;border-radius:12px;background:rgb(31 157 85/.1);display:grid;place-items:center;margin-bottom:12px}
+.chip .fl-t{font-size:20px}.chip .fl-s{font-size:17px;margin-top:4px}
+.chip .fl-haken{position:absolute;right:16px;top:18px}
+.lesen{position:absolute;left:494px;top:444px;width:662px;height:238px;overflow:hidden;border-radius:24px;pointer-events:none}
+.lesen .fl-scan.an{animation-delay:1.1s}
+.wb{position:absolute;left:500px;top:640px;display:flex;gap:10px}
+.kopfr{position:absolute;left:1220px;top:22px;width:540px;display:flex;align-items:center;justify-content:center;gap:10px}
+.blatt{position:absolute}
+.blatt.st{transform:scale(.9);transition:opacity .4s ease,transform .5s cubic-bezier(.3,1.5,.5,1);transition-delay:calc(1s + var(--i,0)*.18s)}
+.blatt.st.an{transform:none}
+.blatt img{display:block;width:196px;height:245px;border-radius:12px;box-shadow:0 18px 36px -12px rgb(20 25 60/.4);border:1px solid rgb(0 0 0/.1)}
+.frei{position:absolute;left:1220px;top:418px;width:540px;display:flex;flex-direction:column;align-items:center;gap:13px}
+.knopf{position:relative;background:#FFE600;color:#111;font-size:26px;font-weight:600;border-radius:16px;padding:16px 40px;display:flex;align-items:center;gap:12px;box-shadow:0 12px 26px -8px rgb(180 160 0/.55)}
+.knopf .tx{display:grid}.knopf .tx span{grid-area:1/1;text-align:center}
+.knopf .b{opacity:0}
+body[data-s="7"] .frei .knopf{background:#1F9D55;color:#fff;box-shadow:0 12px 26px -8px rgb(31 157 85/.6)}
+body[data-s="7"] .frei .knopf .a{opacity:0} body[data-s="7"] .frei .knopf .b{opacity:1}
+body[data-s="7"] .frei .knopf svg{stroke:#fff}
+.note{font-size:21px;font-weight:600;color:var(--tinte);text-align:center;letter-spacing:-.01em}
+.live{position:absolute;left:50%;top:686px;transform:translateX(-50%)}
+/* Der Mensch: steht unten rechts, bekommt in Klick 5 die Empfehlung, geht in Klick 7 zum Knopf */
+.sie{position:absolute;left:1258px;top:566px;width:64px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:19px;font-weight:600;color:var(--tinte);transition:opacity .5s ease,transform 1s cubic-bezier(.5,0,.2,1)}
+.sie b{width:56px;height:56px;border-radius:50%;background:#fff;border:2px solid #1F9D55;display:grid;place-items:center}
+body[data-s="7"] .sie{transform:translate(var(--sx,14px),-160px)}
+/* nur während ihres Klicks laufende Datenpunkte */
+body[data-s="3"] .z3,body[data-s="4"] .z4{animation:fl-bahn 1.6s linear infinite;animation-delay:calc(1.1s + var(--i,0)*.45s)}
+/* Klick 6: Fenster des Marketing-Cockpits mit der Karte „Empfohlene Maßnahmen“. Die drei Punkte erscheinen nacheinander von oben nach unten, über jede Zeile geht einmal ein Lesebalken, danach erscheint der Knopf. */
+.bk{left:640px;top:24px;width:1136px;height:712px;z-index:8;box-shadow:0 30px 70px -24px rgb(0 0 0/.45);overflow:hidden}
+body[data-s="7"] .fl-karte.bk.an{opacity:0;transform:scale(.94);transition:opacity .4s ease 1.7s,transform .5s ease 1.7s}
+.bk:not(.an) *{visibility:hidden}
+.bk .leiste{position:absolute;left:0;top:0;right:0;height:44px;background:#F5F5F7;border-bottom:1px solid var(--haar);display:flex;align-items:center;gap:8px;padding:0 18px;font-size:16px;font-weight:600;color:var(--tinte-2)}
+.bk .leiste i{width:11px;height:11px;border-radius:50%;background:#D5D8DD}
+.bk .leiste span{margin-left:14px}.bk .leiste b{color:#14713B;font-weight:600}
+.bk .leiste .wer{margin-left:auto;display:flex;align-items:center;gap:7px;color:var(--tinte)}
+svg.lin path[data-art="zeichnen"].an{transition-delay:1.9s}
+@keyframes auf-hoch{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bk .inh{position:absolute;left:56px;right:56px;top:82px}
+.bk .ttl{font-size:38px;font-weight:600;letter-spacing:-.025em;color:var(--tinte);margin-bottom:26px}
+.bk .mass{position:relative;overflow:hidden;display:flex;align-items:center;gap:24px;min-height:116px;box-sizing:border-box;padding:18px 28px;margin-bottom:14px;background:#F5F5F7;border-radius:18px;opacity:0}
+.bk.an .mass{animation:auf-hoch .45s ease both;animation-delay:calc(.7s + var(--i,0)*1.2s)}
+.bk .mass .zi{flex:none;width:62px;height:62px;border-radius:16px;background:rgb(31 157 85/.12);display:grid;place-items:center}
+.bk .mass .tx{font-size:28px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:var(--tinte)}
+.bk .mass .zs{display:inline-block;margin-top:8px;font-size:19px;font-weight:500;color:#14713B;background:rgb(31 157 85/.12);border-radius:980px;padding:3px 13px}
+.bk .mass::after{content:"";position:absolute;left:0;top:0;bottom:0;width:170px;opacity:0;pointer-events:none;background:linear-gradient(to right,rgb(43 184 105/0),rgb(43 184 105/.12) 70%,rgb(43 184 105/.3));border-right:2.5px solid #2BB869}
+.bk.an .mass::after{animation:lesen 1s cubic-bezier(.45,0,.3,1) both;animation-delay:calc(.95s + var(--i,0)*1.2s)}
+@keyframes lesen{0%{opacity:0;transform:translateX(-170px)}12%,85%{opacity:1}100%{opacity:0;transform:translateX(1030px)}}
+.bk .bknopf{position:absolute;left:56px;top:590px;opacity:0}
+.bk.an .bknopf{animation:auf-hoch .5s ease 4.4s both}
+body[data-s="7"] .bk .bknopf{opacity:1;background:#1F9D55;color:#fff;box-shadow:0 12px 26px -8px rgb(31 157 85/.6);transition:background .25s ease 1s,color .25s ease 1s,box-shadow .25s ease 1s;animation:druck .35s ease .8s both}
+body[data-s="7"] .bk .bknopf .a{opacity:0;transition:opacity .2s ease 1s} body[data-s="7"] .bk .bknopf .b{opacity:1;transition:opacity .2s ease 1s}
+body[data-s="7"] .bk .bknopf svg.hk{stroke:#fff;transition:stroke .2s ease 1s}
+@keyframes druck{0%,100%{scale:1}50%{scale:.92}}
+.zeiger{position:absolute;right:-22px;bottom:-30px;opacity:0;z-index:2}
+body[data-s="7"] .zeiger{animation:hin .8s ease-out both}
+@keyframes hin{0%{opacity:0;transform:translate(-190px,-150px)}15%{opacity:1}100%{opacity:1;transform:none}}
+body.statisch .bk *{transition:none!important}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <g class="st fl-linie strich" data-ab="1"><path d="M601 404 L 601 446"/><path d="M825 404 L 825 446"/><path d="M1049 404 L 1049 446"/></g>
+ <path class="st fl-linie strich" data-ab="2" d="M1158 235 L 1222 235" marker-end="url(#h)"/>
+ <g class="st fl-linie strich" data-ab="3"><path d="M390 115 L 490 115" marker-end="url(#h)"/><path d="M204 194 L 204 218"/><path d="M204 262 L 204 284" marker-end="url(#h)"/><path d="M204 444 L 204 464" marker-end="url(#h)"/></g>
+ <g class="st fl-linie strich" data-ab="4">
+  <path d="M392 365 L 406 365"/><path d="M392 545 C 404 545, 396 365, 406 365"/>
+  <path d="M480 365 L 490 365" marker-end="url(#h)"/>
+ </g>
+ <path class="fl-linie strich emp" d="M1504 706 L 1312 706 Q 1290 706 1290 684 L 1290 662" marker-end="url(#h)"/>
+ <path data-schritt="7" data-art="zeichnen" pathLength="1" class="fl-linie" style="--i:13.5" d="M1490 596 L 1490 640 Q 1490 705 1425 705 L 269 705 Q 204 705 204 680 L 204 630" marker-end="url(#h)"/>
+</svg>
+
+<!-- Station 3: Quellen und Werbekonten links -->
+<div class="fl-karte src st gl3" data-ab="3" style="top:40px"><div class="fl-ic"><img src="logos/google-analytics.svg" alt=""></div><div><div class="fl-t">Google Analytics</div><div class="fl-s">trackt Klicks, Impressionen, Käufe</div></div></div>
+<div class="fl-karte src st gl3" data-ab="3" style="top:290px"><div class="fl-ic"><img src="logos/meta.svg" alt=""></div><div><div class="fl-t">Meta Ads</div><div class="fl-s">Business Manager: Facebook &amp; Instagram</div></div></div>
+<div class="fl-karte src st gl3" data-ab="3" style="top:470px"><div class="fl-ic"><img src="logos/google-ads.svg" alt=""></div><div><div class="fl-t">Google Ads</div><div class="fl-s">Kampagnen in der Google-Suche</div></div></div>
+<span class="fl-pille linie retar st" data-ab="3" style="--i:8">Retargeting: Website-Besucher</span>
+<span class="fl-haken ok" data-ab="4" style="position:absolute;left:338px;top:228px"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>
+<i class="fl-daten z3" style="offset-path:path('M390 115 L 490 115')"></i>
+<i class="fl-daten z3" style="offset-path:path('M204 194 L 204 284');--i:1.5"></i>
+<i class="fl-daten z3" style="offset-path:path('M204 442 L 204 466');--i:2.5"></i>
+
+<!-- Station 4: Kampagnen per API aufsetzen (Daten laufen zu Meta Ads und Google Ads) -->
+<div class="api st gl4" data-ab="4">API</div>
+<i class="fl-daten z4" style="offset-path:path('M498 365 L 392 365')"></i>
+<i class="fl-daten z4" style="offset-path:path('M498 365 L 406 365 C 396 365, 404 545, 392 545');--i:1"></i>
+
+<!-- Station 5: überwachen (Daten laufen von den Konten zum KI-Ad-Manager) -->
+<i class="fl-daten" data-ab="5" style="offset-path:path('M390 115 L 490 115');--i:3"></i>
+<i class="fl-daten" data-ab="5" style="offset-path:path('M392 365 L 490 365');--i:4"></i>
+<i class="fl-daten" data-ab="5" style="offset-path:path('M392 545 C 404 545, 396 365, 406 365 L 490 365');--i:5;--dauer:2.4s"></i>
+<span class="fl-pille fl-reise" data-ab="5" style="left:520px;top:96px;--fx:-190px;--fy:0px;--i:1">Klicks</span>
+<span class="fl-pille fl-reise" data-ab="5" style="left:520px;top:300px;--fx:-190px;--fy:46px;--i:2.5">Kosten</span>
+<span class="fl-pille fl-reise" data-ab="5" style="left:520px;top:330px;--fx:-190px;--fy:200px;--i:4">Käufe</span>
+
+<!-- Der KI-Ad-Manager mit dem wandernden Roboter -->
+<div class="fl-karte gruen kb">
+ <div class="kopf fl-schild gruen"><svg class="st" data-ab="1" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span class="st" data-ab="1">Zentrale Wissensbasis</span><span class="fl-haken ok" data-ab="2"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span><span class="stand"><span class="fl-denkt h6">wartet</span><span class="fl-denkt h7">arbeitet</span></span></div>
+ <div class="mgr">
+  <span class="platz">
+  <span class="fl-robo"><svg width="104" height="132" viewBox="0 0 260 330">
+   <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+   <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+   <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+   <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+   <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+   <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+   <text x="130" y="249" text-anchor="middle" font-weight="700" font-size="22" fill="#1F9D55">KI</text>
+   <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+   <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </svg></span>
+  <span class="wort"><span class="fl-denkt w1">liest</span><span class="fl-denkt w2">erstellt</span><span class="fl-denkt w3">legt an</span><span class="fl-denkt w4">setzt auf</span><span class="fl-denkt w5">überwacht</span></span>
+  </span>
+  <div><div class="t">KI-Ad-Manager</div><div class="fl-s" style="font-size:21px">überwacht laufend alle Kampagnen<br>und erstellt neue Anzeigen</div></div>
+ </div>
+</div>
+
+<!-- Station 1: die Wissensbasis, der Roboter liest sie (Scan nur hier) -->
+<div class="fl-karte chip st gl1" style="left:500px;--i:0" data-ab="1"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div class="fl-t">Regeln &amp; Budgets</div><div class="fl-s">feste Grenzen</div><span class="fl-haken ok" data-ab="4" style="--i:14"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span></div>
+<div class="fl-karte chip st gl1" style="left:724px;--i:1" data-ab="1"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div><div class="fl-t">Learnings</div><div class="fl-s">aus früheren Kampagnen</div></div>
+<div class="fl-karte chip st gl1" style="left:948px;--i:2" data-ab="1"><div class="i"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><div class="fl-t">Wettbewerber</div><div class="fl-s">Top-Anzeigen aus der Meta-Werbe&shy;bibliothek</div></div>
+<div class="wb st" data-ab="1" style="--i:3"><span class="fl-pille hell">Tonalität</span><span class="fl-pille hell">Strategie</span><span class="fl-pille hell">Kampagnenziel</span></div>
+<div class="lesen"><i class="fl-scan" data-ab="1" style="--sw:238px"></i></div>
+
+<!-- Station 2: neue Anzeigen -->
+<div class="kopfr fl-schild gruen st" data-ab="2">Neue Anzeigen, von der KI erstellt<span class="fl-haken ok" data-ab="3"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span></div>
+<div class="blatt st" style="left:1252px;top:92px;--i:1" data-ab="2"><img src="img/ads/G2-gutschein-welches-teleskop-4x5.jpg" alt="" style="transform:rotate(-7deg)"></div>
+<div class="blatt st" style="left:1532px;top:92px;--i:2" data-ab="2"><img src="img/ads/G3-gutschein-pdf-4x5.jpg" alt="" style="transform:rotate(7deg)"></div>
+<div class="blatt st" style="left:1392px;top:72px;z-index:2;--i:3" data-ab="2"><img src="img/ads/G1-gutschein-weihnachten-4x5.jpg" alt="" style="width:204px;height:255px"></div>
+
+<!-- Station 5: was die KI laufend überwacht (drei Beispiele), die Empfehlung geht zum Menschen -->
+<div class="wach">
+ <div class="bsp st" data-ab="5" style="--i:8"><span class="zi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span>Klickpreise<em class="lf"></em></div>
+ <div class="bsp st" data-ab="5" style="--i:12"><span class="zi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2l4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>Ad Frequency<em class="lf"></em></div>
+ <div class="bsp zu st" data-ab="5" style="--i:16"><span class="zi"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h8M18 6h2M4 12h2M12 12h8M4 18h10"/><circle cx="15" cy="6" r="2.4"/><circle cx="9" cy="12" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg></span><span>Empfehlung zur Budgetanpassung</span><em class="lf"></em></div>
+</div>
+<i class="fl-daten z5" style="offset-path:path('M1504 706 L 1312 706 Q 1290 706 1290 684 L 1290 662')"></i>
+<div class="sie st" data-ab="5"><b><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.600 8 7"/></svg></b>Sie</div>
+
+<!-- Station 7: Freigabe, danach live -->
+<div class="frei st" data-ab="7">
+ <div class="knopf"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span class="tx"><span class="a">Freigeben</span><span class="b">Freigegeben</span></span></div>
+ <div class="note">Sie geben frei – erst dann geht die Anzeige live</div>
+ <div class="fl-schild gruen">Human in the Loop</div>
+</div>
+<div class="live fl-pille linie st" data-ab="7">nach Freigabe live in Meta &amp; Google Ads</div>
+<i class="fl-daten einmal" data-ab="7" style="offset-path:path('M1490 596 L 1490 640 Q 1490 705 1425 705 L 269 705 Q 204 705 204 680 L 204 630');--i:4.2;--dauer:1.3s"></i>
+
+<!-- Klick 6: der Mensch liest im Cockpit die empfohlenen Maßnahmen (Wortlaut von Florian, 29.11.2026), danach erscheint der Knopf -->
+<div class="fl-karte bk" data-schritt="6" data-art="pop">
+ <div class="leiste"><i></i><i></i><i></i><span>Marketing-Cockpit · <b>Postfach</b></span><span class="wer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.600 8 7"/></svg>Sie</span></div>
+ <div class="inh">
+  <div class="ttl">Empfohlene Maßnahmen</div>
+  <div class="mass" style="--i:0"><span class="zi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span><div><div class="tx">Zielgruppe ‚Lookalike Audience 2‘ beenden</div></div></div>
+  <div class="mass" style="--i:1"><span class="zi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><div class="tx">Budget für ‚Website-Besucher 90 Tage‘ erhöhen</div><span class="zs">günstiger</span></div></div>
+  <div class="mass" style="--i:2"><span class="zi"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14713B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="15" height="15" rx="3"/><path d="M3 17l4-4 5 5"/><path d="M19 2v6M16 5h6"/></svg></span><div><div class="tx">3 weitere Ad-Creatives erstellen</div><span class="zs">Ad Frequency über Schwellwert 5</span></div></div>
+ </div>
+ <div class="knopf bknopf"><svg class="hk" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg><span class="tx"><span class="a">Freigeben</span><span class="b">Freigegeben</span></span>
+  <svg class="zeiger" width="46" height="46" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div>
+</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

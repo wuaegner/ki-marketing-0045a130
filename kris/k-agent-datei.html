@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Was ist ein Agent?</title>
+<link rel="stylesheet" href="../folien/basis.css">
+<link rel="stylesheet" href="datei.css">
+<link rel="stylesheet" href="look.css">
+<style>
+/* Facelift: was über look.css hinaus nur diese Folie betrifft (Datei-Folien, gleicher Block in k-skill-datei und k-agent-datei) */
+/* etwas höher, damit unter dem Fenster Luft zum Balken bleibt */
+.raster{top:56px}
+/* Fenster mit Leiste: oben ein grauer Streifen mit Haarlinie, darin der Dateiname */
+.raster::before{background:linear-gradient(#F5F5F7 0 46px,rgb(0 0 0/.09) 46px 47px,#fff 47px);border:1px solid rgb(0 0 0/.09);border-radius:24px;box-shadow:var(--schatten);overflow:hidden}
+.name{font-size:15px;font-weight:500;color:#6E6E73;top:-36px}
+.name svg{stroke:#6E6E73}
+.name span{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#14713B;background:rgb(31 157 85/.1);border-radius:980px;padding:5px 11px}
+/* linke Spalte: flache Karten mit Haarlinie, Nummer als helle Marke */
+.p{border:1px solid rgb(0 0 0/.09);border-radius:16px;box-shadow:var(--schatten);padding:14px 18px;gap:18px}
+.p .n{width:40px;height:40px;background:rgb(31 157 85/.1);color:#14713B;font-size:18px;font-weight:600}
+.kopfn{background:#F5F5F7!important;box-shadow:inset 0 0 0 1px rgb(0 0 0/.09)}
+.kopfn svg{stroke:#424245}
+.p .t{font-size:25px;font-weight:600;letter-spacing:-.015em;color:#1D1D1F}
+.p .t small{font-size:17px;font-weight:500;color:#6E6E73;margin-top:4px}
+.p .i{width:50px;height:50px;border-radius:12px;background:rgb(31 157 85/.1)}
+/* Verbindung zur Datei: Punktlinie 2,5 px mit runden Punkten, offene Spitze */
+.p::after{left:calc(100% + 14px);top:calc(50% - 1.25px);width:86px;height:2.5px;border:0;background:radial-gradient(circle,#1F9D55 1.25px,transparent 1.6px) 0 0/11px 2.5px repeat-x}
+.p::before{left:calc(100% + 93px);top:calc(50% - 5px);width:10px;height:10px;border:0;border-top:2.5px solid #1F9D55;border-right:2.5px solid #1F9D55;border-radius:1px;transform:rotate(45deg)}
+/* rechte Spalte: Monospace, keine Flächen, Haarlinie statt Balken */
+.f{margin:7px 30px;padding:6px 0 6px 18px;background:none;border-left:1.5px solid #1F9D55;border-radius:0;font-size:16.5px;font-weight:500;line-height:26px;color:#424245}
+.f b{color:#14713B;font-weight:600}
+.f.kopf{background:none;border-left-color:#C9CDD3;color:#6E6E73}
+/* Einblendungen: je Klick ein Punkt links, dann die Punktlinie, dann die Stelle in der Datei. Reihenfolge wie im Sprechtext. */
+[data-schritt].an{transition-delay:calc(var(--i,0)*.12s)}
+.p[data-schritt]::after{width:0;transition:width .45s ease .2s}
+.p[data-schritt].an::after{width:86px}
+.p[data-schritt]::before{opacity:0;transition:opacity .2s ease .6s}
+.p[data-schritt].an::before{opacity:1}
+body.statisch .p[data-schritt]::after,body.statisch .p[data-schritt]::before{transition:none}
+/* Ohne Fazit-Balken (entfernt am 26.11.): Inhalt senkrecht in die Mitte der Fläche gerückt */
+body{top:82px}
+</style></head><body>
+
+<div class="raster">
+ <div class="name"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8A8F98" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>agents/produktpruefer.md<span>auch nur eine Textdatei</span></div>
+
+ <div class="p" data-schritt="1" data-art="still"><span class="n">1</span><div class="t">Der Kopf<small>Name, Aufgabe und seine Werkzeuge</small></div>
+  <span class="i"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2H4v8l10 10 8-8z"/><path d="M8 7h.01"/></svg></span></div>
+ <div class="f kopf" data-schritt="1" data-art="still" style="--i:6">---
+name: produktpruefer
+description: Prüft jedes Produktbild vor der Freigabe.
+tools: Read, Grep, Glob
+---</div>
+
+ <div class="p" data-schritt="2" data-art="still"><span class="n">2</span><div class="t">Die Rolle<small>seine Identität, als Anrede: „Du prüfst …“</small></div>
+  <span class="i" style="background:none"><svg width="40" height="50" viewBox="0 0 260 330">
+   <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+   <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+   <circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/>
+   <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+   <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+  </svg></span></div>
+ <div class="f" data-schritt="2" data-art="still" style="--i:6"><b># Produktprüfer</b>
+Du prüfst ein fertiges Produktbild, bevor ein Mensch es freigibt.
+Du hast es nicht erstellt.</div>
+
+ <div class="p" data-schritt="3" data-art="still"><span class="n">3</span><div class="t">Die Grenzen<small>wo er nachschlagen darf und was er nicht darf</small></div>
+  <span class="i"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 9l6 6M15 9l-6 6"/></svg></span></div>
+ <div class="f" data-schritt="3" data-art="still" style="--i:6"><b>## Grenzen</b>
+Nachschlagen nur im Produktordner, nie im Web.
+Du änderst nichts. Du meldest nur, was nicht stimmt.</div>
+
+ <div class="p" data-schritt="4" data-art="still"><span class="n">4</span><div class="t">Der Auftrag<small>was er erledigen soll, Punkt für Punkt</small></div>
+  <span class="i"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></svg></span></div>
+ <div class="f" data-schritt="4" data-art="still" style="--i:6"><b>## Auftrag</b>
+1. Flasche: Form und Kapsel wie auf dem Produktfoto?
+2. Etikett: Text Wort für Wort wie im Steckbrief?
+3. Szene: Passt sie zum Auftrag?
+Ergebnis: „in Ordnung“ oder eine Liste der Fehler.</div>
+ <aside class="bsp">
+  <div class="bl">Beispiel · dasselbe Bild</div>
+  <div class="bb"><img  src="assets/schuh-richtig-terrasse.jpg" alt="Das Produktbild: die Flasche auf der Terrasse"><em>wartet auf Prüfung</em><em class="ok" data-schritt="4" data-art="still" style="--i:22">in Ordnung</em></div>
+  <div data-schritt="3" data-art="still" style="--i:10"><h4><i>3</i>Vergleicht nur mit dem Ordner</h4><div class="bo"><span><img src="assets/schuh-flasche.webp" alt="">Foto</span><span><img src="assets/schuh-etikett.jpg" alt="">Etikett</span><span><b></b>Steckbrief</span></div></div>
+  <div data-schritt="4" data-art="still" style="--i:10"><h4><i>4</i>Prüft Punkt für Punkt</h4><ol><li>Flasche wie auf dem Foto</li><li>Etikett wie im Steckbrief</li><li>Szene passt zum Auftrag</li></ol></div>
+ </aside>
+</div>
+
+
+<script src="../folien/schritte.js"></script>
+</body></html>

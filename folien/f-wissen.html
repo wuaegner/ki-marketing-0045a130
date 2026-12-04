@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- „Ein Firmenwissen für alle – im Team und unterwegs“, ohne Klicks (Flo, 29.11.2026): Menschen UND KI-Agenten greifen auf dasselbe zentrale Firmenwissen zu.
+     Oben das Team an Laptops und das Handy, darunter die Reihe der KI-Agenten. Dauerbewegung: Datenpunkte auf den Linien, Roboter wippen.
+     Vorige Fassungen: _sicherung-2026-11-27/f-wissen-fassung1.html (5 Klicks), f-wissen-fassung2.html (ohne Agenten, mit GitHub-Logo). -->
+<style>
+svg.wi-lin{position:absolute;left:0;top:0}
+.wi-mem{width:364px;height:150px;padding:16px;display:flex;align-items:center;gap:14px}
+.wi-who{flex:none;width:112px;text-align:center}
+.wi-av{width:56px;height:56px;border-radius:50%;background:#EEEFF1;margin:0 auto 8px;display:grid;place-items:center}
+.wi-rolle{font-size:19px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.wi-lap{flex:none;position:relative;width:206px}
+.wi-scr{width:178px;height:104px;margin:0 auto;border:6px solid #2B3445;border-bottom-width:8px;border-radius:10px 10px 4px 4px;background:#fff;padding:10px 10px 0;position:relative}
+.wi-fuss{width:206px;height:10px;background:#2B3445;border-radius:0 0 8px 8px}
+.wi-ln{height:7px;border-radius:4px;background:#E6E8EC;margin:7px 0 0 34px}
+.wi-scr .st{position:absolute;left:9px;top:9px}
+.wi-akt{position:absolute;left:0;right:0;bottom:7px;display:flex;justify-content:center}
+.wi-akt span{display:flex;align-items:center;gap:6px;background:rgb(31 157 85/.12);color:#14713B;font-size:16px;font-weight:600;border-radius:980px;padding:3px 11px 3px 4px}
+.wi-akt .fl-haken{width:20px;height:20px}.wi-akt .fl-haken svg{width:12px;height:12px}
+.wi-notiz{position:absolute;background:rgb(31 157 85/.1);border-radius:16px;padding:12px 16px;font-size:18px;font-weight:600;color:#14713B;line-height:1.3;letter-spacing:-.01em}
+.wi-repo{left:500px;top:14px;width:480px;padding:22px 24px 14px}
+.wi-hd{display:flex;align-items:center;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--haar)}
+.wi-sym{flex:none;width:44px;height:44px;border-radius:12px;background:rgb(31 157 85/.12);display:grid;place-items:center}
+.wi-hd .fl-t{font-size:22px}.wi-hd .fl-t span{color:var(--tinte-2);font-weight:500}
+.wi-hd .fl-s{font-size:17px;margin-top:2px}
+.wi-f{display:flex;align-items:center;gap:12px;padding:10px 8px;border-bottom:1px solid rgb(0 0 0/.05);font-size:19px;font-weight:600;border-radius:8px}
+.wi-f:last-child{border-bottom:none}
+.wi-f em{font-style:normal;font-size:17px;font-weight:500;color:var(--tinte-2);margin-left:auto}
+.wi-f.neu{background:rgb(31 157 85/.14)} .wi-f.neu em{color:#14713B;font-weight:600}
+/* KI-Agenten: eine Reihe unter dem Firmenwissen */
+.wi-ag{top:430px}
+.wi-ag-n{position:absolute;top:562px;width:280px;text-align:center;font-size:20px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.wi-phone{position:absolute;left:1530px;top:14px;width:250px;height:470px;background:#1B2233;border-radius:36px;padding:12px;box-shadow:0 16px 36px -12px rgb(20 25 60/.4)}
+.wi-in{width:100%;height:100%;background:#FAF9F5;border-radius:26px;overflow:hidden;position:relative}
+.wi-kerbe{position:absolute;left:50%;top:8px;margin-left:-35px;width:70px;height:18px;border-radius:10px;background:#1B2233}
+.wi-top{padding:38px 14px 10px;border-bottom:1px solid #ECEAE3;font-size:19px;font-weight:600}
+.wi-top div{display:flex;align-items:center;gap:8px}.wi-top .st{flex:none}
+.wi-top small{display:block;font-size:16px;font-weight:500;color:#14713B;margin-top:4px}
+.wi-bub{margin:12px 12px 0;background:#fff;border:1px solid #ECEAE3;border-radius:14px;padding:11px 12px;font-size:16px;font-weight:500;line-height:1.35}
+.wi-bub.ich{background:#F0EEE6;border:none;margin-left:50px}
+.wi-btn{margin:10px 12px 0;background:var(--gruen-lauf);color:#fff;font-size:18px;font-weight:600;border-radius:12px;padding:10px;text-align:center}
+.wi-btn2{margin:8px 12px 0;border:1px solid #D9D7CF;color:#424245;font-size:16px;font-weight:600;border-radius:12px;padding:7px;text-align:center}
+.wi-schluss{position:absolute;left:20px;top:654px;width:1760px;height:76px;border-radius:980px;background:var(--gruen-lauf);color:#fff;display:grid;place-items:center;font-size:31px;font-weight:600;letter-spacing:-.015em;box-shadow:0 18px 40px -16px rgb(31 157 85/.6)}
+</style></head><body>
+
+<!-- Linien: Firmenwissen zu den Menschen (oben) und zu den KI-Agenten (unten), dazu das Handy -->
+<svg class="wi-lin" width="1800" height="760">
+ <path class="fl-linie" d="M500 130 C450 130 450 89 400 89"/>
+ <path class="fl-linie" d="M500 240 C450 240 450 271 400 271"/>
+ <path class="fl-linie" d="M980 130 C1030 130 1030 89 1080 89"/>
+ <path class="fl-linie" d="M980 240 C1030 240 1030 271 1080 271"/>
+ <path class="fl-linie" d="M600 328 C600 394 164 366 164 424"/>
+ <path class="fl-linie" d="M670 328 C670 394 452 366 452 424"/>
+ <path class="fl-linie" d="M740 328 C740 394 740 366 740 424"/>
+ <path class="fl-linie" d="M810 328 C810 394 1028 366 1028 424"/>
+ <path class="fl-linie" d="M880 328 C880 394 1316 366 1316 424"/>
+ <path class="fl-linie lauf" d="M1456 271 C1492 271 1492 250 1524 250"/>
+</svg>
+
+<!-- Laufende Datenpunkte: derselbe Wissensstand geht an alle (Dauerbewegung, kein Klick) -->
+<i class="fl-daten" data-ab="0" style="offset-path:path('M500 130 C450 130 450 89 400 89');--dauer:2.8s;--i:0.0"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M500 240 C450 240 450 271 400 271');--dauer:2.8s;--i:0.7"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M980 130 C1030 130 1030 89 1080 89');--dauer:2.8s;--i:1.4"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M980 240 C1030 240 1030 271 1080 271');--dauer:2.8s;--i:2.1"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M600 328 C600 394 164 366 164 424');--dauer:2.8s;--i:2.8"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M670 328 C670 394 452 366 452 424');--dauer:2.8s;--i:3.5"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M740 328 C740 394 740 366 740 424');--dauer:2.8s;--i:4.2"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M810 328 C810 394 1028 366 1028 424');--dauer:2.8s;--i:4.9"></i>
+<i class="fl-daten" data-ab="0" style="offset-path:path('M880 328 C880 394 1316 366 1316 424');--dauer:2.8s;--i:5.6"></i>
+
+<!-- Team -->
+<div class="fl-karte wi-mem" style="left:30px;top:14px">
+ <div class="wi-who"><div class="wi-av"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="wi-rolle">Marketing</div></div>
+ <div class="wi-lap"><div class="wi-scr"><svg class="st" width="24" height="24" viewBox="-12 -12 24 24"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><path d="M0-10V10M-10 0H10M-7-7L7 7M-7 7L7-7M-4-9.2L4 9.2M-9.2-4L9.2 4M-9.2 4L9.2-4M-4 9.2L4-9.2"/></g></svg><div class="wi-ln" style="width:100px"></div><div class="wi-ln" style="width:70px"></div>
+  <div class="wi-akt"><span><i class="fl-haken an"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>aktuell</span></div>
+ </div><div class="wi-fuss"></div></div>
+</div>
+<div class="fl-karte wi-mem" style="left:30px;top:196px">
+ <div class="wi-who"><div class="wi-av"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="wi-rolle">Vertrieb</div></div>
+ <div class="wi-lap"><div class="wi-scr"><svg class="st" width="24" height="24" viewBox="-12 -12 24 24"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><path d="M0-10V10M-10 0H10M-7-7L7 7M-7 7L7-7M-4-9.2L4 9.2M-9.2-4L9.2 4M-9.2 4L9.2-4M-4 9.2L4-9.2"/></g></svg><div class="wi-ln" style="width:100px"></div><div class="wi-ln" style="width:70px"></div>
+  <div class="wi-akt"><span><i class="fl-haken an"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>aktuell</span></div>
+ </div><div class="wi-fuss"></div></div>
+</div>
+<div class="fl-karte wi-mem" style="left:1086px;top:14px">
+ <div class="wi-who"><div class="wi-av"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="wi-rolle">Produkt&shy;management</div></div>
+ <div class="wi-lap"><div class="wi-scr"><svg class="st" width="24" height="24" viewBox="-12 -12 24 24"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><path d="M0-10V10M-10 0H10M-7-7L7 7M-7 7L7-7M-4-9.2L4 9.2M-9.2-4L9.2 4M-9.2 4L9.2-4M-4 9.2L4-9.2"/></g></svg><div class="wi-ln" style="width:100px"></div><div class="wi-ln" style="width:70px"></div>
+  <div class="wi-akt"><span><i class="fl-haken an"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>aktuell</span></div>
+ </div><div class="wi-fuss"></div></div>
+</div>
+<div class="fl-karte wi-mem" style="left:1086px;top:196px">
+ <div class="wi-who"><div class="wi-av"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6E6E73" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></div><div class="wi-rolle">Geschäfts&shy;führung</div></div>
+ <div class="wi-lap"><div class="wi-scr"><svg class="st" width="24" height="24" viewBox="-12 -12 24 24"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><path d="M0-10V10M-10 0H10M-7-7L7 7M-7 7L7-7M-4-9.2L4 9.2M-9.2-4L9.2 4M-9.2 4L9.2-4M-4 9.2L4-9.2"/></g></svg><div class="wi-ln" style="width:100px"></div><div class="wi-ln" style="width:70px"></div>
+  <div class="wi-akt"><span><i class="fl-haken an"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>aktuell</span></div>
+ </div><div class="wi-fuss"></div></div>
+</div>
+
+<!-- Zentrales Firmenwissen -->
+<div class="fl-karte wi-repo">
+ <div class="wi-hd"><span class="wi-sym"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></span><div><div class="fl-t"><span>Finedu GmbH / </span>firmenwissen</div><div class="fl-s">Zentrales Firmenwissen</div></div></div>
+ <div class="wi-f"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 3a2 2 0 0 1 2-2h6l2 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#9AA3AF"/></svg><span class="mono">regeln/</span><em>vor 3 Tagen</em></div>
+ <div class="wi-f neu"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 3a2 2 0 0 1 2-2h6l2 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#9AA3AF"/></svg><span class="mono">tonalitaet/</span><em>vor 2 Min. · neu</em></div>
+ <div class="wi-f"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 3a2 2 0 0 1 2-2h6l2 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#9AA3AF"/></svg><span class="mono">skills/</span><em>vor 1 Woche</em></div>
+ <div class="wi-f"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 3a2 2 0 0 1 2-2h6l2 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#9AA3AF"/></svg><span class="mono">learnings/</span><em>gestern</em></div>
+ <div class="wi-f"><svg width="24" height="20" viewBox="0 0 24 20"><path d="M1 3a2 2 0 0 1 2-2h6l2 3h10a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="#9AA3AF"/></svg><span class="mono">produkte/</span><em>vor 5 Tagen</em></div>
+</div>
+
+<!-- KI-Agenten: arbeiten aus demselben Firmenwissen -->
+<span class="fl-robo wi-ag" style="left:116px"><svg width="96" height="122" viewBox="0 0 260 330"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span><div class="wi-ag-n" style="left:24px">KI-Content-Manager</div>
+<span class="fl-robo wi-ag" style="left:404px"><svg width="96" height="122" viewBox="0 0 260 330"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span><div class="wi-ag-n" style="left:312px">KI-SEO-Agent</div>
+<span class="fl-robo wi-ag" style="left:692px"><svg width="96" height="122" viewBox="0 0 260 330"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span><div class="wi-ag-n" style="left:600px">KI-Social-Media-Manager</div>
+<span class="fl-robo wi-ag" style="left:980px"><svg width="96" height="122" viewBox="0 0 260 330"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span><div class="wi-ag-n" style="left:888px">KI-Ad-Manager</div>
+<span class="fl-robo wi-ag" style="left:1268px"><svg width="96" height="122" viewBox="0 0 260 330"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span><div class="wi-ag-n" style="left:1176px">Compliance-Manager</div>
+
+<!-- Handy: auch unterwegs -->
+<div class="wi-phone"><div class="wi-in">
+ <div class="wi-kerbe"></div>
+ <div class="wi-top"><div><svg class="st" width="26" height="26" viewBox="-12 -12 24 24"><g stroke="#D97757" stroke-width="2.6" stroke-linecap="round"><path d="M0-10V10M-10 0H10M-7-7L7 7M-7 7L7-7M-4-9.2L4 9.2M-9.2-4L9.2 4M-9.2 4L9.2-4M-4 9.2L4-9.2"/></g></svg>Claude</div><small>● mit Laptop verbunden</small></div>
+ <div class="wi-bub">Der Newsletter ist fertig, im neuen Ton. Freigabe für den Versand?</div>
+ <div class="wi-btn">Freigeben</div>
+ <div class="wi-btn2">Ändern</div>
+ <div class="wi-bub ich">Passt so, danke!</div>
+</div></div>
+<div class="wi-notiz" style="left:1530px;top:500px;width:250px">Auch unterwegs:<br>Claude&#8209;App auf dem Handy</div>
+
+<div class="wi-schluss">Ein Wissensstand für das ganze Team – am Laptop und unterwegs.</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

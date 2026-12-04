@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Kanäle, 5 Klicks. Cockpit als HTML nachgebaut, Texte wörtlich aus assets/bilder/kanaele.png, Symbole in logos/kanal-*.svg.
+     Klick 1 Kanal-Symbole fliegen an ihren Platz · 2 Agenten bespielen die Kanäle (Status, Daten laufen) · 3 Tagesprotokoll · 4 bisherige Kosten · 5 durchgestrichen, läuft rund um die Uhr. -->
+<style>
+svg.lin{position:absolute;left:0;top:0}
+.ccock{position:absolute;left:380px;top:0;width:1040px;height:616px;border-radius:22px;background:#15161A;box-shadow:0 30px 60px -30px rgb(0 0 0/.6);z-index:2;color:#fff;overflow:hidden}
+.ccock .kopf{position:absolute;left:28px;right:28px;top:0;height:60px;display:flex;align-items:center;gap:14px}
+.ccock .kopf .ki{width:36px;height:36px;border-radius:9px;background:#1F9D55;display:grid;place-items:center;font-size:16px;font-weight:600}
+.ccock .kopf .tt{font-size:20px;font-weight:600;letter-spacing:-.01em;line-height:1.1}
+.ccock .kopf .tt small{display:block;font-size:16px;font-weight:500;color:#8B909A;letter-spacing:.02em}
+.ccock .aktiv{margin-left:auto;background:rgb(74 222 128/.14);color:#4ADE80;border-radius:980px;padding:6px 14px;font-size:16px;font-weight:500}
+.ccock .reiter{position:absolute;left:0;right:0;top:60px;height:44px;border-top:1px solid #26282E;border-bottom:1px solid #26282E;display:flex;align-items:center;gap:26px;padding:0 28px;font-size:17px;font-weight:500;color:#A3A8B2}
+.ccock .reiter .da{color:#F5B83D;box-shadow:0 13px 0 -11px #F5B83D}
+.ccock .ueb{position:absolute;left:28px;top:114px;font-size:25px;font-weight:600;letter-spacing:-.015em;border-left:4px solid #F5B83D;padding-left:12px;line-height:1.1}
+.ccock .sub{position:absolute;left:28px;top:148px;font-size:16px;font-weight:500;color:#9CA3AF;white-space:nowrap}
+.ckk{position:absolute;width:237px;height:122px;border:1px solid #2A2C33;border-left:3px solid #3A3D45;border-radius:12px;background:#1B1C21;padding:13px 14px;transition:border-color .4s ease;transition-delay:calc(var(--i)*.12s)}
+.ckk.an{border-left-color:#22C55E}.ckk.warte.an{border-left-color:#F5B83D}
+.ckk .kn{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.ckk .kn span{width:26px;height:26px;border-radius:7px;display:grid;place-items:center;flex:none}
+.ckk .kn img{width:15px;height:15px;filter:brightness(0) invert(1)}
+.ckk .ks{font-size:16px;font-weight:500;color:#4ADE80;margin-top:6px;opacity:0;transition:opacity .4s ease;transition-delay:calc(var(--i)*.12s)}
+.ckk.warte .ks{color:#F5B83D}
+.ckk.an .ks{opacity:1}
+.ckk .kd{font-size:16px;font-weight:500;color:#9CA3AF;line-height:1.25;margin-top:3px}
+.clog{position:absolute;left:28px;right:28px;top:446px;height:156px;border:1px solid #2A2C33;border-radius:12px;padding:13px 22px}
+.clog .lk{font-size:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8B909A;margin-bottom:5px}
+.clog .lz{font-size:17px;font-weight:500;color:#E5E7EB;line-height:27px;white-space:nowrap}
+.clog .lz b{display:inline-block;width:64px;font-weight:500;color:#F5B83D;font-variant-numeric:tabular-nums}
+.ckan{position:absolute;border-radius:24px;display:grid;place-items:center;box-shadow:0 20px 34px -16px rgb(0 0 0/.5);z-index:1}
+.ckan img{width:48%;height:48%;filter:brightness(0) invert(1)}
+.ckan[data-schritt]{transform:translate(var(--fx),var(--fy)) scale(.3)}
+.ckan[data-schritt].an{transform:rotate(var(--r));transition:opacity .3s ease,transform .95s cubic-bezier(.3,1.25,.5,1);transition-delay:calc(var(--i)*.12s)}
+.cfuss{position:absolute;top:634px;height:100px}
+.cfuss .fl-schild{font-size:16px;letter-spacing:.2em}
+.calt{position:relative;display:inline-block;font-size:48px;font-weight:600;letter-spacing:-.03em;color:#9AA0A9;line-height:1.3}
+.calt i{position:absolute;left:-6px;right:-6px;top:52%;height:5px;border-radius:3px;background:#E5484D;transform-origin:0 50%;transform:scaleX(0);transition:transform .7s cubic-bezier(.5,0,.2,1)}
+.calt i.an{transform:none}
+.cneu{font-size:52px;font-weight:600;letter-spacing:-.035em;color:#1F9D55;line-height:1.2}
+.cpfeil{position:absolute;left:872px;top:658px;font-size:44px;font-weight:500;color:var(--tinte-2)}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760"><g data-schritt="2" data-art="still" class="fl-linie lauf"><path d="M380 200 L 172 112"/><path d="M380 230 L 314 196"/><path d="M380 330 L 160 368"/><path d="M380 400 L 324 450"/><path d="M1420 200 L 1630 112"/><path d="M1420 230 L 1490 196"/><path d="M1420 330 L 1642 368"/><path d="M1420 400 L 1478 450"/></g></svg>
+
+<!-- Klick 1: Symbole fliegen aus dem Cockpit an ihren Platz -->
+<div class="ckan" data-schritt="1" style="left:60px;top:40px;width:96px;height:96px;background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4);--fx:792px;--fy:212px;--r:-8deg;--i:0"><img src="logos/kanal-instagram.svg" alt=""></div>
+<div class="ckan" data-schritt="1" style="left:220px;top:130px;width:84px;height:84px;background:#0a66c2;--fx:638px;--fy:128px;--r:6deg;--i:1"><img src="logos/kanal-linkedin-in.svg" alt=""></div>
+<div class="ckan" data-schritt="1" style="left:50px;top:330px;width:96px;height:96px;background:#000;--fx:802px;--fy:-78px;--r:7deg;--i:2"><img src="logos/kanal-tiktok.svg" alt=""></div>
+<div class="ckan" data-schritt="1" style="left:230px;top:430px;width:86px;height:86px;background:#ff7a59;--fx:627px;--fy:-173px;--r:-6deg;--i:3"><img src="logos/kanal-envelope.svg" alt=""></div>
+<div class="ckan" data-schritt="1" style="left:1644px;top:40px;width:96px;height:96px;background:#e62117;--fx:-792px;--fy:212px;--r:8deg;--i:4"><img src="logos/kanal-youtube.svg" alt=""></div>
+<div class="ckan" data-schritt="1" style="left:1496px;top:130px;width:84px;height:84px;background:#1877f2;--fx:-638px;--fy:128px;--r:-7deg;--i:5"><img src="logos/kanal-facebook-f.svg" alt=""></div>
+<div class="ckan" data-schritt="1" style="left:1654px;top:330px;width:96px;height:96px;background:#e60023;--fx:-802px;--fy:-78px;--r:-6deg;--i:6"><img src="logos/kanal-pinterest-p.svg" alt=""></div>
+<div class="ckan" data-schritt="1" style="left:1484px;top:430px;width:86px;height:86px;background:#21759b;--fx:-627px;--fy:-173px;--r:7deg;--i:7"><img src="logos/kanal-wordpress-simple.svg" alt=""></div>
+
+<!-- Klick 2: Daten laufen zu den Kanälen -->
+<i class="fl-daten" data-ab="2" style="offset-path:path('M380 200 L 172 112');--i:0.0"></i>
+<i class="fl-daten" data-ab="2" style="offset-path:path('M380 230 L 314 196');--i:0.5"></i>
+<i class="fl-daten" data-ab="2" style="offset-path:path('M380 330 L 160 368');--i:1.0"></i>
+<i class="fl-daten" data-ab="2" style="offset-path:path('M380 400 L 324 450');--i:1.5"></i>
+<i class="fl-daten" data-ab="2" style="offset-path:path('M1420 200 L 1630 112');--i:2.0"></i>
+<i class="fl-daten" data-ab="2" style="offset-path:path('M1420 230 L 1490 196');--i:2.5"></i>
+<i class="fl-daten" data-ab="2" style="offset-path:path('M1420 330 L 1642 368');--i:3.0"></i>
+<i class="fl-daten" data-ab="2" style="offset-path:path('M1420 400 L 1478 450');--i:3.5"></i>
+
+<div class="ccock">
+ <div class="kopf"><span class="ki">KI</span><div class="tt">Marketing-Cockpit<small>Agenten-Team</small></div><span class="aktiv" data-schritt="2" data-art="still">● 9 Agenten aktiv · Freigabe durch Sie</span></div>
+ <div class="reiter"><span>Kampagnen</span><span>Content</span><span>Übersetzung</span><span>Wettbewerb</span><span class="da">Kanäle</span><span>Freigaben</span><span>Auswertung</span></div>
+ <div class="ueb">Kanäle</div>
+ <div class="sub">Ein Briefing rein, alle Kanäle raus: jeder Beitrag passend formatiert, übersetzt und zur Freigabe vorgelegt.</div>
+ <div class="ckk" data-ab="2" style="left:28px;top:180px;--i:0"><div class="kn"><span style="background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4)"><img src="logos/kanal-instagram.svg" alt=""></span>Instagram</div><div class="ks">● Automatisiert</div><div class="kd">Reels + Karussells, Retail-Ton</div></div>
+ <div class="ckk" data-ab="2" style="left:277px;top:180px;--i:1"><div class="kn"><span style="background:#0a66c2"><img src="logos/kanal-linkedin-in.svg" alt=""></span>LinkedIn</div><div class="ks">● Automatisiert</div><div class="kd">Fachbeiträge für Parkettleger &amp; Handel</div></div>
+ <div class="ckk" data-ab="2" style="left:526px;top:180px;--i:2"><div class="kn"><span style="background:#000"><img src="logos/kanal-tiktok.svg" alt=""></span>TikTok</div><div class="ks">● Automatisiert</div><div class="kd">MyLoba Home / Loba Home (USA)</div></div>
+ <div class="ckk" data-ab="2" style="left:775px;top:180px;--i:3"><div class="kn"><span style="background:#e62117"><img src="logos/kanal-youtube.svg" alt=""></span>YouTube</div><div class="ks">● Automatisiert</div><div class="kd">Anwendungsvideos + Shorts</div></div>
+ <div class="ckk" data-ab="2" style="left:28px;top:312px;--i:4"><div class="kn"><span style="background:#1877f2"><img src="logos/kanal-facebook-f.svg" alt=""></span>Facebook</div><div class="ks">● Automatisiert</div><div class="kd">Händler-Community</div></div>
+ <div class="ckk" data-ab="2" style="left:277px;top:312px;--i:5"><div class="kn"><span style="background:#e60023"><img src="logos/kanal-pinterest-p.svg" alt=""></span>Pinterest</div><div class="ks">● Automatisiert</div><div class="kd">Boden-Inspiration für Endkunden</div></div>
+ <div class="ckk warte" data-ab="2" style="left:526px;top:312px;--i:6"><div class="kn"><span style="background:#ff7a59"><img src="logos/kanal-envelope.svg" alt=""></span>Newsletter</div><div class="ks">● Wartet auf Freigabe</div><div class="kd">Profi-Newsletter DE / EN / FR</div></div>
+ <div class="ckk" data-ab="2" style="left:775px;top:312px;--i:7"><div class="kn"><span style="background:#21759b"><img src="logos/kanal-wordpress-simple.svg" alt=""></span>Website &amp; Blog</div><div class="ks">● Automatisiert</div><div class="kd">Pflege-Ratgeber, KI-Suche (GEO)</div></div>
+ <div class="clog">
+  <div class="lk">Heute erledigt</div>
+  <div class="lz" data-schritt="3" data-art="links" style="--i:0"><b>07:02</b>Wettbewerbs-Agent: 3 neue Posts der Konkurrenz zusammengefasst</div>
+  <div class="lz" data-schritt="3" data-art="links" style="--i:4"><b>08:15</b>Content-Agent: Reel-Skript „Parkett ölen in 60 Sekunden“ entworfen</div>
+  <div class="lz" data-schritt="3" data-art="links" style="--i:8"><b>09:40</b>Übersetzungs-Agent: Produktflyer DE → EN / FR / ES, zur Prüfung bereit</div>
+  <div class="lz" data-schritt="3" data-art="links" style="--i:12"><b>11:05</b>Mail-Agent: 2 Anfragen als Jira-To-do angelegt</div>
+ </div>
+</div>
+
+<!-- Klick 4 und 5: Kosten -->
+<div class="cfuss" style="left:380px;width:470px;text-align:right" data-schritt="4"><div class="fl-schild">Tool-Lizenzen für 12 Mitarbeiter</div><span class="calt">≈ 3.500 € pro Monat<i data-ab="5"></i></span></div>
+<div class="cpfeil" data-schritt="5" data-art="links" style="--i:4">→</div>
+<div class="cfuss" style="left:950px;width:600px;--i:5" data-schritt="5"><div class="fl-schild gruen">Ihr Marketing-Cockpit</div><div class="cneu">Läuft rund um die Uhr</div></div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

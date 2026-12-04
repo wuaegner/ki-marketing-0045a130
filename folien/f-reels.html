@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Reels auf Autopilot, 4 Klicks. Texte wörtlich aus assets/bilder/reels.png, rechts das fertige Reel als Video.
+     Klick 1 Video landet in Drive · 2 KI schneidet und untertitelt (Scan über die Rohaufnahme) · 3 fertiges Reel spielt · 4 Caption & Veröffentlichen. -->
+<style>
+svg.lin{position:absolute;left:0;top:0}
+.chandy{position:absolute;top:40px;width:330px;height:586px;border-radius:44px;background:#17181C;padding:10px;box-shadow:0 30px 60px -28px rgb(20 25 60/.55)}
+.chandy .glas{position:relative;width:310px;height:566px;border-radius:35px;overflow:hidden;background:#000}
+.chandy img,.chandy video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;display:block}
+.chandy .insel{position:absolute;left:108px;top:12px;width:94px;height:26px;border-radius:14px;background:#17181C;z-index:3}
+.chandy .roh{position:absolute;left:14px;bottom:16px;z-index:3;background:rgb(20 20 24/.78);color:#fff;font-size:17px;font-weight:600;border-radius:980px;padding:7px 14px;display:flex;align-items:center;gap:8px}
+.chandy .roh i{width:10px;height:10px;border-radius:50%;background:#FF453A}
+.cunter{position:absolute;top:650px;width:330px;text-align:center;font-size:24px;font-weight:600;letter-spacing:-.015em;color:var(--tinte-2)}
+.cst{left:440px;width:900px;height:132px;padding:0 30px 0 44px;display:flex;align-items:center;gap:26px;opacity:.4}
+.cst.fl-fokus{transition:opacity .4s ease,box-shadow .4s ease,border-color .4s ease}
+.cst.an{opacity:1}
+.cst .fl-t{font-size:28px}.cst .fl-s{font-size:20px}
+.cst .fl-haken{margin-left:auto}
+.cst .fl-pille{margin-left:auto}.cst .fl-pille+.fl-haken{margin-left:0}
+.cno{position:absolute;left:406px;width:44px;height:44px;border-radius:50%;background:var(--gruen-lauf);color:#fff;font-size:21px;font-weight:600;display:grid;place-items:center;z-index:5}
+.cdenk{position:absolute;left:1146px;top:346px;z-index:5}
+.cdenk.weg{visibility:hidden}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <path class="fl-linie strich" d="M428 150 L 428 520"/>
+ <path data-schritt="1" data-art="still" class="fl-linie lauf" d="M362 333 L 398 333" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="still" class="fl-linie lauf" d="M1350 333 L 1434 333" marker-end="url(#h)"/>
+</svg>
+
+<!-- links: Rohaufnahme -->
+<div class="chandy" style="left:24px"><div class="glas"><img src="img/c/reel-rohaufnahme.jpg" alt=""><span class="insel"></span><span class="roh"><i></i>Rohaufnahme</span><i class="fl-scan" data-ab="2" style="--sw:580px"></i></div></div>
+<div class="cunter" style="left:24px">Vorher: Rohaufnahme</div>
+
+<!-- vier Schritte -->
+<span class="cno" style="top:84px">1</span><span class="cno" style="top:232px">2</span><span class="cno" style="top:380px">3</span><span class="cno" style="top:528px">4</span>
+<div class="fl-karte fl-fokus cst an" style="top:40px" data-bis="1">
+ <div class="fl-ic gruen"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="12" cy="10" r="2.6"/><path d="M11 17.5h2"/></svg></div>
+ <div><div class="fl-t">Selfie-Video aufnehmen</div><div class="fl-s">einfach mit dem Handy, ohne Schnitt</div></div>
+ <span class="fl-haken" data-schritt="1" data-art="pop"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>
+</div>
+<div class="fl-karte fl-fokus cst" style="top:188px" data-ab="1" data-bis="2">
+ <div class="fl-ic"><img src="logos/google-drive.svg" alt=""></div>
+ <div><div class="fl-t">Landet automatisch in Drive</div><div class="fl-s">kein Hochladen, kein Sortieren</div></div>
+ <span class="fl-haken" data-schritt="2" data-art="pop"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>
+</div>
+<div class="fl-karte fl-fokus cst" style="top:336px" data-ab="2" data-bis="4">
+ <span class="fl-robo" style="position:relative;flex:none;width:76px;display:grid;place-items:center"><svg width="72" height="91" viewBox="0 0 260 330">
+   <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+   <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+   <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+   <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+   <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+   <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+   <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+   <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+   <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </svg></span>
+ <div><div class="fl-t">KI schneidet und untertitelt</div><div class="fl-s">Untertitel und Titel im festen Markenstil</div></div>
+ <span class="fl-pille hell">automatisch</span>
+ <span class="fl-haken" data-schritt="3" data-art="pop"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>
+</div>
+<div class="fl-karte fl-fokus cst" style="top:484px" data-ab="4">
+ <div class="fl-ic gruen"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l7 3 3 7z"/><path d="M21 3l-11 10.5"/></svg></div>
+ <div><div class="fl-t">Caption &amp; Veröffentlichen</div><div class="fl-s">Beschreibungstext inklusive, nach Ihrer Freigabe</div></div>
+ <span class="fl-haken" data-schritt="4" data-art="pop" style="--i:4"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span>
+</div>
+
+<!-- Klick 1: das Video wandert in Drive -->
+<span class="fl-pille fl-reise" data-ab="1" style="left:560px;top:150px;--fx:-470px;--fy:160px">Selfie-Video</span>
+<i class="fl-daten einmal" data-ab="1" style="offset-path:path('M362 333 L 398 333');--dauer:1s"></i>
+<!-- Klick 2: die KI arbeitet -->
+<span class="cdenk" data-schritt="2" data-art="still" data-bis="3" data-bis-art="weg"><span class="fl-denkt">schneidet</span></span>
+
+<!-- Klick 3: fertiges Reel -->
+<i class="fl-daten" data-ab="3" style="offset-path:path('M1350 333 L 1434 333');--dauer:1.3s"></i>
+<div class="chandy" style="left:1446px;--i:2" data-schritt="3" data-art="pop"><div class="glas"><video src="../assets/videos/reel-pfanne.mp4" poster="img/c/reel-fertig.jpg" muted loop playsinline preload="auto"></video><span class="insel"></span></div></div>
+<div class="cunter" style="left:1446px;color:#1F9D55;--i:4" data-schritt="3" data-art="still">Nachher: fertiges Reel</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- KI-Tools-Folie, 4 Klicks. Texte und Zahlen wörtlich aus der früheren Grafik (assets/bilder/ki-tools-besucher.png).
+     Start: Liste der KI-Tools steht in der Mitte · Klick 1 die 5.500 zählt hoch, Balken wachsen · 2 Liste rückt nach links,
+     echte Google-Suche tippt sich ein, die KI-Übersicht wird gelesen (Scan) · 3 Markierung der Quelle + Bildunterschrift · 4 Vergleich loba.de. -->
+<style>
+.li{left:520px;top:16px;width:760px;height:636px;padding:30px 34px;transition:left .8s cubic-bezier(.5,0,.2,1)}
+.li.an{left:40px}
+body.statisch .li{transition:none}
+.held{display:flex;align-items:center;gap:22px;height:92px}
+.gross{position:relative;flex:none;width:236px;font-size:84px;font-weight:600;letter-spacing:-.04em;color:#1F9D55;line-height:1}
+.gross .null{position:absolute;left:0;top:0;color:#C9CDD3;display:none}
+body[data-s="0"] .gross .null{display:block}
+.ht{font-size:27px;font-weight:600;line-height:1.25;letter-spacing:-.02em;color:var(--tinte)}
+.ht span{display:flex;align-items:center;gap:10px;margin-top:4px}
+.ht img{width:28px;height:28px}
+.trenn{height:1px;background:var(--haar);margin:22px 0 6px}
+.pf{display:grid;grid-template-columns:50px 244px 1fr 92px;align-items:center;gap:16px;height:63px}
+.pf .fl-ic{width:50px;height:50px;border-radius:13px}
+.pf .fl-ic img{width:28px;height:28px}
+.pn{font-size:22px;font-weight:600;line-height:1.15;letter-spacing:-.01em;color:var(--tinte)}
+.pn small{display:block;font-size:17px;font-weight:500;color:var(--tinte-2);margin-top:2px;letter-spacing:0}
+.pf .fl-balken i{min-width:9px}
+.pv{font-size:25px;font-weight:600;text-align:right;letter-spacing:-.015em;color:var(--tinte)}
+.vgl{margin-top:12px;display:flex;align-items:center;gap:12px;background:#F5F5F7;border-radius:16px;padding:13px 18px;font-size:20px;font-weight:600;color:var(--tinte-2)}
+.vgl img{width:26px;height:26px}
+.vgl b{color:var(--tinte);font-weight:600}
+.vgl.besuche{padding:10px 18px}.vgl.besuche b{color:#14713B}.vgl.besuche small{display:block;margin-top:2px;font-size:16px;font-weight:500;color:var(--tinte-2)}
+.re{left:824px;top:16px;width:952px;height:636px}
+.such{position:absolute;left:846px;top:36px;width:852px;height:50px;border:1px solid #DADCE0;border-radius:25px;background:#fff;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:21px;font-weight:500;color:#202124}
+.such::after{content:"";width:2px;height:24px;background:#1F9D55;animation:fl-puls 1s steps(1) infinite}
+.glogo{position:absolute;left:1714px;top:44px;width:34px;height:34px}
+.shot{left:846px;top:100px;width:908px;height:462px;background:#fff}
+.shot img{width:100%}
+.shot .fl-scan{animation-delay:1.3s}
+.bu{position:absolute;left:824px;top:582px;width:952px;text-align:center;font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--tinte)}
+.bu span{color:#14713B}
+.herkunft{position:absolute;left:0;right:0;top:668px;text-align:center;font-size:16px;font-weight:500;color:var(--tinte-2);line-height:1.4}
+</style></head><body>
+
+<div class="fl-karte li" data-ab="2">
+ <div class="held">
+  <div class="gross"><span class="null">0</span><span data-schritt="1" data-art="still"><b data-zahl="5500" data-dauer="1900" style="font-weight:600"></b></span></div>
+  <div class="ht">KI-Antworten nennen<span><img src="logos/sterngucker-icon.png" alt="">sterngucker.de als Quelle</span></div>
+ </div>
+ <div class="trenn"></div>
+ <div class="pf"><div class="fl-ic"><img src="logos/google-icon.svg" alt=""></div><div class="pn">Google<small>Übersicht mit KI</small></div><div class="fl-balken" data-ab="1" style="--w:100%;--i:0"><i></i></div><div class="pv" data-schritt="1" data-art="still" style="--i:0"><b data-zahl="3700" data-dauer="1" style="font-weight:600"></b></div></div>
+ <div class="pf"><div class="fl-ic"><img src="logos/google-icon.svg" alt=""></div><div class="pn">Google<small>KI-Modus</small></div><div class="fl-balken" data-ab="1" style="--w:32.4%;--i:2"><i></i></div><div class="pv" data-schritt="1" data-art="still" style="--i:2"><b data-zahl="1200" data-dauer="1" style="font-weight:600"></b></div></div>
+ <div class="pf"><div class="fl-ic"><img src="logos/perplexity-color.svg" alt=""></div><div class="pn">Perplexity</div><div class="fl-balken" data-ab="1" style="--w:8.8%;--i:4"><i></i></div><div class="pv" data-schritt="1" data-art="still" style="--i:4"><b data-zahl="326" data-dauer="1" style="font-weight:600"></b></div></div>
+ <div class="pf"><div class="fl-ic"><img src="logos/copilot-color.svg" alt=""></div><div class="pn">Microsoft Copilot</div><div class="fl-balken" data-ab="1" style="--w:4.5%;--i:6"><i></i></div><div class="pv" data-schritt="1" data-art="still" style="--i:6"><b data-zahl="167" data-dauer="1" style="font-weight:600"></b></div></div>
+ <div class="pf"><div class="fl-ic"><img src="logos/openai.svg" alt=""></div><div class="pn">ChatGPT</div><div class="fl-balken" data-ab="1" style="--w:2.7%;--i:8"><i></i></div><div class="pv" data-schritt="1" data-art="still" style="--i:8"><b data-zahl="101" data-dauer="1" style="font-weight:600"></b></div></div>
+ <div class="pf"><div class="fl-ic"><img src="logos/gemini-color.svg" alt=""></div><div class="pn">Gemini</div><div class="fl-balken" data-ab="1" style="--w:2%;--i:10"><i></i></div><div class="pv" data-schritt="1" data-art="still" style="--i:10"><b data-zahl="75" data-dauer="1" style="font-weight:600"></b></div></div>
+ <!-- Tatsächliche Besuche (Flo, 29.11.2026): GA4, Sitzungen nach Quelle, 01. bis 28.11.2026: chatgpt.com 762, gemini.google.com 190, perplexity + perplexity.ai 106, kagi 10, claude.ai 5, openai 1 = 1.074 von 119.073. -->
+ <div class="vgl besuche" data-schritt="1" data-art="still" style="--i:12"><div><b>1.074 Besuche</b> von KI-Assistenten, 1. bis 28.11.2026<small>ChatGPT 762 · Gemini 190 · Perplexity 106 · ohne Googles KI-Übersicht</small></div></div>
+</div>
+
+<!-- Klick 2: echte Google-Suche, die KI-Übersicht wird gelesen -->
+<div class="fl-karte re" data-schritt="2" style="--i:3"></div>
+<div class="such" data-schritt="2" style="--i:3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5F6368" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span data-schritt="2" data-art="still" data-tippen data-warte="900">seestar s50 pro erfahrungen</span></div>
+<img class="glogo" src="logos/google-icon.svg" alt="" data-schritt="2" style="--i:3">
+<div class="fl-fenster shot" data-schritt="2" style="--i:10">
+ <img src="img/kitools-google-ki-uebersicht.png" alt="">
+ 
+ <!-- Klick 3: Quelle sterngucker.de in der Quellenliste -->
+ <div class="fl-ring" data-schritt="2" style="transition-delay:1.6s;left:598px;top:60px;width:300px;height:112px"></div>
+</div>
+<div class="bu" data-schritt="2" style="transition-delay:1.2s">Googles KI-Übersicht zitiert <span>sterngucker.de</span> mehrfach als Quelle</div>
+
+<div class="herkunft">Quelle: Ahrefs Site Explorer, Bereich „AI prompts“, Abruf 24.11.2026, Schätzwerte, gefiltert auf Deutschland.<br>Screenshot: Google-Suche „seestar s50 pro erfahrungen“, 24.11.2026. Besuche: Google Analytics 4, Sitzungen nach Quelle; Klicks aus Googles KI-Übersicht sind dort nicht getrennt ausgewiesen.</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

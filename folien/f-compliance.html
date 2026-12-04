@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- „Neue Compliance-Vorgaben: der Agent setzt sie um“, 4 Klicks (Fassung 3, 29.11.2026). Texte wörtlich aus der bisherigen Folie.
+     Start: nur Station 1, das Briefing als PDF-Blatt groß in der Mitte, der Roboter steht etwas entfernt bereit. Kommende Stationen sind unsichtbar (nicht blass).
+     Klick 1 Roboter fährt zum Blatt, nimmt es mit an seinen Platz und liest es (Scan nur über das Blatt) · 2 Station 2 erscheint, er schreibt Regeln und verbotene Wörter
+     · 3 Station 3 erscheint, neue Dateien und der Agent entstehen im Arbeitsordner · 4 Station 4 erscheint, ein KI-Text wird geprüft und korrigiert,
+     ganz zum Schluss kommt unten der Kernsatz. Alles über Klassen und body[data-s], kein eigenes Skript. -->
+<style>
+svg.co-lin{position:absolute;left:0;top:0}
+/* Stationen oben: unsichtbar → aktiv (leuchtet) → erledigt (Haken). Station 1 steht von Anfang an */
+.co-lab{position:absolute;top:14px;display:flex;align-items:center;gap:12px;font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.15;color:var(--tinte-3);opacity:0;transition:color .4s ease,opacity .4s ease}
+.co-lab.s1,.co-lab.an{opacity:1}
+.co-lab .no{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:#E3E5EA;color:#8E8E93;display:grid;place-items:center;font-size:19px;font-weight:600;transition:background .4s ease,box-shadow .4s ease,color .4s ease}
+.co-lab .no b{font-weight:600;transition:opacity .3s ease}
+.co-lab .no svg{position:absolute;inset:0;margin:auto;width:20px;height:20px;fill:none;stroke:#14713B;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .3s ease}
+.co-lab.an{color:var(--tinte)}
+.co-lab.an .no{background:rgb(31 157 85/.16)}
+.co-lab.an .no b{opacity:0}.co-lab.an .no svg{opacity:1}
+body[data-s="1"] .co-lab.s1 .no,body[data-s="2"] .co-lab.s2 .no,body[data-s="3"] .co-lab.s3 .no,body[data-s="4"] .co-lab.s4 .no{background:var(--gruen-lauf);color:#fff;box-shadow:0 0 0 6px rgb(43 184 105/.22)}
+body[data-s="1"] .co-lab.s1 .no b,body[data-s="2"] .co-lab.s2 .no b,body[data-s="3"] .co-lab.s3 .no b,body[data-s="4"] .co-lab.s4 .no b{opacity:1}
+body[data-s="1"] .co-lab.s1 .no svg,body[data-s="2"] .co-lab.s2 .no svg,body[data-s="3"] .co-lab.s3 .no svg,body[data-s="4"] .co-lab.s4 .no svg{opacity:0}
+/* Inhalt einer Station: unsichtbar, bis ihr Klick kommt; die aktive bekommt einen grünen Schein */
+.co-st{opacity:0;transition:opacity .5s ease,box-shadow .4s ease,border-color .4s ease}
+.co-st.an{opacity:1}
+body[data-s="2"] .co-rules,body[data-s="2"] .co-bad,body[data-s="4"] .co-vn{border-color:#1F9D55;box-shadow:0 0 0 5px rgb(43 184 105/.18),0 18px 40px -18px rgb(31 157 85/.45)}
+body[data-s="3"] .co-term{box-shadow:0 0 0 5px rgb(43 184 105/.3),0 18px 44px -18px rgb(20 25 60/.5)}
+/* Station 1: Briefing als PDF-Blatt mit Eselsohr. Am Start groß in der Mitte; bei Klick 1 holt es der Roboter an seinen Platz */
+.co-doc{position:absolute;left:20px;top:76px;width:330px;height:300px;transform-origin:0 0}
+.co-doc:not(.an){transform:translate(649px,44px) scale(1.4)}
+.co-doc.an{animation:co-blatt 2.2s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes co-blatt{0%,40%{transform:translate(649px,44px) scale(1.4)}47%,55%{transform:translate(657px,44px) scale(1.4)}}
+.co-doc .blatt{position:absolute;left:0;top:0;overflow:visible;filter:drop-shadow(0 10px 18px rgb(20 25 60/.13));transition:filter .4s ease}
+.co-doc .blatt path{fill:#fff;stroke:#C4C9D1;stroke-width:1.5;stroke-linejoin:round;transition:stroke .4s ease,stroke-width .4s ease}
+.co-doc .blatt path.ohr{fill:#E9ECF0}
+body[data-s="1"] .co-doc .blatt{filter:drop-shadow(0 0 7px rgb(43 184 105/.55)) drop-shadow(0 14px 20px rgb(31 157 85/.28))}
+body[data-s="1"] .co-doc .blatt path{stroke:#1F9D55;stroke-width:2.5}
+.co-doc .inh{position:absolute;inset:0;overflow:hidden;padding:20px 22px;clip-path:polygon(0 0,283px 0,100% 47px,100% 100%,0 100%)}
+.co-doc .pdf{display:inline-block;background:#D64545;color:#fff;font-size:16px;font-weight:600;letter-spacing:.06em;line-height:1;padding:6px 10px;border-radius:7px}
+.co-doc .fl-t{font-size:26px;margin-top:11px}.co-doc .fl-s{font-size:16px;margin-top:6px}
+.co-doc u{display:block;height:9px;border-radius:5px;background:#E3E5EA;margin-top:13px;text-decoration:none;transition:background .4s ease}
+.co-doc.an u.r{background:#2BB869;transition-delay:var(--d)}
+.co-doc .fl-scan{height:90px;--sw:300px}
+.co-doc .fl-scan.an{animation-delay:2.2s}
+.co-rlab{position:absolute;left:20px;top:394px;width:330px;text-align:center;font-size:20px;font-weight:600;letter-spacing:-.01em}
+.co-rlab span{color:#14713B}
+/* Station 2: Regeln und verbotene Wörter */
+.co-rules{left:400px;top:76px;width:350px;height:206px;padding:14px 20px;border-radius:20px}
+.co-bad{left:400px;top:296px;width:350px;height:204px;padding:14px 20px;border-radius:20px}
+.co-datei{font-size:16px;font-weight:600;letter-spacing:.04em;color:var(--tinte-2);margin-bottom:6px}
+.co-gilt{display:flex;gap:12px;align-items:flex-start;padding:9px 0}
+.co-gilt+.co-gilt{border-top:1px solid var(--haar)}
+.co-gilt>i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-style:normal;font-weight:600;font-size:18px;background:rgb(31 157 85/.12);color:#14713B}
+.co-gilt.nein>i{background:#F1F3F5;color:#8E8E93}
+.co-gilt .fl-t{font-size:19px}.co-gilt .fl-s{font-size:16px;margin-top:2px}
+.co-gilt.nein .fl-t{color:var(--tinte-2)}
+.co-wort{display:inline-block;margin:4px 6px 6px 0;padding:6px 12px;border-radius:10px;background:#FDECEC;color:#B83232;font-size:17px;font-weight:600;text-decoration:line-through;text-decoration-thickness:2px}
+.co-pflicht{margin-top:6px;padding-top:10px;border-top:1px solid var(--haar);font-size:17px;font-weight:500;color:var(--tinte-3);line-height:1.35}
+.co-pflicht b{font-weight:600;color:#14713B}
+/* Staffelung auch für die aufspringenden Teile (basis.css setzt bei data-art="pop" die Verzögerung sonst auf 0) */
+.co-wort[data-schritt][data-art].an,.co-check[data-schritt][data-art].an{transition-delay:calc(var(--i,0)*.14s)}
+/* Station 3: Arbeitsordner. Die neuen Zeilen schieben sich bei Klick 3 in den Baum und leuchten auf */
+.co-term{position:absolute;left:800px;top:76px;width:470px;background:#1E2023;border-radius:16px;box-shadow:0 18px 44px -18px rgb(20 25 60/.5);padding:16px 24px 18px;color:#E6E8EB}
+.co-term .kopf{display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;color:#C9CDD3;margin-bottom:12px}
+.co-term .kopf i{width:12px;height:12px;border-radius:50%;background:#E0524A;display:block}
+.co-term .kopf i:nth-child(2){background:#E5B33B}.co-term .kopf i:nth-child(3){background:#4DBB61}
+.co-term .kopf em{margin-left:auto;font-style:normal;background:#1E5A3A;color:#7EE2A8;font-size:16px;letter-spacing:.04em;padding:4px 10px;border-radius:8px}
+.co-tr{font-size:18px;line-height:27px;height:27px;white-space:pre;font-weight:500;border-radius:5px;margin:0 -6px;padding:0 6px}
+.co-tr .d{color:#5BE39A;font-weight:600}.co-tr .g{color:#6B7280}.co-tr .c{font-size:16px;color:#9AA0A8}
+.co-tr .hl{background:rgb(91 227 154/.16);border-radius:5px;padding:2px 5px;margin-left:-5px}
+.co-tr.neu{height:0;opacity:0;overflow:hidden;transition:height .3s ease,opacity .3s ease;transition-delay:calc(var(--i,0)*.2s)}
+.co-tr.neu.an{height:27px;opacity:1;animation:co-blitz 1.1s ease both;animation-delay:calc(var(--i,0)*.2s + .1s)}
+@keyframes co-blitz{0%{background:rgb(91 227 154/0)}25%{background:rgb(91 227 154/.42)}100%{background:rgb(91 227 154/0)}}
+body.statisch .co-tr.neu,body.statisch .co-bot,body.statisch .co-st,body.statisch .co-lab,body.statisch .co-doc *{transition:none!important}
+/* Station 4: Prüfung */
+.co-chans{position:absolute;left:1320px;top:76px;width:460px;display:flex;gap:10px}
+.co-ch{flex:1;background:#fff;border:1px solid var(--haar);border-radius:16px;padding:9px 6px;text-align:center;font-size:16px;font-weight:600;box-shadow:var(--schatten)}
+.co-ch svg{display:block;margin:0 auto 4px}
+.co-vn{left:1320px;top:156px;width:460px;height:284px;padding:16px 20px;border-radius:20px}
+.co-vor{position:relative;overflow:hidden}
+.co-vor .fl-scan{height:60px;--sw:96px}
+.co-vor .fl-scan.an{animation-duration:1.3s;animation-delay:.3s}
+.co-k{font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;color:#B83232}
+.co-nach .co-k{color:#14713B}
+.co-txt{font-size:20px;font-weight:500;line-height:1.45;color:var(--tinte)}
+/* Verstoß: erst rot hinterlegt (Agent findet ihn), dann durchgestrichen */
+.co-s{border-radius:4px;padding:0 2px;background:linear-gradient(#B83232,#B83232) no-repeat 0 56%/0% 2.5px,linear-gradient(rgb(214 69 69/.2),rgb(214 69 69/.2)) no-repeat 0 0/0% 100%}
+.co-s.an{animation:co-streich 1.3s ease both;animation-delay:calc(.8s + var(--i,0)*.2s)}
+@keyframes co-streich{0%{background-size:0% 2.5px,0% 100%;color:inherit}35%,55%{background-size:0% 2.5px,100% 100%;color:#B83232}100%{background-size:100% 2.5px,100% 100%;color:#B83232}}
+.co-nach{margin-top:12px;padding-top:12px;border-top:1px dashed #D5D8DD}
+.co-nach mark{color:#14713B;font-weight:600}
+.co-fn{font-size:16px;font-weight:500;color:var(--tinte-2);margin-top:8px;line-height:1.35}
+.co-check{position:absolute;left:1320px;top:452px;width:460px;height:48px;background:var(--gruen-lauf);color:#fff;border-radius:980px;padding:0 20px;font-size:19px;font-weight:600;display:flex;align-items:center;gap:10px}
+/* Der Agent: steht am Start etwas entfernt bereit, fährt bei Klick 1 zum Blatt, greift es und nimmt es mit; danach von Station zu Station */
+.co-bot{position:absolute;left:0;top:0;width:240px;height:108px;z-index:4;transform-origin:0 0;transform:translate(1330px,260px) scale(1.4)}
+.co-bot .fl-robo{left:0;top:0}
+body[data-s="1"] .co-bot{transform:translate(346px,193px) scale(1)}
+/* die Hol-Bewegung hängt an allen Ständen ab 1, damit sie beim Zurückblättern (2 → 1) nicht neu startet */
+body[data-s="1"] .co-bot,body[data-s="2"] .co-bot,body[data-s="3"] .co-bot,body[data-s="4"] .co-bot{animation:co-hol 2.2s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes co-hol{0%{transform:translate(1330px,260px) scale(1.4)}40%,55%{transform:translate(1125px,285px) scale(1.4)}}
+body[data-s="2"] .co-bot,body[data-s="3"] .co-bot,body[data-s="4"] .co-bot{transition:transform 1.1s cubic-bezier(.5,0,.2,1)}
+body[data-s="2"] .co-bot{transform:translate(470px,520px) scale(1)}
+body[data-s="3"] .co-bot{transform:translate(930px,520px) scale(1)}
+body[data-s="4"] .co-bot{transform:translate(1444px,520px) scale(1)}
+.co-bot .fl-denkt{position:absolute;left:98px;top:36px;font-size:16px;white-space:nowrap;opacity:0;transition:opacity .25s ease}
+body[data-s="1"] .co-bot .d1{opacity:1;transition-delay:2.2s}
+body[data-s="2"] .co-bot .d2,body[data-s="3"] .co-bot .d3,body[data-s="4"] .co-bot .d4{opacity:1;transition-delay:.9s}
+/* Station 1, Etikett: steht am Start über dem großen Blatt und rückt mit ihm an seinen Platz */
+.co-lab.s1{transform-origin:0 0}
+.co-lab.s1:not(.an){transform:translate(649px,42px) scale(1.3)}
+.co-lab.s1.an{animation:co-etikett 2.2s cubic-bezier(.5,0,.2,1) backwards}
+@keyframes co-etikett{0%,55%{transform:translate(649px,42px) scale(1.3)}}
+/* Quintessenz: kommt erst ganz zum Schluss von Klick 4 */
+.co-kern{position:absolute;left:20px;top:654px;width:1760px;height:88px;border-radius:22px;background:rgb(31 157 85/.1);display:flex;align-items:center;justify-content:center;padding:0 34px}
+.co-kern .satz{font-size:28px;font-weight:600;letter-spacing:-.015em;color:var(--tinte)}
+.co-kern .satz span{color:#14713B}
+</style></head><body>
+
+<svg class="co-lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <path data-schritt="2" data-art="zeichnen" pathLength="1" class="fl-linie" d="M356 226 L390 226" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="zeichnen" pathLength="1" class="fl-linie" d="M756 226 L790 226" marker-end="url(#h)"/>
+ <path data-schritt="4" data-art="zeichnen" pathLength="1" class="fl-linie" d="M1276 226 L1310 226" marker-end="url(#h)"/>
+</svg>
+
+<!-- Die vier Stationen: am Start nur Station 1; jede weitere erscheint mit ihrem Klick, die aktive leuchtet, erledigte bekommen den Haken -->
+<div class="co-lab s1" data-ab="1" style="left:20px"><span class="no"><b>1</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Briefing einlesen</div>
+<div class="co-lab s2" data-ab="2" style="left:400px"><span class="no"><b>2</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Regeln anpassen</div>
+<div class="co-lab s3" data-ab="3" style="left:800px"><span class="no"><b>3</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Neuer Agent: Compliance-Manager</div>
+<div class="co-lab s4" data-ab="4" style="left:1320px"><span class="no"><b>4</b><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Jeder KI-Text wird sofort geprüft</div>
+
+<!-- Station 1: das Briefing als PDF-Blatt, am Start groß in der Mitte. Klick 1: der Roboter holt es, Scan nur über das Blatt, Fundstellen werden grün -->
+<div class="co-doc" data-ab="1">
+ <svg class="blatt" width="330" height="300" viewBox="0 0 330 300"><path d="M9 1H283L329 47V291a8 8 0 0 1-8 8H9a8 8 0 0 1-8-8V9a8 8 0 0 1 8-8z"/><path class="ohr" d="M283 1V39a8 8 0 0 0 8 8H329z"/></svg>
+ <div class="inh">
+  <span class="pdf">PDF</span>
+  <div class="fl-t">Neue Compliance-Vorgaben</div>
+  <div class="fl-s">Compliance-Briefing · Beispiel Freedom24, Stand 15.10.2026</div>
+  <u style="width:100%;margin-top:18px"></u><u class="r" style="width:82%;--d:2.9s"></u><u style="width:94%"></u><u class="r" style="width:64%;--d:3.3s"></u><u class="r" style="width:46%;--d:3.8s"></u>
+  <i class="fl-scan" data-ab="1"></i>
+ </div>
+</div>
+<div class="co-rlab" data-schritt="1" style="--i:24">KI analysiert es <span>einmalig</span></div>
+
+<!-- Station 2. Klick 2: der Agent schreibt die Regeln und die verbotenen Wörter, Zeile für Zeile -->
+<div class="fl-karte co-rules co-st" data-ab="2">
+ <div class="co-datei mono">regeln.md</div>
+ <div class="co-gilt" data-schritt="2" data-art="links" style="--i:7"><i>✓</i><div><div class="fl-t">Gilt für Außenkommunikation</div><div class="fl-s">Instagram, Website, Broschüre</div></div></div>
+ <div class="co-gilt nein" data-schritt="2" data-art="links" style="--i:10"><i>–</i><div><div class="fl-t">Gilt nicht für interne Kommunikation</div><div class="fl-s">Notizen, Team-Absprachen</div></div></div>
+</div>
+<div class="fl-karte co-bad co-st" data-ab="2">
+ <div class="co-datei mono">verbotene-woerter.md</div>
+ <span class="co-wort" data-schritt="2" data-art="pop" style="--i:13">bester Broker</span><span class="co-wort" data-schritt="2" data-art="pop" style="--i:14.5">risikofrei</span><span class="co-wort" data-schritt="2" data-art="pop" style="--i:16">kostenlose Sparpläne</span><span class="co-wort" data-schritt="2" data-art="pop" style="--i:17.5">Klarna</span>
+ <div class="co-pflicht" data-schritt="2" data-art="links" style="--i:19.5">Pflicht: <b>Risikohinweis</b> an jedem Partner-Link</div>
+</div>
+
+<!-- Station 3. Klick 3: neue Dateien schieben sich in den Arbeitsordner und leuchten auf, der neue Agent entsteht -->
+<div class="co-term co-st" data-ab="3">
+ <div class="kopf"><i></i><i></i><i></i>&nbsp;marketing-workspace<em>CLAUDE CODE</em></div>
+ <div class="mono">
+<div class="co-tr"><span class="d">marketing-workspace/</span></div>
+<div class="co-tr"><span class="g">├─</span> CLAUDE.md  <span class="c">Markenstimme, Regeln</span></div>
+<div class="co-tr"><span class="g">├─</span> <span class="d">strategie/</span></div>
+<div class="co-tr neu" data-ab="3" style="--i:5"><span class="g">├─</span> <span class="d hl">compliance/</span></div>
+<div class="co-tr neu" data-ab="3" style="--i:6"><span class="g">│  ├─</span> briefing.pdf</div>
+<div class="co-tr neu" data-ab="3" style="--i:7"><span class="g">│  ├─</span> regeln.md</div>
+<div class="co-tr neu" data-ab="3" style="--i:8"><span class="g">│  └─</span> verbotene-woerter.md</div>
+<div class="co-tr"><span class="g">├─</span> <span class="d">.claude/</span></div>
+<div class="co-tr"><span class="g">│  ├─</span> <span class="d">agents/</span></div>
+<div class="co-tr neu" data-ab="3" style="--i:10"><span class="g">│  │  └─</span> <span class="hl">compliance-manager.md</span></div>
+<div class="co-tr"><span class="g">│  └─</span> <span class="d">skills/</span></div>
+<div class="co-tr neu" data-ab="3" style="--i:12"><span class="g">│     └─</span> <span class="d hl">compliance-check/</span></div>
+<div class="co-tr"><span class="g">└─</span> <span class="d">ergebnisse/</span></div>
+ </div>
+</div>
+
+<!-- Station 4. Klick 4: der Agent liest den KI-Text, streicht die Verstöße, schreibt die korrigierte Fassung -->
+<div class="co-chans co-st" data-ab="4">
+ <div class="co-ch"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#1F9D55"/></svg>Instagram-Post</div>
+ <div class="co-ch"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 13h8M8 16h5"/></svg>Website-Text</div>
+ <div class="co-ch"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linejoin="round"><path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2z"/><path d="M9 3v16M15 5v16"/></svg>Broschüre</div>
+</div>
+<div class="fl-karte co-vn co-st" data-ab="4">
+ <div class="co-vor"><div class="co-k">Vorher</div><div class="co-txt">Freedom24 ist der <span class="co-s" data-ab="4">beste Broker</span>, mit <span class="co-s" data-ab="4" style="--i:1">kostenlosen Sparplänen</span>!</div>
+  <i class="fl-scan" data-ab="4"></i></div>
+ <div class="co-nach" data-schritt="4" data-art="still" style="--i:14"><div class="co-k">Nachher</div><div class="co-txt">Freedom24 ist <mark class="fl-lies" data-ab="4" style="--i:8">unsere Empfehlung</mark>, mit <mark class="fl-lies" data-ab="4" style="--i:9">0&nbsp;€ Ordergebühr im Sparplan</mark>.*</div>
+ <div class="co-fn">* Andere Gebühren laut Preisverzeichnis von Freedom24.</div></div>
+</div>
+<div class="co-check" data-schritt="4" data-art="pop" style="--i:17"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Compliance-Check korrigiert automatisch</div>
+
+<!-- Der Agent: steht beim Öffnen etwas entfernt bereit, holt bei Klick 1 das Blatt und fährt danach je Klick zur aktiven Station -->
+<div class="co-bot">
+ <span class="fl-robo"><svg width="84" height="107" viewBox="0 0 260 330"><line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/><rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/><g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/><text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text><path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/><path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/></svg></span>
+ <span class="fl-denkt d1">liest</span><span class="fl-denkt d2">schreibt</span><span class="fl-denkt d3">legt an</span><span class="fl-denkt d4">prüft</span>
+</div>
+
+<!-- Quintessenz: erscheint erst ganz zum Schluss von Klick 4, nach der Korrektur -->
+<div class="co-kern" data-schritt="4" data-art="still" style="--i:25">
+ <div class="satz">Neuer Fehler? <span>Regel wird sofort ergänzt</span>, damit er nie zweimal passiert.</div>
+</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

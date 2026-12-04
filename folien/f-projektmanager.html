@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- „Contentplan auf Autopilot: der KI-Content-Manager steuert“, 3 Klicks (Fassung 29.11.2026).
+     Die Fassung davor (4 Klicks, Karte XM-W6 „Weihnachtsboxen“, Zähler „von 1.334 Aufgaben erledigt“) liegt als
+     Sicherung in f-projektmanager-fassung-2026-11-29b.html.
+     Start:   die drei Quellen links (Wettbewerber, Foren, YouTube).
+     Klick 1: KI-Agenten beobachten: Scan über die Quellen, Daten laufen zum KI-Content-Manager (Roboter, Brett „In Arbeit“).
+     Klick 2: Er plant die Karte „Neues Teleskopmodell: ZWO Seestar S50 Pro“. Die Quellen-Pillen „Wettbewerber“ und „Foren“
+              fahren von ihren Quellen an die Karte und bleiben dort (woher der Anstoß kam). Darunter Erwarteter Nutzen
+              und die Empfehlung (Blogartikel, YouTube-Video). Auf der Karte wird nichts abgehakt, deshalb kein Ladering.
+     Klick 3: Ergebnis: Neues YouTube-Video, Neuer Blogartikel, Interne Links auf passenden Seiten.
+     Der frühere Klick 4 (Zähler mit Balken) ist entfallen; die drei Spalten nutzen dafür die ganze Höhe. -->
+<style>
+svg.lin{position:absolute;left:0;top:0}
+.cno{flex:none;width:48px;height:48px;border-radius:50%;background:var(--gruen-lauf);color:#fff;font-size:23px;font-weight:600;display:grid;place-items:center}
+.ckopf{position:absolute;top:28px;display:flex;align-items:center;gap:14px;font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--tinte)}
+.cq{width:470px;height:188px;padding:0 26px;display:flex;align-items:center;gap:24px}
+.cq .fl-ic{width:84px;height:84px;border-radius:20px}
+.cq .fl-t{font-size:29px}
+.cq .fl-s{font-size:21px}
+.cq > .fl-haken{position:absolute;right:18px;top:18px;width:38px;height:38px}
+.cq > .fl-haken svg{width:20px;height:20px}
+.cbrett{position:absolute;left:590px;top:112px;width:620px;height:620px;border-radius:20px;background:#F1F2F4;border:1px solid var(--haar);box-shadow:var(--schatten)}
+.cbrett .leiste{height:36px;border-radius:19px 19px 0 0;background:#E6E8EB;display:flex;align-items:center;gap:7px;padding:0 16px}
+.cbrett .leiste i{width:10px;height:10px;border-radius:50%;background:#C5C8CE}
+.cbrett .sp{position:absolute;left:32px;right:32px;top:62px;border-top:4px solid #1F9D55;padding-top:14px;font-size:24px;font-weight:600;color:var(--tinte-2);display:flex;align-items:center;justify-content:space-between}
+.cbrett .sp .fl-denkt{font-size:16px}
+.cauftrag{position:absolute;left:32px;right:32px;top:136px;background:#fff;border-radius:18px;padding:28px 28px 30px;box-shadow:0 10px 24px -12px rgb(20 25 60/.25)}
+.cauftrag .tt{font-size:35px;font-weight:600;letter-spacing:-.02em;line-height:1.2;margin-top:22px;color:var(--tinte)}
+.cauftrag .mk{display:flex;gap:10px;margin-top:18px}
+.cauftrag .mk span{background:#EFEAE2;border-radius:8px;padding:6px 14px;font-size:19px;font-weight:500;color:#4A5160}
+.cauftrag .nu{margin-top:24px;border:2px solid #1F9D55;background:rgb(31 157 85/.1);border-radius:12px;padding:15px 18px;font-size:23px;font-weight:500;line-height:1.25;color:#14713B}
+.cauftrag .nu b{font-weight:600;color:var(--tinte)}
+/* Zeilen „Quelle“ und „Empfehlung:“ mit Pillen */
+.crow{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600;color:var(--tinte-2)}
+.crow.emp{margin-top:24px;color:var(--tinte)}
+.crow .fl-pille{font-size:20px;padding:9px 18px}
+/* Quellen-Pillen sitzen in der Karte und fahren von ihrer Quelle dorthin (fl-reise, hier im Textfluss statt absolut) */
+.crow .fl-reise{position:relative}
+.cauftrag[data-schritt]{transform:translateY(-70px) scale(.9)}.cauftrag[data-schritt].an{transform:none;transition-delay:.3s}
+.fl-denkt.weg{visibility:hidden}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <g data-schritt="1" data-art="still" class="fl-linie lauf">
+  <path d="M498 206 C 550 206, 540 422, 582 422"/><path d="M498 422 L 582 422" marker-end="url(#h)"/><path d="M498 638 C 550 638, 540 422, 582 422"/>
+ </g>
+ <g data-schritt="3" data-art="still" class="fl-linie lauf">
+  <path d="M1216 422 C 1262 422, 1252 206, 1298 206" marker-end="url(#h)"/><path d="M1216 422 L 1298 422" marker-end="url(#h)"/><path d="M1216 422 C 1262 422, 1252 638, 1298 638" marker-end="url(#h)"/>
+ </g>
+</svg>
+
+<!-- Spalte 1: steht von Anfang an -->
+<div class="ckopf" style="left:24px"><span class="cno">1</span>KI-Agenten beobachten</div>
+<div class="fl-karte cq" style="left:24px;top:112px"><div class="fl-ic gruen"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div><div class="fl-t">Wettbewerber</div><div class="fl-s">neue Seiten, virale Videos</div></div></div>
+<div class="fl-karte cq" style="left:24px;top:328px"><div class="fl-ic gruen"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h11v8H7l-4 3z"/><path d="M14 9h7v10l-3-2h-7v-4"/></svg></div><div><div class="fl-t">Foren</div><div class="fl-s">echte Fragen von Käufern</div></div></div>
+<div class="fl-karte cq" style="left:24px;top:544px"><div class="fl-ic gruen"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div><div><div class="fl-t">YouTube</div><div class="fl-s">Kommentare und Wünsche</div></div></div>
+
+<!-- Klick 1: Agenten lesen die Quellen, Daten laufen zum KI-Content-Manager -->
+<div style="position:absolute;left:24px;top:112px;width:470px;height:620px;overflow:hidden;border-radius:24px;pointer-events:none"><i class="fl-scan" data-ab="1" style="--sw:640px"></i></div>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M498 206 C 550 206, 540 422, 582 422');--i:2"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M498 422 L 582 422');--i:3"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M498 638 C 550 638, 540 422, 582 422');--i:4"></i>
+<div class="ckopf" style="left:590px" data-schritt="1"><span class="cno">2</span>KI-Content-Manager plant</div>
+<div data-schritt="1" data-art="pop" style="position:absolute;left:1122px;top:8px;width:80px;height:102px;--i:2"><span class="fl-robo" style="left:0;top:0"><svg width="80" height="102" viewBox="0 0 260 330">
+   <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+   <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+   <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+   <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+   <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+   <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+   <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+   <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+   <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </svg></span></div>
+<div class="cbrett" data-schritt="1" style="--i:1">
+ <div class="leiste"><i></i><i></i><i></i></div>
+ <div class="sp">In Arbeit<span class="fl-denkt" data-bis="3" data-bis-art="weg">plant</span></div>
+ <!-- Klick 2: die Karte. Die Quellen-Pillen fahren von ihren Quellen (links) hierher und bleiben stehen. -->
+ <div class="cauftrag" data-schritt="2">
+  <div class="crow">Quelle
+   <span class="fl-pille linie fl-reise bleibt" data-ab="2" style="--fx:-500px;--fy:-90px;--i:6">Wettbewerber</span>
+   <span class="fl-pille linie fl-reise bleibt" data-ab="2" style="--fx:-650px;--fy:126px;--i:8">Foren</span>
+  </div>
+  <div class="tt">Neues Teleskopmodell:<br>ZWO Seestar S50 Pro</div>
+  <div class="mk"><span>Monetarisierung</span><span>Aufwand M</span></div>
+  <div class="nu"><b>Erwarteter Nutzen:</b> mehr Klicks zu Partnershops</div>
+  <div class="crow emp">Empfehlung:<span class="fl-pille">Blogartikel</span><span class="fl-pille">YouTube-Video</span></div>
+ </div>
+</div>
+
+<!-- Klick 3: Ergebnis -->
+<div class="ckopf" style="left:1306px" data-schritt="3"><span class="cno">3</span>Ergebnis</div>
+<div class="fl-karte cq" style="left:1306px;top:112px;--i:2" data-schritt="3" data-art="pop"><div class="fl-ic gruen"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></div><div class="fl-t" style="flex:1">Neues YouTube-Video</div><span class="fl-haken" style="--i:4"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span></div>
+<div class="fl-karte cq" style="left:1306px;top:328px;--i:4" data-schritt="3" data-art="pop"><div class="fl-ic gruen"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg></div><div class="fl-t" style="flex:1">Neuer Blogartikel</div><span class="fl-haken" style="--i:6"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span></div>
+<div class="fl-karte cq" style="left:1306px;top:544px;--i:6" data-schritt="3" data-art="pop"><div class="fl-ic gruen"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><div class="fl-t" style="flex:1">Interne Links auf passenden Seiten</div><span class="fl-haken" style="--i:8"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L19 7"/></svg></span></div>
+<i class="fl-daten" data-ab="3" style="offset-path:path('M1216 422 C 1262 422, 1252 206, 1298 206');--i:0"></i>
+<i class="fl-daten" data-ab="3" style="offset-path:path('M1216 422 L 1298 422');--i:1"></i>
+<i class="fl-daten" data-ab="3" style="offset-path:path('M1216 422 C 1262 422, 1252 638, 1298 638');--i:2"></i>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

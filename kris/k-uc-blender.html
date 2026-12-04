@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de" style="font-size:20px"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>KI-3D-Modellierung</title>
+<link rel="stylesheet" href="../folien/basis.css"><link rel="stylesheet" href="kris.css"><link rel="stylesheet" href="look.css">
+<style>
+/* Nur diese Folie: die Schluss-Szene der underlens-Landingpage (Hände klappen den Laptop zu), Skill blender-zu-ki-video.
+   Phasen: L Claude steuert Blender (Aufnahme: der Laptop baut sich Schritt für Schritt zusammen), M Blockprobe der Szene, B Bild-KI macht drei Schlüsselbilder, V Video-KI füllt die Bewegung zwischen Start- und Endbild,
+   S die Tasten kommen aus Blender (ohne KI), F Freigabe mit Film, K Zahlen, T Transfer: MCP steuert auch andere Programme.
+   Stationen, Befehlsfeld, API-Tür und Pakete kommen aus dem Abschnitt „Ablauf-Folie“ in kris.css.
+   Material aus underlens-lp/studio/medien/schluss (Stand 13.11.2026), verkleinert in assets/ul/. */
+.bl-fen { position: absolute !important; left: 260px; top: 0; width: 1220px !important; height: 640px !important; }
+.bl-fen::after { display: none; }
+.bl-buehne { position: absolute; left: 30px; top: 64px; width: 870px; height: 489px; border-radius: 14px; overflow: hidden; background: #FBFBFC; border: 1.5px dashed #B4B8C0; display: grid; place-items: center; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8E8E93; transition: border-color .3s ease; }
+body.ph-L .bl-buehne { border-color: transparent; }
+.bl-buehne > div, .bl-kb img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bl-buehne video { display: block; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.bl-buehne [data-schritt] { transform: none; }
+.bl-kb img { object-fit: cover; opacity: 0; }
+body.ph-B .bl-kb img { animation: ab-auf .5s ease var(--d) both; }
+/* Klick 2: die echte Aufnahme, groß über das ganze Fenster (Blender links, Claude rechts); ab Klick 3 gibt sie die Bühne frei */
+.bl-auf { position: absolute; z-index: 5; left: 14px; top: 52px; width: 1192px; height: 574px; border-radius: 14px; overflow: hidden; background: #000; }
+.bl-auf[data-schritt] { transform: none; }
+.bl-auf video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+body:not([data-s="2"]) .bl-auf { opacity: 0 !important; pointer-events: none; }
+/* Schild auf der Bühne: wer gerade arbeitet */
+.bl-tag { position: absolute; z-index: 4; left: 14px; top: 14px; display: flex; align-items: center; gap: 7px; border-radius: 980px; padding: 6px 13px 6px 8px; font-style: normal; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--ki); opacity: 0; transition: opacity .3s ease; white-space: nowrap; }
+.bl-tag img { width: 18px; height: 18px; background: #fff; border-radius: 50%; padding: 2px; }
+.bl-tag.d { background: #1D1D1F; padding-left: 13px; }
+body[data-s="2"] .bl-tag.t2, body[data-s="3"] .bl-tag.t3, body[data-s="4"] .bl-tag.t4, body[data-s="5"] .bl-tag.t5, body[data-s="6"] .bl-tag.t6 { opacity: 1; transition-delay: .5s; }
+/* rechts in der Seite: die drei Schlüsselmomente */
+.bl-sl { position: absolute; left: 920px; width: 270px; height: 152px; border-radius: 12px; overflow: hidden; background: #FBFBFC; border: 1.5px dashed #B4B8C0; display: grid; place-items: center; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8E8E93; }
+.bl-sl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.bl-sl u { position: absolute; z-index: 2; left: 9px; bottom: 9px; text-decoration: none; background: rgb(0 0 0 / .62); color: #fff; border-radius: 980px; padding: 3px 10px; font-size: 11px; letter-spacing: .08em; opacity: 0; }
+body.ph-M .bl-sl { animation: pf-fest .3s ease var(--d) both; }
+body.ph-M .bl-sl .k, body.ph-M .bl-sl u { animation: ab-auf .45s ease var(--d) both; }
+body.ph-B .bl-sl .f { animation: ab-auf .5s ease var(--e) both; }
+.bl-sl::after { content: ""; position: absolute; z-index: 1; inset: 0; opacity: 0; background: linear-gradient(100deg, rgb(255 255 255 / 0) 30%, rgb(120 160 255 / .55) 50%, rgb(255 255 255 / 0) 70%) 0 0 / 250% 100%; }
+body.ph-B .bl-sl::after { animation: ab-schimmer 1.1s linear 2.3s 2 both, ab-da 2.2s linear 2.3s; }
+body.ph-V .bl-sl.rand { animation: bl-rand .4s ease .3s both; }
+@keyframes pf-fest { to { border-color: transparent; } }
+@keyframes bl-rand { from { border: 1.5px solid transparent; } to { border: 1.5px solid transparent; box-shadow: 0 0 0 3px var(--ki); } }
+/* V: Start- und Endbild gehen durch die Tür */
+.bl-pk { position: absolute; z-index: 5; left: var(--x); top: var(--y); opacity: 0; font-style: normal; background: var(--ki); color: #fff; border-radius: 980px; padding: 7px 15px; font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; box-shadow: 0 6px 16px -6px rgb(var(--ki-rgb) / .7); }
+body.ph-V .bl-pk { animation: ab-raus 1.1s cubic-bezier(.5,0,.3,1) var(--d) both; }
+body.ph-V .ab-api { animation: bl-tuer 3s linear .4s both; }
+/* Stationen der eigenen Phasen M und V (für L, B, S stehen die Regeln in kris.css) */
+body.ph-M .ab-liste li.pm, body.ph-V .ab-liste li.pv { animation: ab-wach .4s ease var(--d) both; }
+body.ph-M li.pm .ab-st::before, body.ph-V li.pv .ab-st::before { animation: ab-dreh .8s linear infinite, ab-da var(--l, 3s) linear var(--d); }
+body.ph-M li.pm .ab-st::after, body.ph-V li.pv .ab-st::after { animation: ab-auf .3s ease calc(var(--d) + var(--l, 3s)) both; }
+@keyframes bl-tuer { 0%, 100% { opacity: 0; } 8%, 92% { opacity: 1; } }
+/* S: die Tasten kommen aus Blender */
+.bl-info { left: 300px; top: 252px; width: 830px; padding-bottom: 22px; }
+body.ph-S .bl-info { animation: ab-auf .45s ease .4s both; }
+body.ph-F .bl-info { animation: ab-weg2 .3s ease both; }
+.bl-vgl { margin-top: 16px; display: flex; gap: 16px; }
+.bl-vgl figure { flex: 1; position: relative; }
+.bl-vgl img { display: block; width: 100%; border-radius: 10px; }
+.bl-vgl figcaption { margin-top: 7px; font-size: 14px; font-weight: 600; color: var(--tinte-2); }
+.bl-vgl figure + figure figcaption { color: var(--tinte); }
+</style></head>
+<body id="uc-blender" class="uc">
+<div class="ab" data-ph="L2 M3 B4 V5 S6 F7" style="--tx:1496px;--ty:308px;--ta:3.6s;--lx:-1192px;--ly:6px;--lz:1.02;--fl:640px">
+    <div class="mark-box">
+      <div class="blog ganz bl-fen"><div class="leiste"><i></i><i></i><i></i><span>Landingpage · letzte Szene</span><em class="e1">noch ohne Schluss-Szene</em><em class="e2 ab-hk">10 Sekunden</em></div>
+        <div class="bl-buehne"><span>Schluss-Szene</span>
+          <div data-schritt="3" data-art="still"><video data-auto muted loop playsinline preload="none" poster="assets/ul/block-griff.jpg" src="assets/ul/blockfilm.mp4"></video></div>
+          <div class="bl-kb"><img src="assets/ul/bild-start.jpg" alt="" style="--d:4.4s"><img src="assets/ul/bild-griff.jpg" alt="" style="--d:5.4s"><img src="assets/ul/bild-ende.jpg" alt="" style="--d:6.4s"></div>
+          <div data-schritt="5" data-art="still" style="--i:22"><video data-auto muted playsinline preload="none" poster="assets/ul/bild-start.jpg" src="assets/ul/kling-roh.mp4"></video></div>
+          <div data-schritt="7" data-art="still"><video data-auto muted controls playsinline preload="none" poster="assets/ul/bild-start.jpg" src="assets/ul/schluss.mp4"></video></div>
+          <i class="bl-tag t3"><img src="assets/logos/claude-color.svg" alt="">Blender · Blockprobe der Szene</i>
+          <i class="bl-tag t4"><img src="assets/logos/fal.svg" alt="">Bild-KI · Schlüsselbild</i>
+          <i class="bl-tag t5"><img src="assets/logos/kling.svg" alt="">Video-KI · füllt die Bewegung</i>
+          <i class="bl-tag t6 d">Clip von der Video-KI</i>
+        </div>
+        <div class="bl-auf" data-schritt="2" data-art="still"><video data-auto muted playsinline preload="none" poster="assets/ul/blender-bau-poster.jpg" src="assets/ul/blender-bau.mp4"></video><i class="bl-tag t2"><img src="assets/logos/claude-color.svg" alt="">Claude steuert Blender · echte Aufnahme im Zeitraffer</i></div>
+        <div class="bl-sl rand" style="top:64px;--d:.6s;--e:3.4s"><span>Start</span><img class="k" src="assets/ul/block-start.jpg" alt=""><img class="f" src="assets/ul/bild-start.jpg" alt=""><u>Start</u></div>
+        <div class="bl-sl" style="top:232px;--d:1.1s;--e:3.7s"><span>Griff</span><img class="k" src="assets/ul/block-griff.jpg" alt=""><img class="f" src="assets/ul/bild-griff.jpg" alt=""><u>Griff</u></div>
+        <div class="bl-sl rand" style="top:401px;--d:1.6s;--e:4s"><span>Ende</span><img class="k" src="assets/ul/block-ende.jpg" alt=""><img class="f" src="assets/ul/bild-ende.jpg" alt=""><u>Ende</u></div>
+      </div>
+      <div class="mark-h frei" style="left:0;top:200px;text-align:right;--d:.6s"><i class="mark-tag">Ausgangsmaterial</i><br>Die Landingpage<small>Am Ende fehlt eine Szene.</small></div>
+      <div class="mark-h frei mark-f" style="left:1512px;top:200px;--d:.9s"><i class="mark-tag">Fehlt</i><br>Die Schluss-Szene<small>Zwei Hände klappen den Laptop zu. Ohne Dreh, ohne 3D-Wissen.</small></div>
+      <div class="mark-h frei" style="left:1512px;top:450px;--d:1.4s;color:var(--tinte)">Nur KI-Video?<small>Das verzerrt das Produkt: Proportionen, Material, Aufschriften.</small></div>
+      <svg width="1740" height="730" fill="none" style="--d:1.1s"><defs><marker id="hf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#FF9F0A" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="hg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#1F9D55" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><g stroke-width="2.5" stroke-linecap="round"><path d="M236 200 L254 200" stroke="#1F9D55" marker-end="url(#hg)"/><path d="M1504 200 L1486 200" stroke="#FF9F0A" marker-end="url(#hf)"/></g></svg>
+      <div class="ab-status" data-schritt="2" data-art="still"><span class="ab-t12"><i class="mark-tag t1">Skill läuft</i><i class="mark-tag ta">Wartet auf Freigabe</i><i class="mark-tag t2">Wartet auf Freigabe</i></span><i class="mark-tag t3 ab-hk">Freigegeben</i><br>/blender-zu-ki-video<small>Schluss: Hände klappen den Laptop zu</small></div>
+      <ol class="ab-liste" data-schritt="2" data-art="still" style="top:20px;gap:15px">
+        <li class="pa" style="--d:.3s;--l:13s"><i class="ab-st" style="--d:.3s"></i><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><b>steuert Blender</b><small>über MCP</small></li>
+        <li class="pm" style="--d:.3s;--l:2.6s"><i class="ab-st" style="--d:.3s"></i><span class="logo"><img src="assets/logos/claude-color.svg" alt="">Claude</span><b>probt mit Klötzen</b><small>Ausschnitt und Zeiten</small></li>
+        <li class="pb" style="--d:.4s;--l:6.4s"><i class="ab-st" style="--d:.4s"></i><span class="logo"><img src="assets/logos/fal.svg" alt="">Bild-KI</span><b>3 Schlüsselbilder</b><small>aus Klötzen werden Fotos</small></li>
+        <li class="pv" style="--d:.4s;--l:3.4s"><i class="ab-st" style="--d:.4s"></i><span class="logo"><img src="assets/logos/kling.svg" alt="">Kling</span><b>füllt die Bewegung</b><small>vom Start- zum Endbild</small></li>
+        <li class="ps" style="--d:.3s;--l:2.4s"><i class="ab-st" style="--d:.3s"></i><span class="logo grau">Blender</span><b>setzt die Tasten</b><small>ohne KI</small></li>
+        <li class="frei"><i class="ab-st"></i><span class="mensch">Mensch</span><b>gibt frei</b></li>
+      </ol>
+      <svg class="ab-leit" width="1740" height="730" fill="none"><g stroke="#2D6CF0" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"><path d="M1450 308 L1470 308"/></g></svg>
+      <i class="ab-pkt" style="--x:1315px;--y:140px;--d:.9s">Blockbild</i><i class="ab-pkt" style="--x:1315px;--y:308px;--d:1.1s">Blockbild</i><i class="ab-pkt" style="--x:1315px;--y:477px;--d:1.3s">Blockbild</i>
+      <i class="bl-pk" style="--x:1315px;--y:140px;--d:.8s">Startbild</i><i class="bl-pk" style="--x:1315px;--y:477px;--d:1s">Endbild</i>
+      <div class="ab-api">API</div>
+      <div class="ab-info bl-info"><i class="mark-tag">Aus Blender, ohne KI</i>
+        <b style="margin-top:12px">Die Schrift auf den Tasten kann die Video-KI nicht.</b>
+        <small>Die Tasten kommen aus dem 3D-Modell und werden über den Clip gelegt.</small>
+        <div class="bl-vgl"><figure><img src="assets/ul/tasten-vorher.jpg" alt=""><figcaption>Video-KI allein: leere Tasten</figcaption></figure><figure><img src="assets/ul/tasten-nachher.jpg" alt=""><figcaption>Mit den Tasten aus Blender</figcaption></figure></div>
+      </div>
+      <div class="ab-ok" data-schritt="7" style="--i:21"><p><i></i><b>Erledigt.</b>Die Szene läuft auf der Seite, beim Scrollen.</p></div>
+    </div>
+    <div class="ab-pr"><div class="ab-feld">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="ab-teil ab-cmd"><span class="ab-t" data-schritt="1" data-tippen data-warte="550">/blender-zu-ki-video</span><small><b>Slash-Befehl</b>startet den Skill</small></span>
+      <span class="ab-teil"><span class="ab-t" data-schritt="1" data-tippen data-warte="1050">Schluss: Hände klappen den Laptop zu</span><i class="caret"></i><small><b>Prompt</b>die Szene in einem Satz</small></span>
+      <span class="ab-senden"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg></span>
+    </div></div>
+  </div>
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Prompt vs. Skill: die Unterschiede</title>
+<link rel="stylesheet" href="../folien/basis.css">
+<style>
+/* Schlichte Vergleichstabelle: eine Karte, dünne Linien, die Skill-Spalte leicht grün hinterlegt. 1800 × 760. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:760px;background:#FAFAFA;font-family:Inter,sans-serif;position:relative;overflow:hidden;color:#151719}
+table{position:absolute;left:40px;top:14px;width:1720px;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #E2E4E8;border-radius:22px;box-shadow:0 12px 30px rgba(20,25,60,.08);overflow:hidden;table-layout:fixed}
+col.a{width:300px}
+th,td{height:84px;padding:0 40px;text-align:left;vertical-align:middle;font-size:27px;border-top:1px solid #ECEEF1}
+th{font-size:22px;font-weight:700;color:#6B7280}
+td{font-weight:600;color:#6B7280}
+td.s{background:#F3FAF6;color:#151719;font-weight:800}
+thead th,thead td{height:100px;border-top:0;font-size:40px;font-weight:800;letter-spacing:-.02em;color:#151719}
+thead td.s{color:#1F9D55}
+thead small{display:block;font-size:19px;font-weight:600;letter-spacing:0;color:#6B7280;margin-top:3px}
+tfoot th,tfoot td{height:100px;border-top:2px solid #D5D8DD;font-size:30px;font-weight:800}
+tfoot th{font-size:22px;color:#151719}
+tfoot td{color:#B83232}
+tfoot td.s{color:#1F9D55}
+</style><link rel="stylesheet" href="look.css">
+<style>
+/* Facelift: was über look.css hinaus nur diese Folie betrifft */
+table{border:1px solid var(--haar);border-radius:24px;box-shadow:var(--schatten)}
+th,td{height:86px;border-top:1px solid rgb(0 0 0/.07);font-size:26px}
+/* Zeilenetiketten als kleine Versalien */
+th{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#6E6E73}
+td{font-weight:500;color:#6E6E73}
+td.s{background:rgb(31 157 85/.06);color:#1D1D1F;font-weight:600}
+thead th,thead td{height:110px;font-size:38px;font-weight:600;letter-spacing:-.02em;color:#1D1D1F}
+thead td.s{color:#14713B}
+thead small{font-size:18px;font-weight:500;color:#6E6E73;margin-top:5px}
+tfoot th,tfoot td{height:104px;border-top:1px solid rgb(0 0 0/.14);font-size:28px;font-weight:600;letter-spacing:-.01em}
+tfoot th{font-size:13px;letter-spacing:.1em;color:#1D1D1F}
+tfoot td.s{color:#14713B}
+/* Ohne Fazit-Balken (entfernt am 26.11.): Inhalt senkrecht in die Mitte der Fläche gerückt */
+body{top:43px}
+/* Seit 29.11. (Kris) steht die ganze Tabelle sofort da, ohne Klicks. Dafür besser zu überfliegen: je Zeile ein Symbol und der Zeilenname in normaler Schrift,
+   in der Prompt-Spalte ein graues Kreuz, in der Skill-Spalte ein grüner Haken. */
+col.a{width:330px}
+th,td{padding:0 34px}
+tbody th,tfoot th{font-size:23px;font-weight:600;letter-spacing:-.01em;text-transform:none;color:#1D1D1F}
+th div,td div{display:flex;align-items:center;gap:16px}
+.ic{flex:none;width:48px;height:48px;border-radius:14px;background:#F5F5F7;color:#424245;display:grid;place-items:center}
+tfoot .ic{background:rgb(31 157 85/.12);color:#14713B}
+tbody td div::before,tfoot td div::before{content:"";flex:none;width:30px;height:30px;border-radius:50%;background:#E5E5EA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%238E8E93' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E") center/20px no-repeat}
+tbody td.s div::before,tfoot td.s div::before{background:#1F9D55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-8.500' fill='none' stroke='%23fff' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+tfoot td div::before{background-color:#F6D5D5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 8l8 8M16 8l-8 8' fill='none' stroke='%23B83232' stroke-width='2.600' stroke-linecap='round'/%3E%3C/svg%3E")}
+</style></head><body data-s="0">
+
+<table>
+ <colgroup><col class="a"><col><col></colgroup>
+ <thead><tr><th></th><td>Prompt<small>frei getippt</small></td><td class="s">Skill<small>ein Befehl startet ihn</small></td></tr></thead>
+ <tbody><tr><th><div><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.900a2 2 0 0 1-1.700-.9l-.8-1.200A2 2 0 0 0 7.900 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/></svg></span>Wissen</div></th><td><div>Nur, was im Prompt steht</div></td><td class="s"><div>Holt sich die Dateien selbst</div></td></tr><tr><th><div><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h11M10 12h11M10 18h11M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.500-2-1"/></svg></span>Ablauf</div></th><td><div>Jedes Mal neu formuliert</div></td><td class="s"><div>Feste Schritte, feste Vorlagen</div></td></tr><tr><th><div><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.750 9.750 0 0 1 6.740 2.740L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.750 9.750 0 0 1-6.740-2.740L3 16"/><path d="M8 16H3v5"/></svg></span>Verbesserung</div></th><td><div>Jeden Prompt einzeln anpassen</div></td><td class="s"><div>Einmal ändern, gilt überall</div></td></tr><tr><th><div><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z"/></svg></span>Werkzeuge</div></th><td><div>Nur das Chatfenster</div></td><td class="s"><div>Ruft Bild, Video, Stimme selbst auf</div></td></tr><tr><th><div><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.500 7.500-7.660 8.950a1 1 0 0 1-.670-.010C7.500 20.500 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.500-1.200 6.240-2.720a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>Kontrolle</div></th><td><div>Von Hand, Bild für Bild</div></td><td class="s"><div>Agent prüft, Mensch gibt frei</div></td></tr></tbody>
+ <tfoot><tr><th><div><span class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>Ergebnis</div></th><td><div>Jedes Mal anders. Mal gut, mal falsch.</div></td><td class="s"><div>Gleiche Qualität, jedes Mal.</div></td></tr></tfoot>
+</table>
+
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

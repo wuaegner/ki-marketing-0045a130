@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de" style="font-size:20px"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Themenfindung &amp; Shortform-Video-Erstellung</title>
+<link rel="stylesheet" href="../folien/basis.css"><link rel="stylesheet" href="kris.css"><link rel="stylesheet" href="look.css">
+<style>
+/* Use Case 9 (26.11.), Geschwister von k-uc-rohvideo.html: Agenten liefern Thema, Skript und Bildmaterial, der Mensch spricht nur ein.
+   5 Klicks, data-ph "L2 D3 V4 K5":   0 der Radar hat Themen, Aufnahme und Short fehlen.   1 der Befehl.   2 (L) das Skript.
+   3 (D) der Mensch spricht ein, währenddessen holt der Agent das Bildmaterial.   4 (V) das Vorher-Nachher-Video läuft (mit Ton);
+   das Material links leuchtet auf, wenn es im Short zu sehen ist (data-zeit, Sekunden, Skript unten).   5 (K) die Zahlen.
+   Die sechs Stationen unter der Bühne hängen an den Phasen, nicht an der Videozeit.
+   Quelle: video-editor/projects/shorts/idee/short_ask_maps (skript.md, final/protokoll.md, edl/k1.zufuhr.json, cut/cutmap.json, _kosten.jsonl),
+   Radar: video-editor/kanal (quellen.json, tagesliste.md vom 8.10.2026). Das Video links ist die Aufnahme mit denselben Schnitten, damit beide Hälften gleich laufen. */
+.rv-buehne { position: absolute; left: 0; top: 0; width: 1740px; height: 590px; border-radius: 18px; overflow: hidden; background: #0E0E12; box-shadow: var(--schatten); color: #fff; transition: opacity .4s ease, transform .6s cubic-bezier(.5,0,.2,1); }
+body.ph-K .rv-buehne { opacity: 0; transform: translateY(-30px) scale(.97); pointer-events: none; }
+.rv-buehne video { position: absolute; left: 578px; top: 0; width: 1138px; height: 590px; display: block; background: #0E0E12; }
+.rv-film[data-schritt] { transform: none; }
+.sh-tag { display: inline-block; font-style: normal; border-radius: 980px; padding: 5px 12px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; background: #2D6CF0; color: #fff; }
+.sh-tag.offen { background: #FF9F0A; } .sh-tag.gruen { background: #1F9D55; }
+/* linke Spalte: Radar, dann Skript, dann Bildmaterial */
+.sh-p { position: absolute; left: 24px; top: 22px; width: 530px; height: 546px; transition: opacity .4s ease, transform .5s ease; }
+.sh-p h3 { margin-top: 10px; font-size: 27px; font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.sh-p h3 small { display: block; margin-top: 5px; font-size: 16.5px; font-weight: 500; letter-spacing: 0; color: rgb(255 255 255 / .66); }
+.sh-fuss { position: absolute; left: 0; bottom: 0; font-size: 15.5px; font-weight: 500; color: rgb(255 255 255 / .66); }
+.sh-p2, .sh-p3 { opacity: 0; transform: translateY(14px); pointer-events: none; }
+body.ph-L .sh-p1 { opacity: 0; transform: translateY(-14px); }
+body.ph-L .sh-p2 { opacity: 1; transform: none; transition-delay: .35s; }
+body.ph-D .sh-p2 { opacity: 0; transform: translateY(-14px); transition-delay: 0s; }
+body.ph-D .sh-p3 { opacity: 1; transform: none; transition-delay: .35s; }
+.sh-q { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
+.sh-q span { border: 1px solid rgb(255 255 255 / .2); border-radius: 980px; padding: 5px 12px; font-size: 14.5px; font-weight: 500; color: rgb(255 255 255 / .86); }
+.sh-l { margin-top: 18px; list-style: none; display: grid; gap: 9px; }
+.sh-l li { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .1); border-radius: 14px; padding: 11px 15px; font-size: 17.5px; font-weight: 600; letter-spacing: -.01em; line-height: 1.25; animation: ab-auf .5s ease calc(.5s + var(--i) * .16s) both; }
+.sh-l li small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: rgb(255 255 255 / .6); }
+.sh-l li small b { color: #7FB0FF; font-weight: 600; }
+.sh-s { margin-top: 16px; list-style: none; display: grid; gap: 9px; }
+.sh-s li { background: #fff; color: #1D1D1F; border-radius: 14px; padding: 11px 15px; font-size: 16.5px; font-weight: 500; line-height: 1.32; opacity: 0; }
+body.ph-L .sh-s li { animation: ab-auf .5s ease calc(.7s + var(--i) * .3s) both; }
+.sh-s li i { display: block; margin-top: 5px; font-style: normal; font-size: 12.5px; font-weight: 600; color: #14713B; }
+.sh-s li.raus { background: rgb(255 255 255 / .07); border: 1px dashed rgb(255 255 255 / .28); color: rgb(255 255 255 / .6); }
+.sh-s li.raus s { text-decoration-color: #FF6B6B; text-decoration-thickness: 2px; }
+.sh-s li.raus i { color: #FF8A8A; }
+.sh-mat { margin-top: 16px; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.sh-mat li { position: relative; height: 122px; border-radius: 12px; overflow: hidden; background: #fff; opacity: 0; transition: box-shadow .3s ease, transform .3s ease; }
+body.ph-D .sh-mat li { animation: sh-rein .5s cubic-bezier(.3,1.4,.5,1) calc(.8s + var(--i) * .22s) both; }
+@keyframes sh-rein { from { opacity: 0; transform: translateX(60px) scale(.7); } to { opacity: 1; transform: none; } }
+.sh-mat img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.sh-mat i { position: absolute; left: 6px; top: 6px; font-style: normal; border-radius: 980px; padding: 3px 8px; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; background: rgb(0 0 0 / .72); color: #fff; }
+.sh-mat li.weg img { opacity: .3; filter: grayscale(1); }
+.sh-mat li.weg i { background: #D64545; }
+.sh-mat li.jetzt { box-shadow: 0 0 0 4px #2D6CF0, 0 0 26px rgb(45 108 240 / .8); transform: scale(1.04); z-index: 1; }
+.sh-mat li.jetzt i { background: #2D6CF0; }
+/* Mitte und rechts: erst leer, dann die Aufnahme, dann das Video */
+.sh-slot { position: absolute; top: 22px; height: 546px; border: 1.5px dashed rgb(255 255 255 / .38); border-radius: 12px; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; font-size: 30px; font-weight: 600; letter-spacing: -.02em; transition: opacity .4s ease; }
+.sh-slot small { display: block; font-size: 17px; font-weight: 500; letter-spacing: 0; line-height: 1.35; color: rgb(255 255 255 / .7); }
+.sh-slot.a { left: 578px; width: 786px; } .sh-slot.b { left: 1384px; width: 332px; }
+body.ph-D .sh-slot.a, body.ph-V .sh-slot.b { opacity: 0; }
+.sh-roh { position: absolute; left: 578px; top: 0; width: 786px; height: 590px; opacity: 0; transition: opacity .5s ease .3s; }
+.sh-roh img { display: block; width: 786px; height: 590px; }
+.sh-roh p { position: absolute; left: 18px; top: 18px; display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 600; letter-spacing: -.015em; text-shadow: 0 1px 8px rgb(0 0 0 / .6); }
+body.ph-D .sh-roh { opacity: 1; }
+/* Stationen unter der Bühne (Aufbau wie k-uc-rohvideo.html) */
+.rv-st { position: absolute; left: 0; top: 606px; width: 1740px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; list-style: none; transition: transform .8s cubic-bezier(.5,0,.2,1) .2s; }
+.rv-st li { position: relative; display: grid; grid-template-rows: subgrid; grid-row: span 3; row-gap: 0; padding: 12px 4px 0; border-top: 3px solid #D8DADF; opacity: .34; transition: opacity .35s ease, border-color .35s ease; }
+.rv-st li > span { font-size: 13px; padding: 4px 10px 4px 6px; gap: 6px; border-radius: 980px; justify-self: start; align-self: center; }
+.rv-st li .logo img { width: 16px; height: 16px; }
+.rv-st li .mensch::before, .rv-st li .agent::before { width: 18px; height: 18px; background-size: 12px; }
+.rv-st li .agent::before { background-size: 18px; }
+.rv-st li b { display: block; margin-top: 9px; font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--tinte); }
+.rv-st li small { display: block; margin-top: 4px; font-size: 16.5px; font-weight: 500; line-height: 1.25; color: var(--tinte-2); }
+.rv-st li.s1, body.ph-L .rv-st li.s2, body.ph-D .rv-st li.s3, body.ph-D .rv-st li.s4, body.ph-V .rv-st li.s5, body.ph-V .rv-st li.s6 { opacity: 1; border-color: var(--ki, #2D6CF0); }
+body.ph-L .rv-st li.s1, body.ph-D .rv-st li.s2, body.ph-V .rv-st li.s3, body.ph-V .rv-st li.s4, body.ph-K .rv-st li[class] { opacity: 1; border-color: #1F9D55; }
+.rv-fk { margin-top: 18px; opacity: 0; transform: translateY(14px); transition: opacity .45s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.rv-fk strong { display: block; font-size: 84px; font-weight: 600; letter-spacing: -.045em; line-height: 1; color: #14713B; }
+.rv-fk span { display: block; margin-top: 8px; font-size: 22px; font-weight: 600; letter-spacing: -.015em; line-height: 1.15; color: var(--tinte); }
+.rv-fk em { display: block; margin-top: 7px; font-style: normal; font-size: 16.5px; font-weight: 500; line-height: 1.3; color: var(--tinte-2); }
+body.ph-K .rv-st { transform: translateY(-470px); }
+body.ph-K .rv-fk { opacity: 1; transform: none; transition-delay: calc(1s + var(--k) * .14s); }
+.rv-fkopf { position: absolute; left: 0; top: 78px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tinte-2); }
+</style></head>
+<body id="uc-short" class="uc">
+<div class="ab" data-ph="L2 D3 V4 K5">
+    <div class="mark-box">
+      <div class="rv-buehne">
+        <div class="sh-p sh-p1"><i class="sh-tag">Jeden Morgen · ohne Befehl</i><h3>Der Radar liest mit<small>Ein Agent sucht, was heute ein Thema ist.</small></h3>
+          <p class="sh-q"><span>GitHub Trending</span><span>Blogs der Anbieter</span><span>Hacker News</span><span>Reddit</span><span>YouTube</span></p>
+          <ul class="sh-l"><li style="--i:0">Ein neues Repo für KI-Agenten<small><b>GitHub Trending</b> · +4.655 Sterne an einem Tag</small></li><li style="--i:1">Eine Funktion in Claude Code, viel diskutiert<small><b>Hacker News</b> · 265 Punkte, 152 Kommentare</small></li><li style="--i:2">Ein Video zum selben Werkzeug<small><b>YouTube</b> · 166.000 Aufrufe</small></li></ul>
+          <p class="sh-fuss">Ein Lauf: 1.919 Beiträge gelesen, 5 Vorschläge</p></div>
+        <div class="sh-p sh-p2"><i class="sh-tag">Agent Autor</i><h3>Das Skript, fertig für den Teleprompter<small>Jede Aussage an der Originalseite nachgelesen.</small></h3>
+          <ul class="sh-s"><li style="--i:0">„Ab jetzt fragst du Google Maps in ganzen Sätzen, statt dich durch Listen und Bewertungen zu klicken.“<i>✓ belegt: Google-Blog</i></li><li style="--i:1">„Dahinter stehen Gemini und über dreihundert Millionen Orte.“<i>✓ belegt: Google-Blog Deutschland, 17.11.</i></li><li class="raus" style="--i:2"><s>Termine buchen, Geschäfte anrufen lassen</s><i>✕ gestrichen: bisher nur für die USA belegt</i></li></ul>
+          <p class="sh-fuss">151 Wörter · 50 Sekunden · 4 Quellen</p></div>
+        <div class="sh-p sh-p3"><i class="sh-tag">Währenddessen · Agent Zufuhr</i><h3>Das Bildmaterial kommt von selbst<small>Der Agent besucht die Seiten der Quellen und lädt herunter, was zum Satz passt.</small></h3>
+          <ul class="sh-mat"><li class="sh-m" data-zeit="0-1.84,18.12-21.04" style="--i:2"><img src="assets/sh/m1.jpg" alt=""><i>Video</i></li><li class="sh-m" data-zeit="11.92-15.16" style="--i:3"><img src="assets/sh/m4.jpg" alt=""><i>Bild</i></li><li class="sh-m" data-zeit="15.16-18.12" style="--i:4"><img src="assets/sh/m6.jpg" alt=""><i>Seite</i></li><li class="sh-m" data-zeit="24-26.96" style="--i:5"><img src="assets/sh/m5.jpg" alt=""><i>Bild</i></li><li class="sh-m" data-zeit="29.68-33.48" style="--i:6"><img src="assets/sh/m2.jpg" alt=""><i>Video</i></li><li class="sh-m" data-zeit="26.96-29.68,36.72-40.16" style="--i:7"><img src="assets/sh/m3.jpg" alt=""><i>Video</i></li><li class="sh-m weg" data-zeit="" style="--i:8"><img src="assets/sh/m7.jpg" alt=""><i>verworfen</i></li><li class="sh-m weg" data-zeit="" style="--i:9"><img src="assets/sh/m8.jpg" alt=""><i>verworfen</i></li></ul>
+          <p class="sh-fuss">4 Seiten besucht · 5 Videos und 4 Bilder geholt · 2 verworfen</p></div>
+        <div class="sh-slot a"><i class="sh-tag offen">Fehlt</i>Die Aufnahme<small>Noch gibt es kein Thema, keinen Text,<br>kein Bildmaterial.</small></div>
+        <div class="sh-slot b"><i class="sh-tag offen">Fehlt</i>Das Short<small>hochkant, 50 Sekunden</small></div>
+        <div class="sh-roh"><img src="assets/sh/roh.jpg" alt="Aufnahme vor grünem Tuch"><p><i class="sh-tag gruen">Mensch</i>spricht ein, vom Teleprompter</p></div>
+        <div class="rv-film" data-schritt="4" data-art="still"><video id="film" data-auto controls playsinline preload="none" poster="assets/sh/poster.jpg" src="assets/sh/vorher-nachher.mp4"></video></div>
+      </div>
+      <ol class="rv-st"><li class="s1" style="--k:0"><span class="agent">Radar</span><div class="rv-kp"><b>findet das Thema</b><small>GitHub Trending, Blogs, Foren</small></div><div class="rv-fk"><strong>16</strong><span>Quellen im Blick</span><em>GitHub Trending, Blogs der Anbieter, Foren, YouTube. Ein Lauf: 1.919 Beiträge gelesen, 5 Vorschläge.</em></div></li><li class="s2" style="--k:1"><span class="agent">Autor</span><div class="rv-kp"><b>schreibt das Skript</b><small>belegt jede Aussage</small></div><div class="rv-fk"><strong>4</strong><span>Quellen am Original gelesen</span><em>151 Wörter für 50 Sekunden. Was für Deutschland nicht belegt ist, steht nicht drin.</em></div></li><li class="s3" style="--k:2"><span class="mensch">Mensch</span><div class="rv-kp"><b>spricht ein</b><small>vom Teleprompter</small></div><div class="rv-fk"><strong>58</strong><span>Sekunden vor der Kamera</span><em>Ein Durchgang vor grünem Tuch. Mehr liefert der Mensch nicht.</em></div></li><li class="s4" style="--k:3"><span class="agent">Zufuhr</span><div class="rv-kp"><b>holt das Bildmaterial</b><small>von den Seiten der Quellen</small></div><div class="rv-fk"><strong>9</strong><span>Videos und Bilder geholt</span><em>5 Videos und 4 Bilder von 4 Seiten. 2 Videos verworfen, weil sie nicht zum Satz passen.</em></div></li><li class="s5" style="--k:4"><span class="logo"><img src="assets/logos/elevenlabs.svg" alt="">ElevenLabs</span><div class="rv-kp"><b>schneidet</b><small>hört zu, nimmt Pausen raus</small></div><div class="rv-fk"><strong>52</strong><span>Sekunden bleiben</span><em>aus 58. Kein Wort verloren. Kosten der Mitschrift: 6 Cent.</em></div></li><li class="s6" style="--k:5"><span class="logo grau">Short-Vorlage</span><div class="rv-kp"><b>setzt das Short</b><small>Hintergrund, Untertitel, Grafik</small></div><div class="rv-fk"><strong>17</strong><span>Szenen gesetzt</span><em>7 davon als Grafik aus Vorlagen, dazu Untertitel Wort für Wort.</em></div></li></ol>
+      <p class="rv-fkopf" data-schritt="5" data-art="still" style="--i:7">Zahlen aus dem echten Lauf · Short „Ask Maps“</p>
+    </div>
+    <div class="ab-pr"><div class="ab-feld">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      <span class="ab-teil ab-cmd"><span class="ab-t" data-schritt="1" data-tippen data-warte="550">/short-skript</span><small><b>Slash-Befehl</b>startet den Skill</small></span>
+      <span class="ab-teil"><span class="ab-t" data-schritt="1" data-tippen data-warte="1050">Ask Maps kommt nach Deutschland</span><i class="caret"></i><small><b>Prompt</b>nur das Thema</small></span>
+      <span class="ab-senden"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.500 11.500L12 5l6.500 6.500"/></svg></span>
+    </div></div>
+  </div>
+<script>
+// Das Bildmaterial an die Laufzeit des Videos hängen: Eine Kachel leuchtet, solange sie im Short zu sehen ist.
+(function () {
+  var film = document.getElementById('film'), mat = Array.prototype.slice.call(document.querySelectorAll('.sh-mat li'));
+  var setze = function () {
+    var t = film.currentTime, laeuft = !film.paused && !film.ended;
+    mat.forEach(function (li) {
+      li.classList.toggle('jetzt', laeuft && (li.dataset.zeit || '').split(',').some(function (z) { var p = z.split('-'); return p.length === 2 && t >= +p[0] && t < +p[1]; }));
+    });
+  };
+  ['timeupdate', 'seeked', 'play', 'pause', 'ended', 'emptied'].forEach(function (e) { film.addEventListener(e, setze); });
+})();
+</script>
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

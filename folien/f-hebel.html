@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- „Was dahintersteckt: vier Hebel“ (Fassung 3, 27.11.2026): Ein Bild steht fest, je Klick ändert sich genau eine Sache.
+     Start: Roboter ohne Werkzeug, Kurve flach bei 9.000, vier blasse Plätze.
+     Klick 1 Pinsel (linke Hand) · Klick 2 Messgerät (auf dem Kopf) · Klick 3 Megafon (rechte Hand) · Klick 4 Kette (am Gürtel).
+     Reihenfolge seit 29.11.2026 wie die Folgefolien: Website → SEO → GEO → Backlinks.
+     Mit jedem Klick wächst die Kurve eine Etappe (stroke-dashoffset über body[data-s]); Zwischenstufen ohne Besucherzahlen, erst am Ende 100.000+.
+     Texte der vier Hebel wörtlich wie in Fassung 2. -->
+<style>
+/* Roboter */
+.rb{left:10px;top:122px}
+.rb .wz{transform-box:fill-box;transform-origin:center;transform:scale(.3);transition:opacity .3s ease,transform .55s cubic-bezier(.3,1.6,.5,1)}
+.rb .wz.an{transform:none}
+.rb .ball{transition:opacity .2s ease}
+body[data-s="2"] .rb .ball,body[data-s="3"] .rb .ball,body[data-s="4"] .rb .ball{opacity:0}
+/* Kurve */
+.kv{left:525px;top:40px;width:540px;height:680px}
+.kv svg{position:absolute;left:0;top:0}
+.kv .ach{position:absolute;left:40px;top:34px;font-size:21px;font-weight:500;color:var(--tinte-2)}
+.kv .vor{position:absolute;left:44px;top:596px;font-size:42px;font-weight:600;letter-spacing:-.03em;color:#8E8E93;line-height:1}
+.kv .vor small{display:block;margin-top:8px;font-size:19px;font-weight:500;letter-spacing:0;color:var(--tinte-2)}
+.kv .ziel{position:absolute;right:34px;top:30px;text-align:right;font-size:60px;font-weight:600;letter-spacing:-.04em;color:#1F9D55;line-height:1}
+.kv .ziel small{display:block;margin-top:6px;font-size:19px;font-weight:500;letter-spacing:0;color:#14713B}
+.kv .ziel[data-schritt].an{transition-delay:1.1s}
+.lauf{fill:none;stroke:#1F9D55;stroke-width:8;stroke-linecap:round;stroke-dasharray:588;stroke-dashoffset:588;transition:stroke-dashoffset 1.2s cubic-bezier(.45,0,.2,1) .25s}
+body[data-s="1"] .lauf{stroke-dashoffset:487.3}
+body[data-s="2"] .lauf{stroke-dashoffset:367}
+body[data-s="3"] .lauf{stroke-dashoffset:212.4}
+body[data-s="4"] .lauf{stroke-dashoffset:0}
+/* Spitze der Kurve wandert mit */
+.spitze{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#fff;border:6px solid #1F9D55;box-shadow:0 0 0 7px rgb(43 184 105/.2);z-index:2;
+ offset-path:path('M130 560 C 159.2 554.7, 193.3 545.5, 225 528 C 256.7 510.5, 289.2 488.0, 320 455 C 350.8 422.0, 383.3 384.2, 410 330 C 436.7 275.8, 461.7 186.7, 480 130');offset-rotate:0deg;offset-distance:0px;
+ transition:offset-distance 1.2s cubic-bezier(.45,0,.2,1) .25s}
+body[data-s="1"] .spitze{offset-distance:100.7px}
+body[data-s="2"] .spitze{offset-distance:221px}
+body[data-s="3"] .spitze{offset-distance:375.6px}
+body[data-s="4"] .spitze{offset-distance:587.7px}
+body.statisch .lauf,body.statisch .spitze{transition:none}
+/* Etappenmarken: Nummer des Hebels, keine Besucherzahl */
+.et{position:absolute;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;background:var(--gruen-lauf);color:#fff;font-size:18px;font-weight:600;display:grid;place-items:center;z-index:3}
+.et[data-schritt].an{transition-delay:1.25s}
+/* Vier Zeilen rechts */
+.platz{position:absolute;left:1090px;width:690px;height:150px;border:2px dashed #C9CCD2;border-radius:24px;display:flex;align-items:center;padding-left:52px;font-size:64px;font-weight:600;letter-spacing:-.04em;color:#D2D2D7}
+.hz{left:1090px;width:690px;height:150px;display:flex;align-items:center;gap:24px;padding:0 28px}
+.hz[data-schritt].an{animation:schein 2.4s ease both;transition-delay:.15s}
+@keyframes schein{0%,55%{border-color:#1F9D55;box-shadow:0 0 0 5px rgb(43 184 105/.18),0 18px 40px -18px rgb(31 157 85/.45)}100%{border-color:var(--haar);box-shadow:var(--schatten)}}
+.hz .ik{position:relative;flex:none;width:92px;height:92px;border-radius:22px;background:rgb(31 157 85/.1);display:grid;place-items:center}
+.hz .ik svg{width:72px;height:72px;display:block}
+.hz .ik b{position:absolute;left:-12px;top:-12px;width:36px;height:36px;border-radius:50%;background:var(--gruen-lauf);color:#fff;font-size:18px;font-weight:600;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.hz .ti{font-size:32px;font-weight:600;letter-spacing:-.03em;line-height:1.12;color:var(--tinte);white-space:nowrap}
+.hz .su{margin-top:8px;font-size:23px;font-weight:500;color:var(--tinte-2);line-height:1.3}
+</style></head><body>
+
+<!-- Roboter: je Klick ein Werkzeug -->
+<span class="fl-robo rb"><svg width="500" height="507" viewBox="-52 -56 440 446">
+ <defs>
+  <g id="w-pinsel"><rect x="-7" y="-70" width="14" height="100" rx="7" fill="#2B3445"/><path d="M-13 -92 Q-22 -126 0 -152 Q22 -126 13 -92 Z" fill="#1F9D55" stroke="#2B3445" stroke-width="5" stroke-linejoin="round"/><rect x="-14" y="-94" width="28" height="26" rx="5" fill="#C4C8CE" stroke="#2B3445" stroke-width="5"/></g>
+  <g id="w-megafon"><rect x="-7" y="-14" width="15" height="28" rx="6" fill="#2B3445"/><path d="M-12 -34 L46 -58 V14 L-12 -10 Z" fill="#fff" stroke="#2B3445" stroke-width="7" stroke-linejoin="round"/><rect x="-28" y="-37" width="17" height="30" rx="5" fill="#2B3445"/><path d="M60 -40 Q72 -22 60 -4 M74 -54 Q96 -22 74 10" fill="none" stroke="#1F9D55" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="w-kette" fill="none" stroke="#1F9D55" stroke-width="9"><rect x="-15" y="0" width="30" height="46" rx="15"/><rect x="-15" y="60" width="30" height="46" rx="15"/><path d="M0 34 V72" stroke="#14713B" stroke-width="11" stroke-linecap="round"/></g>
+  <g id="w-mess"><circle r="38" fill="#fff" stroke="#2B3445" stroke-width="7"/><path d="M-21 11 A 23 23 0 1 1 21 11" fill="none" stroke="#1F9D55" stroke-width="8" stroke-linecap="round"/><path d="M0 4 L15 -13" stroke="#2B3445" stroke-width="6" stroke-linecap="round"/><circle cy="4" r="6" fill="#2B3445"/></g>
+ </defs>
+ <!-- Klick 1: Pinsel in der erhobenen Hand -->
+ <g transform="translate(13 170) rotate(-14) scale(1.12)"><g class="wz" data-schritt="1"><use href="#w-pinsel"/></g></g>
+ <!-- Klick 3: Megafon in der anderen Hand -->
+ <g transform="translate(270 204) rotate(-10) scale(1.25)"><g class="wz" data-schritt="3"><use href="#w-megafon"/></g></g>
+ <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle class="ball" cx="130" cy="18" r="13" fill="#1F9D55"/>
+ <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+ <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+ <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+ <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+ <rect x="96" y="216" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+ <text x="130" y="243" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+ <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="12" fill="#2B3445"/>
+ <path d="M202 232 Q246 238 266 210" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="270" cy="204" r="12" fill="#2B3445"/>
+ <!-- Klick 4: Kette am Gürtel -->
+ <g class="wz" data-schritt="4"><rect x="54" y="266" width="152" height="16" rx="6" fill="#2B3445"/><use href="#w-kette" transform="translate(84 276)"/></g>
+ <!-- Klick 2: Messgerät auf dem Kopf -->
+ <g transform="translate(130 -6)"><g class="wz" data-schritt="2"><use href="#w-mess"/></g></g>
+</svg></span>
+
+<!-- Besucherkurve: flach bei 9.000, je Klick eine Etappe -->
+<div class="fl-karte kv">
+ <svg width="540" height="680">
+  <path d="M40 582 H510" stroke="#C4C8CE" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M40 480 H510 M40 360 H510 M40 240 H510 M40 120 H510" stroke="#ECEDF0" stroke-width="1.5"/>
+  <path d="M50 560 H130" fill="none" stroke="#B4B8C0" stroke-width="8" stroke-linecap="round"/>
+  <path class="lauf" d="M130 560 C 159.2 554.7, 193.3 545.5, 225 528 C 256.7 510.5, 289.2 488.0, 320 455 C 350.8 422.0, 383.3 384.2, 410 330 C 436.7 275.8, 461.7 186.7, 480 130"/>
+ </svg>
+ <i class="spitze"></i>
+ <b class="et" data-schritt="1" data-art="pop" style="left:225px;top:528px">1</b>
+ <b class="et" data-schritt="2" data-art="pop" style="left:320px;top:455px">2</b>
+ <b class="et" data-schritt="3" data-art="pop" style="left:410px;top:330px">3</b>
+ <b class="et" data-schritt="4" data-art="pop" style="left:480px;top:130px">4</b>
+ <div class="ach">Besucher pro Monat</div>
+ <div class="vor">9.000<small>vorher</small></div>
+ <div class="ziel" data-schritt="4" data-art="still">100.000+</div>
+</div>
+
+<!-- Vier Plätze, je Klick eine Zeile -->
+<div class="platz" style="top:40px">1</div><div class="platz" style="top:208px">2</div><div class="platz" style="top:376px">3</div><div class="platz" style="top:544px">4</div>
+
+<div class="fl-karte hz" style="top:40px" data-schritt="1" data-art="pop"><span class="ik"><svg viewBox="-100 -161 200 200"><use href="#w-pinsel" transform="rotate(40 0 -61)"/></svg><b>1</b></span>
+ <div><div class="ti">KI baut die Website neu</div><div class="su">neu gestaltet, schnell, optimiert sich selbst</div></div></div>
+<div class="fl-karte hz" style="top:208px" data-schritt="2" data-art="pop"><span class="ik"><svg viewBox="-50 -50 100 100"><use href="#w-mess"/></svg><b>2</b></span>
+ <div><div class="ti">SEO auf Autopilot</div><div class="su">messen, testen, behalten, was wirkt</div></div></div>
+<div class="fl-karte hz" style="top:376px" data-schritt="3" data-art="pop"><span class="ik"><svg viewBox="-36 -84 134 124"><use href="#w-megafon"/></svg><b>3</b></span>
+ <div><div class="ti">Sichtbar in KI-Tools (GEO)</div><div class="su">in Antworten von ChatGPT und Co. auftauchen</div></div></div>
+<div class="fl-karte hz" style="top:544px" data-schritt="4" data-art="pop"><span class="ik"><svg viewBox="-70 -17 140 140"><use href="#w-kette" transform="rotate(45 0 53)"/></svg><b>4</b></span>
+ <div><div class="ti">KI holt Backlinks</div><div class="su">im Wert von ca. 20.000 €</div></div></div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

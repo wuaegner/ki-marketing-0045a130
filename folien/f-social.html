@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Social Media: DMs und Kommentare, 5 Klicks. Texte wörtlich aus der früheren Grafik (assets/bilder/social.png).
+     Klick 1 Agent holt sich die Wissensbasis und liest die Kommentare · 2 sicher: antwortet selbst · 3 unsicher, kritisch oder neu: gibt an Sie ab
+     · 4 gute Fragen werden Videoideen · 5 auch auf Instagram.
+     Das Kommentarfenster ist ein Bild (img/social-kommentare.png, Namen verpixelt), Markierungen liegen darüber. -->
+<style>
+svg.lin{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.kap{position:absolute;left:20px;top:26px;font-size:16px}
+.wis{left:20px;width:300px;height:80px;padding:0 16px;display:flex;align-items:center;gap:14px}
+.wis .fl-ic{width:44px;height:44px;border-radius:12px}
+.wis .fl-t{font-size:20px}.wis .fl-s{font-size:16px;margin-top:2px;white-space:nowrap}
+.aname{position:absolute;left:338px;top:290px;width:220px;text-align:center}
+.aname .fl-t{font-size:20px}.aname .fl-s{font-size:16px;margin-top:2px}
+.fl-denkt.weg{opacity:0!important}
+/* Weiche */
+.raute{position:absolute;left:408px;top:398px;width:44px;height:44px;background:#fff;border:3px solid #1F9D55;border-radius:9px;rotate:45deg;z-index:4}
+.raute b{display:block;rotate:-45deg;text-align:center;line-height:38px;font-size:21px;font-weight:600;color:#1F9D55}
+.weg1{position:absolute;font-size:19px;font-weight:600;line-height:1.25;color:#14713B}
+.weg1 small{display:block;font-size:16px;font-weight:500;color:var(--tinte-2)}
+.mensch1{left:20px;top:584px;width:600px;height:156px;padding:20px 24px}
+.mensch1 .reihe{display:flex;align-items:center;gap:16px;margin-top:12px}
+.mensch1 .kopf1{flex:none;width:56px;height:56px;border-radius:50%;background:#F1F3F5;display:grid;place-items:center}
+.mensch1 .fl-t{font-size:23px}.mensch1 .fl-s{font-size:17px;margin-top:3px;white-space:nowrap}
+.knopf{position:relative;margin-left:auto;flex:none;background:#FFE600;color:#111;font-size:20px;font-weight:600;border-radius:14px;padding:13px 18px;display:flex;align-items:center;gap:8px;box-shadow:0 10px 22px -8px rgb(180 160 0/.55);white-space:nowrap}
+.zeiger{position:absolute;right:-8px;bottom:-30px;opacity:0}
+.mensch1.an .zeiger{animation:tipp 1.5s 1.2s both}
+@keyframes tipp{0%{opacity:0;transform:translate(60px,50px)}40%{opacity:1;transform:none}55%{transform:scale(.86)}70%{transform:none;opacity:1}100%{opacity:1}}
+/* Kommentarfenster */
+.komm{left:640px;top:20px;width:640px;height:720px;background:#fff}
+.vidtag{position:absolute;left:1152px;top:462px;z-index:6;font-size:16px;padding:5px 12px}
+/* rechts */
+.rueck{left:1330px;top:20px;width:450px;height:540px;padding:24px 26px;color:var(--tinte)}
+.rueck h2{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1.15}
+.stufe1{display:flex;align-items:center;gap:14px;background:#F5F5F7;border:1px solid var(--haar);border-radius:16px;padding:13px 16px}
+.stufe1 .fl-ic{width:46px;height:46px;border-radius:12px}
+.stufe1 .fl-t{font-size:21px}.stufe1 .fl-s{font-size:16px;margin-top:2px}
+.runter{height:44px;display:flex;justify-content:center;align-items:center}
+.fragen{display:flex;gap:8px;margin-top:8px}
+.fragen span{background:#fff;border:1.5px solid #1F9D55;color:#14713B;border-radius:980px;padding:3px 11px;font-size:16px;font-weight:600;white-space:nowrap}
+.thema{background:var(--gruen-lauf);color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-size:20px;font-weight:600}
+.auchig{left:1330px;top:582px;width:450px;height:158px;padding:0 22px;display:flex;align-items:center;gap:16px;background:#F5F5F7;box-shadow:none}
+.auchig .lg{flex:none;width:54px;height:54px;border-radius:15px;background:linear-gradient(45deg,#f9a825,#e1306c 45%,#833ab4);display:grid;place-items:center}
+.auchig .lg img{width:30px;height:30px;filter:invert(1)}
+.auchig .fl-t{font-size:21px}.auchig .fl-s{font-size:17px;margin-top:3px}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>
+ <marker id="hd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#2B3445" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <g data-schritt="1" data-art="still" class="fl-linie lauf">
+  <path d="M324 100 C 344 100, 340 196, 362 204"/><path d="M324 192 C 344 192, 344 210, 362 212"/>
+  <path d="M324 284 C 344 284, 344 224, 362 220"/><path d="M324 376 C 344 376, 340 236, 362 228"/>
+ </g>
+ <path data-schritt="2" data-art="zeichnen" pathLength="1" class="fl-linie" d="M430 366 L 430 392"/>
+ <path data-schritt="2" data-art="zeichnen" pathLength="1" class="fl-linie" style="--i:4" d="M464 420 L 628 420" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="zeichnen" pathLength="1" class="fl-linie" style="stroke:#2B3445" d="M430 452 L 430 574" marker-end="url(#hd)"/>
+ <path data-schritt="4" data-art="still" style="--i:8" class="fl-linie lauf" d="M1286 524 C 1316 524, 1296 150, 1322 150" marker-end="url(#h)"/>
+</svg>
+
+<!-- Wissensbasis und Agent, stehen von Anfang an -->
+<div class="kap fl-schild">Wissensbasis</div>
+<div class="fl-karte wis" style="top:60px"><div class="fl-ic gruen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><div class="fl-t">Regeln</div><div class="fl-s">was er darf, was nicht</div></div></div>
+<div class="fl-karte wis" style="top:152px"><div class="fl-ic gruen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div><div><div class="fl-t">Tonalität</div><div class="fl-s">spricht wie der Kanal</div></div></div>
+<div class="fl-karte wis" style="top:244px"><div class="fl-ic gruen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><div><div class="fl-t">Recherchiert,</div><div class="fl-s">wenn er etwas nicht weiß</div></div></div>
+<div class="fl-karte wis" style="top:336px"><div class="fl-ic gruen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.3-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.7-7 10-7 10z"/></svg></div><div><div class="fl-t">Freundlich &amp; fachlich</div><div class="fl-s">jede Antwort mit Substanz</div></div></div>
+
+<span class="fl-robo" style="left:362px;top:104px"><svg width="140" height="178" viewBox="0 0 260 330">
+ <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+ <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+ <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+ <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+ <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+ <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+ <text x="130" y="249" text-anchor="middle" font-weight="700" font-size="22" fill="#1F9D55">KI</text>
+ <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+ <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg></span>
+<div class="aname"><div class="fl-t">KI-Social-Media-Manager</div></div>
+
+<!-- Kommentarfenster: echtes Bild, Scan und Markierungen darüber -->
+<div class="fl-fenster komm"><img src="img/social-kommentare.png" alt=""><i class="fl-scan" data-ab="1" style="--sw:720px;animation-delay:.9s"></i></div>
+
+<!-- Klick 1: Wissen fließt zum Agenten, er liest die Kommentare -->
+<i class="fl-daten" data-ab="1" style="offset-path:path('M324 100 C 344 100, 340 196, 362 204');--i:0"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M324 192 C 344 192, 344 210, 362 212');--i:1"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M324 284 C 344 284, 344 224, 362 220');--i:2"></i>
+<i class="fl-daten" data-ab="1" style="offset-path:path('M324 376 C 344 376, 340 236, 362 228');--i:3"></i>
+<span class="fl-denkt" data-schritt="1" data-bis="2" style="position:absolute;left:498px;top:150px">liest</span>
+
+<!-- Klick 2: sicher, antwortet selbst -->
+<div class="raute" data-schritt="2" data-art="still"><b>?</b></div>
+<div class="weg1" style="left:478px;top:362px" data-schritt="2">sicher<small>antwortet selbst</small></div>
+<span class="fl-pille fl-reise" data-ab="2" style="left:730px;top:300px;--fx:-250px;--fy:102px;--i:4">Antwort</span>
+<div class="fl-ring" data-schritt="2" data-bis="3" style="left:712px;top:287px;width:556px;height:182px;--i:11"></div>
+
+<!-- Klick 3: unsicher, kritisch oder neu: gibt an Sie ab -->
+<div class="weg1" style="left:450px;top:478px" data-schritt="3" data-art="still">unsicher, kritisch<br>oder neu</div>
+<div class="fl-karte mensch1" data-schritt="3" style="--i:5">
+ <div class="fl-schild gruen" style="font-size:16px">Human in the Loop</div>
+ <div class="reihe">
+  <div class="kopf1"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2B3445" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-7 8-7s7 2.5 8 7"/></svg></div>
+  <div><div class="fl-t">Gibt an Sie ab</div><div class="fl-s">z.&nbsp;B. sehr unzufriedener Kunde</div></div>
+  <div class="knopf"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg>Sie übernehmen
+   <svg class="zeiger" width="42" height="42" viewBox="0 0 24 24" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></div>
+ </div>
+</div>
+
+<!-- Klick 4: gute Fragen werden Videoideen -->
+<div class="fl-ring" data-schritt="4" style="left:712px;top:470px;width:556px;height:108px"></div>
+<span class="fl-pille vidtag" data-schritt="4" data-art="pop" style="--i:3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg>Videoidee</span>
+<i class="fl-daten" data-ab="4" style="offset-path:path('M1286 524 C 1316 524, 1296 150, 1322 150');--i:2;--dauer:1.6s"></i>
+<div class="fl-karte gruen rueck" data-schritt="4" data-art="pop" style="--i:6">
+ <h2>Gute Fragen werden Videoideen</h2>
+ <div style="margin-top:26px">
+  <div class="stufe1" data-schritt="4" style="--i:10"><div class="fl-ic gruen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3z"/></svg></div><div><div class="fl-t">Frage erkannt</div><div class="fl-s">könnte ein eigenes Video werden</div></div></div>
+  <div class="runter" data-schritt="4" data-art="still" style="--i:13"><svg width="20" height="26" viewBox="0 0 20 26"><path d="M10 2v18" stroke="#1F9D55" stroke-width="3.5" stroke-linecap="round"/><path d="M3 15l7 8 7-8" fill="#1F9D55"/></svg></div>
+  <div class="stufe1" data-schritt="4" style="--i:14"><div class="fl-ic gruen"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2.3" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div><div><div class="fl-t">Ideen-Pipeline</div><div class="fl-s">zurück in die Wissensbasis</div></div></div>
+  <div class="runter" data-schritt="4" data-art="still" style="--i:17"><svg width="20" height="26" viewBox="0 0 20 26"><path d="M10 2v18" stroke="#1F9D55" stroke-width="3.5" stroke-linecap="round"/><path d="M3 15l7 8 7-8" fill="#1F9D55"/></svg></div>
+  <div class="stufe1" data-schritt="4" style="--i:18">
+   <svg width="44" height="56" viewBox="0 0 260 330" style="flex:none">
+    <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="9" stroke-linecap="round"/><circle cx="130" cy="18" r="15" fill="#1F9D55"/>
+    <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="9"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+    <circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/>
+    <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+    <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="9"/>
+    <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="5"/></svg>
+   <div><div class="fl-t">Content-Manager prüft</div><div class="fragen"><span>Relevant?</span><span>Schon abgedeckt?</span></div></div>
+  </div>
+  <div class="runter" data-schritt="4" data-art="still" style="--i:21"><svg width="20" height="26" viewBox="0 0 20 26"><path d="M10 2v18" stroke="#1F9D55" stroke-width="3.5" stroke-linecap="round"/><path d="M3 15l7 8 7-8" fill="#1F9D55"/></svg></div>
+  <div class="thema" data-schritt="4" data-art="pop" style="--i:22">Thema fürs nächste Video</div>
+ </div>
+</div>
+
+<!-- Klick 5: auch auf Instagram -->
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

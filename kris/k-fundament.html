@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Die KI ist wie ein neuer Kollege: Sie kennt euer Produkt nicht</title>
+<link rel="stylesheet" href="../folien/basis.css">
+<style>
+/* Links die Flasche, daneben ihr Ordnerfenster wie im Finder, rechts groß, was in dem Produktordner liegt. Feste Positionen auf 1800 × 760. */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:760px;background:#FAFAFA;font-family:Inter,sans-serif;position:relative;overflow:hidden;color:#151719}
+.card{position:absolute;background:#fff;border:1px solid #E2E4E8;border-radius:20px;box-shadow:0 12px 30px rgba(20,25,60,.1);overflow:hidden}
+.leiste{height:46px;background:#F1F3F5;display:flex;align-items:center;gap:7px;padding:0 16px;font-size:16px;font-weight:700;color:#6B7280}
+.leiste i{width:11px;height:11px;border-radius:50%;background:#C9CDD3}
+.leiste span{margin-left:10px}
+.z{height:58px;display:flex;align-items:center;gap:14px;padding-right:22px;font-size:24px}
+.z:nth-child(odd){background:#F7F8FA}
+.z b{font-weight:700}
+.z .pf{width:18px;font-size:17px;color:#8A8F98}
+.z .art{margin-left:auto;font-size:18px;font-weight:600;color:#8A8F98}
+.z.auf{background:#E7F4EC;box-shadow:inset 5px 0 0 #1F9D55}
+.z.auf b{font-weight:800;color:#1E6B41}
+.z.blass b,.z.blass .art{color:#B4B8BF;font-weight:600}
+.n{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-items:center;font-size:16px;font-weight:800}
+.vor{top:16px;height:544px;padding:20px;display:flex;flex-direction:column}
+.vor .kopf{display:flex;align-items:center;gap:12px;font-size:23px;white-space:nowrap;font-weight:800}
+.vor .kopf .n{width:36px;height:36px;font-size:18px}
+.vor small{display:block;font:700 15px 'JetBrains Mono',monospace;color:#8A8F98;margin-top:6px}
+.vor img{display:block;margin:auto auto 0;max-width:100%}
+.vor pre{margin-top:auto;font:500 19px/32px 'JetBrains Mono',monospace;color:#2B3445;background:#F3FAF6;border-left:4px solid #1F9D55;border-radius:8px;padding:14px 16px}
+.unterz{position:absolute;top:574px;text-align:center;font-size:24px;font-weight:800;color:#4A5160}
+.balken{position:absolute;left:40px;top:640px;width:1720px;background:#1F9D55;color:#fff;border-radius:16px;padding:20px;text-align:center;font-size:28px;font-weight:800}
+svg.arr{position:absolute;left:0;top:0}
+</style><link rel="stylesheet" href="look.css">
+<style>
+/* Facelift: was über look.css hinaus nur diese Folie betrifft */
+.leiste{background:#F5F5F7;font-weight:500;color:#6E6E73;border-bottom:1px solid var(--haar)}
+.z{font-size:23px;border-top:1px solid rgb(0 0 0/.05)}
+.z:nth-child(odd){background:none}
+.leiste+.z{border-top:0}
+.z b{font-weight:500;color:#1D1D1F}
+.z .pf{color:#6E6E73;font-size:28px;line-height:1;text-align:center}   /* die Systemschrift zeichnet ▾ ▸ deutlich kleiner als Inter */
+.z .art{font-size:17px;font-weight:500;color:#6E6E73}
+.z.auf{background:rgb(31 157 85/.1);box-shadow:inset 2px 0 0 #1F9D55}
+.z.auf b{font-weight:600;color:#14713B}
+.z.blass b,.z.blass .art{color:#6E6E73;font-weight:500;opacity:.5}
+.n{width:26px;height:26px;font-size:13px;font-weight:600}
+.vor{padding:24px 22px 22px}
+.vor .kopf{font-size:22px;font-weight:600;letter-spacing:-.01em;gap:11px}
+.vor .kopf .n{width:28px;height:28px;font-size:13px}
+/* Dateiname bleibt Monospace, nur feiner */
+.vor small{font:500 14px var(--mono,ui-monospace,Menlo,monospace) !important;color:#6E6E73;margin-top:8px}
+.vor pre{font-size:18px;line-height:31px;font-weight:500;color:#424245;background:none;border:1px solid var(--haar);border-radius:14px;padding:14px 16px}
+.unterz{font-size:23px}
+.vor{height:568px}
+.leer{position:absolute;top:16px;height:568px;border:1.5px dashed #B4B8C0;border-radius:24px;background:#FBFBFC;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;font-size:25px;font-weight:600;letter-spacing:-.015em;line-height:1.15;color:#1D1D1F}
+.leer i{font-style:normal;background:var(--hinweis-hell);color:var(--hinweis-t);border-radius:980px;padding:5px 12px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+/* Aufbau seit 29.11. (Kris), 4 Klicks, kris.js liefert body[data-s]:
+   0 links die Flasche, daneben ihr Ordner, schon aufgeklappt, rechts drei leere Felder: was der neue Kollege wissen muss.
+   1 produktfoto.png: die Zeile im Ordner ist markiert, rechts steht die Karte dazu mit grünem Rahmen.   2 etikett.png, das Foto tritt unscharf zurück.
+   3 steckbrief.md und fakten.yaml, Foto und Etikett unscharf.   4 alles wieder scharf (seit 30.11. ohne den blauen Scan und ohne das Schild „Die KI liest den Ordner“; der leere Marker am Ende hält den Klick).
+   Ohne die Zeile „einbauskizze.pdf“ (die kommt erst auf k-skizze.html) und ohne Unterzeilen. Bernstein = fehlt, Grün = die Datei, um die es gerade geht. */
+.fenster{height:568px!important}
+.koll{position:absolute;top:-22px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73;white-space:nowrap}
+.shop{left:40px;top:16px;width:176px;height:568px}
+.shop .leiste{height:46px;padding:0 14px}
+.shop img{display:block;height:450px;margin:36px auto 0}
+.z{transition:background .3s ease,box-shadow .3s ease,opacity .3s ease}
+.z.auf{background:rgb(31 157 85/.06);box-shadow:none}
+.z.auf .art{color:#14713B}
+.z.dat b{transition:color .3s ease}
+body[data-s="1"] .z.r1,body[data-s="2"] .z.r2,body[data-s="3"] .z.r3{background:rgb(31 157 85/.16);box-shadow:inset 4px 0 0 #1F9D55}
+body[data-s="1"] .z.r1 b,body[data-s="2"] .z.r2 b,body[data-s="3"] .z.r3 b{font-weight:600;color:#14713B}
+body[data-s="1"] .z.dat:not(.r1),body[data-s="2"] .z.dat:not(.r2),body[data-s="3"] .z.dat:not(.r3){opacity:.4}
+/* Die Karte, um die es gerade geht, trägt einen grünen Rahmen; die davor treten unscharf zurück */
+.vor::after{content:"";position:absolute;inset:0;border-radius:inherit;border:3px solid #1F9D55;opacity:0;pointer-events:none;transition:opacity .3s ease}
+body[data-s="1"] .vor.c1::after,body[data-s="2"] .vor.c2::after,body[data-s="3"] .vor.c3::after{opacity:1}
+.vor>*{transition:filter .4s ease,opacity .4s ease}
+body[data-s="2"] .vor.c1>*,body[data-s="3"] .vor:is(.c1,.c2)>*{filter:blur(5px);opacity:.38}
+body.statisch :is(.z,.vor::after,.vor>*){transition:none!important}
+.vor pre{font-size:17px;line-height:30px;padding:14px}
+body{top:62px}
+</style></head><body data-s="0">
+
+<p class="koll" style="left:40px">Das Produkt</p>
+<div class="card shop"><div class="leiste"><i></i><i></i><i></i></div><img src="assets/schuh-flasche.webp" alt="Die echte Flasche Dunkelfelder"></div>
+<p class="koll" style="left:236px">Sein Ordner · ganz normal auf dem Laufwerk</p>
+<div class="card fenster" style="left:236px;top:16px;width:580px">
+ <div class="leiste"><i></i><i></i><i></i><span>firma › produkte</span></div>
+ <div class="z " style="padding-left:22px"><span class="pf">▾</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>weine</b><span class="art">Ordner</span></div><div class="z auf" style="padding-left:62px"><span class="pf">▾</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>dunkelfelder</b><span class="art">der Ordner zur Flasche</span></div><div class="z dat r1" style="padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="15" width="14" height="10" rx="2" fill="#8CCBFA"/></svg><b>produktfoto.png</b><i class="n">1</i><span class="art">Bild</span></div><div class="z dat r2" style="padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="15" width="14" height="10" rx="2" fill="#8CCBFA"/></svg><b>etikett.png</b><i class="n">2</i><span class="art">Bild</span></div><div class="z dat r3" style="padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M6 16h14M6 20h14M6 24h9" stroke="#C9CDD3" stroke-width="2" stroke-linecap="round"/></svg><b>steckbrief.md</b><i class="n">3</i><span class="art">Text für Menschen</span></div><div class="z dat r3" style="padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M6 16h14M6 20h14M6 24h9" stroke="#C9CDD3" stroke-width="2" stroke-linecap="round"/></svg><b>fakten.yaml</b><i class="n">3</i><span class="art">Daten für die KI</span></div><div class="z blass" style="padding-left:62px"><span class="pf">▸</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>weitere Weine …</b><span class="art">Ordner</span></div>
+</div>
+<i data-schritt="4" hidden></i>
+
+<p class="koll" style="left:840px">Was der neue Kollege wissen muss</p>
+<div class="leer" style="left:840px;width:260px"><i>Weiß er noch nicht</i>Wie sieht<br>es aus?</div>
+<div class="leer" style="left:1110px;width:300px"><i>Weiß er noch nicht</i>Was steht<br>drauf?</div>
+<div class="leer" style="left:1420px;width:340px"><i>Weiß er noch nicht</i>Welche Fakten<br>gelten?</div>
+<div class="card vor c1" data-schritt="1" data-art="pop" style="left:840px;width:260px">
+ <div class="kopf"><i class="n">1</i>So sieht es aus</div><small>produktfoto.png</small>
+ <img src="assets/schuh-flasche.webp" style="height:420px" alt="Produktfoto der Flasche">
+</div>
+<div class="card vor c2" data-schritt="2" data-art="pop" style="left:1110px;width:300px">
+ <div class="kopf"><i class="n">2</i>Das steht drauf</div><small>etikett.png</small>
+ <img src="assets/schuh-etikett.jpg" style="width:100%;border-radius:8px;margin-bottom:56px" alt="Etikett">
+</div>
+<div class="card vor c3" data-schritt="3" data-art="pop" style="left:1420px;width:340px">
+ <div class="kopf"><i class="n">3</i>Die Fakten</div><small>steckbrief.md · fakten.yaml</small>
+<pre>Dunkelfelder (2022)
+Flasche:  Burgunder,
+          0,75 l
+Kapsel:   schwarz, matt
+Halsband: flieder, „2022“
+Etikett:  SCHUH
+          AM ELBSTROM
+Wein:     Schwarzrot,
+          trocken</pre>
+</div>
+
+
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

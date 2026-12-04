@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de" style="font-size:20px"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>KI-Bilder erstellen MIT Kontext</title>
+<link rel="stylesheet" href="../folien/basis.css"><link rel="stylesheet" href="kris.css"><link rel="stylesheet" href="look.css">
+<style>
+/* Gegenstück zu k-fehler.html, Bausteine der Use Cases (.ab, siehe kris.css). 5 Klicks:
+   0 nur die Flasche aus dem Shop und sechs leere Rahmen (29.11.: Das Ergebnis wird nicht mehr vorweggenommen).
+   1 bis 4 eine Karte über der ganzen Fläche der Rahmen zeigt je Klick einen Baustein (Wissen, Skill, Werkzeuge, Agent prüft), ihr Inhalt baut sich gestaffelt auf,
+   unten läuft die Reihe der fünf Stationen mit.   5 Mensch gibt frei, erst jetzt füllen die Bilder die Rahmen.   Der Unterschied zum Bild von eben ist seit 29.11. die eigene Folie k-kontext-king.html.
+   Die eingebauten Phasen von .ab sind abgeschaltet (C=99). Übergänge hängen an body[data-s], Keyframe-Animationen an den Phasenklassen (ph-Q … ph-Y):
+   kris.js beendet beim Klick erst alle laufenden Animationen und setzt danach die Phasenklassen. Eine Animation an body[data-s] wäre dann schon beendet. */
+.ko-gal{position:absolute;inset:0}
+.ko-shop{position:absolute;left:10px;top:16px;width:262px;height:446px;background:#fff;border:1px solid var(--haar);border-radius:24px;box-shadow:var(--schatten);overflow:hidden}
+.ko-shop .leiste{height:40px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#F5F5F7;border-bottom:1px solid var(--haar)}
+.ko-shop .leiste i{width:10px;height:10px;border-radius:50%;background:#D2D2D7}
+.ko-shop .leiste span{margin-left:6px;flex:1;background:#fff;border-radius:980px;padding:4px 10px;font-size:12px;font-weight:500;color:var(--tinte-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ko-shop img{display:block;height:378px;margin:14px auto 0}
+.ko-b{position:absolute;display:block;overflow:hidden;border-radius:16px;border:1.5px dashed #C7CBD1;background:#FBFBFC}
+.ko-b img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.06);transition:opacity .2s ease,transform .2s ease}
+body[data-s="5"] .ko-b{border:1.5px solid #1F9D55;box-shadow:var(--schatten);transition:border-color .3s ease calc(.35s + var(--k)*.2s)}
+body[data-s="5"] .ko-b img{opacity:1;transform:none;transition:opacity .5s ease calc(.35s + var(--k)*.2s),transform .7s cubic-bezier(.2,.8,.2,1) calc(.35s + var(--k)*.2s)}
+body.statisch .ko-b img{transition:none!important}
+.ko-b.g{top:16px;width:446px;height:446px}
+.ko-b.k{width:227px;height:214px;border-radius:12px}
+.ko-b::after{content:"";position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;opacity:0;background:#1F9D55 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-8.500' fill='none' stroke='%23fff' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 0 0 3px #fff}
+body.ph-V .ko-b::after{animation:ko-pop .45s cubic-bezier(.3,1.5,.5,1) calc(2s + var(--k)*.12s) both}
+@keyframes ko-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+.ko-u{position:absolute;top:478px;text-align:center;font-size:24px;font-weight:600;letter-spacing:-.015em;color:#14713B}
+.ko-u.ziel{color:#6E6E73;transition:color .4s ease 1.6s}
+.ko-u.ziel .nach,body[data-s="5"] .ko-u.ziel .vor{display:none}
+body[data-s="5"] .ko-u.ziel{color:#14713B}
+body[data-s="5"] .ko-u.ziel .nach{display:inline}
+.ko-u .mensch{margin-left:14px;vertical-align:2px;opacity:0}
+body.ph-V .ko-u .mensch{animation:ab-auf .4s ease 2.9s both}
+.ko-pf{position:absolute;left:0;top:0}
+
+/* Die Karte je Baustein */
+.ko-k{position:absolute;z-index:4;left:330px;top:16px;width:1400px;height:446px;padding:30px 38px;background:#fff;border:1px solid var(--haar);border-radius:28px;box-shadow:0 30px 60px -30px rgb(0 0 0/.28),var(--schatten);opacity:0;transform:translateY(26px) scale(.98);pointer-events:none;transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+body[data-s="1"] .ko-k.k1,body[data-s="2"] .ko-k.k2,body[data-s="3"] .ko-k.k3,body[data-s="4"] .ko-k.k4{opacity:1;transform:none;transition-delay:.25s}
+.ko-kopf{display:flex;align-items:baseline;gap:14px}
+.ko-kopf i{align-self:center;flex:none;width:34px;height:34px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:600}
+.ko-kopf b{font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--tinte)}
+.ko-fuss{position:absolute;left:38px;right:38px;bottom:26px;font-size:20px;font-weight:500;color:var(--tinte-2)}
+.ko-fuss b{font-weight:600;color:var(--tinte)}
+/* Die Schlusszeile kommt je Karte zuletzt, wenn alles andere steht */
+.ko-fuss{opacity:0}
+body.ph-Q .k1 .ko-fuss{animation:ab-auf .4s ease 2.8s both}
+body.ph-R .k2 .ko-fuss{animation:ab-auf .4s ease 5.5s both}
+body.ph-T .k3 .ko-fuss{animation:ab-auf .4s ease 4.1s both}
+body.ph-U .k4 .ko-fuss{animation:ab-auf .4s ease 3.1s both}
+/* 1 Wissen: der Ordner */
+.ko-pfad{margin-top:20px;display:inline-flex;align-items:center;gap:10px;background:#F5F5F7;border-radius:980px;padding:8px 18px 8px 12px;font-size:17px;font-weight:500;color:var(--tinte-3)}
+.ko-dat{margin-top:16px;display:flex;gap:18px}
+.ko-dat div{flex:1;height:198px;display:flex;align-items:center;gap:18px;padding:16px 20px;border:1px solid var(--haar);border-radius:18px;opacity:0}
+body.ph-Q .ko-dat div{animation:ab-auf .45s ease calc(.7s + var(--k)*.65s) both}
+.ko-dat img{flex:none;height:164px;border-radius:6px}
+.ko-dat pre{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.5;color:var(--tinte-3)}
+.ko-dat b{display:block;font-size:22px;font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.ko-dat code{display:block;margin-top:6px;font-family:ui-monospace,Menlo,monospace;font-size:14px;color:var(--tinte-2)}
+/* 2 Skill: Befehl, fester Ablauf, Regeln */
+.ko-feld{margin-top:22px;height:76px;display:flex;align-items:center;gap:14px;padding:0 12px 0 26px;background:#fff;border:1px solid var(--haar);border-radius:38px;box-shadow:0 14px 30px -18px rgb(31 157 85/.55);font-size:26px;font-weight:500}
+.ko-feld [data-schritt]{opacity:1;transform:none;transition:none}
+.ko-feld .cmd{background:rgb(31 157 85/.11);color:#14713B;font-weight:600;border-radius:12px;padding:5px 13px 6px}
+.ko-feld .cmd:empty{background:none;padding:0}
+.ko-feld .snd{margin-left:auto;flex:none;width:52px;height:52px;border-radius:50%;background:#1D1D1F;display:grid;place-items:center}
+/* darunter der Ablauf als Kette, die nach dem Befehl Schritt für Schritt durchläuft (29.11.: soll als Prozess lesbar sein), und die Regeln, die dabei immer gelten */
+.ko-lab{margin-top:20px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tinte-2);opacity:0}
+.ko-abl{margin-top:10px;display:flex;align-items:center;list-style:none;font-size:23px;font-weight:600;letter-spacing:-.015em}
+.ko-abl li{flex:1;height:72px;display:flex;align-items:center;gap:14px;padding:0 20px;background:#fff;border:1.5px solid var(--haar);border-radius:18px;white-space:nowrap;opacity:0}
+.ko-abl li i{flex:none;width:36px;height:36px;border-radius:50%;background:#F0F0F2;color:var(--tinte-2);display:grid;place-items:center;font-style:normal;font-size:16px;font-weight:600}
+.ko-abl span{position:relative;flex:none;width:64px;margin:0 8px;border-top:2.5px solid #1F9D55;opacity:0}
+.ko-abl span::after{content:"";position:absolute;right:0;top:-8px;width:11px;height:11px;border:solid #1F9D55;border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}
+.ko-reg{margin-top:20px;display:flex;align-items:center;gap:12px;font-size:19px;font-weight:600}
+.ko-reg b{margin-right:4px;font-weight:600;color:var(--tinte-2);opacity:0}
+.ko-reg span{display:flex;align-items:center;gap:9px;background:rgb(31 157 85/.1);color:#14713B;border-radius:980px;padding:8px 18px 8px 13px;opacity:0}
+body.ph-R :is(.ko-lab,.ko-reg b,.ko-reg span){animation:ab-auf .4s ease var(--d) both}
+body.ph-R .ko-abl li{animation:ab-auf .4s ease calc(2.8s + var(--k)*.55s) both,ko-lauf .4s ease calc(3.15s + var(--k)*.55s) both}
+body.ph-R .ko-abl li i{animation:ko-lauf-i .4s ease calc(3.15s + var(--k)*.55s) both}
+body.ph-R .ko-abl span{animation:ab-auf .3s ease calc(2.75s + var(--k)*.55s) both}
+@keyframes ko-lauf{to{border-color:#1F9D55;box-shadow:0 0 0 5px rgb(31 157 85/.09)}}
+@keyframes ko-lauf-i{to{background:#1F9D55;color:#fff}}
+/* 3 Werkzeuge: durch die Tür zur Bild-KI */
+.ko-weg{position:relative;width:1004px;margin:44px auto 0;height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.ko-weg::before{content:"";position:absolute;left:150px;right:150px;top:50%;border-top:2.5px dashed #C7CBD1}
+.ko-kn{position:relative;z-index:1;width:230px;height:120px;display:grid;place-content:center;justify-items:center;gap:6px;background:#fff;border:1px solid var(--haar);border-radius:22px;box-shadow:var(--schatten);font-size:26px;font-weight:600;letter-spacing:-.015em}
+.ko-kn small{font-size:16px;font-weight:500;letter-spacing:0;color:var(--tinte-2)}
+.ko-kn.t{width:130px;height:150px;background:#1D1D1F;color:#fff;border:0;border-radius:22px;z-index:3}
+.ko-kn.t small{color:rgb(255 255 255/.62);font-size:13px}
+.ko-pk{position:absolute;z-index:2;left:250px;top:50%;margin-top:-16px;border-radius:980px;padding:7px 14px;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#fff;white-space:nowrap;opacity:0}
+.ko-pk.hin{background:#2D6CF0;box-shadow:0 8px 18px -8px rgb(45 108 240/.8)}
+.ko-pk.rueck{background:#1F9D55;box-shadow:0 8px 18px -8px rgb(31 157 85/.8)}
+body.ph-T .ko-pk.hin{animation:ko-hin 1.5s cubic-bezier(.5,0,.3,1) .8s both}
+body.ph-T .ko-pk.rueck{animation:ko-rueck 1.5s cubic-bezier(.5,0,.3,1) 2.5s both}
+@keyframes ko-hin{0%{opacity:0;transform:translateX(0)}10%,90%{opacity:1}100%{opacity:0;transform:translateX(420px)}}
+@keyframes ko-rueck{0%{opacity:0;transform:translateX(440px)}10%,90%{opacity:1}100%{opacity:0;transform:translateX(0)}}
+/* 4 Agent prüft */
+.ko-chk{margin-top:24px;list-style:none;display:grid;gap:12px}
+.ko-chk li{display:flex;align-items:center;gap:16px;height:62px;padding:0 22px;border:1px solid var(--haar);border-radius:16px;font-size:24px;font-weight:600;letter-spacing:-.015em;opacity:0}
+.ko-chk li i{position:relative;flex:none;width:28px;height:28px;border-radius:50%;border:2.5px solid rgb(45 108 240/.25);border-top-color:#2D6CF0}
+.ko-chk li i::after{content:"";position:absolute;inset:-2.5px;border-radius:50%;opacity:0;background:#2D6CF0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.500l4 4 8-8.500' fill='none' stroke='%23fff' stroke-width='2.600' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat}
+.ko-chk li em{margin-left:auto;font-style:normal;font-size:19px;font-weight:500;color:#2D6CF0;opacity:0}
+body.ph-U .ko-chk li{animation:ab-auf .4s ease calc(.6s + var(--k)*.3s) both}
+body.ph-U .ko-chk li i{animation:ko-dreh .7s linear calc(.6s + var(--k)*.3s) 2}
+body.ph-U .ko-chk li i::after,body.ph-U .ko-chk li em{animation:ab-auf .3s ease calc(2s + var(--k)*.3s) both}
+@keyframes ko-dreh{to{transform:rotate(360deg)}}
+
+/* Die fünf Stationen laufen unten mit */
+.ko-st{position:absolute;left:0;top:556px;width:1740px;display:flex;justify-content:center;align-items:center;gap:16px;list-style:none}
+.ko-st li{display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--haar);border-radius:980px;box-shadow:var(--schatten);padding:10px 24px 10px 11px;font-size:23px;font-weight:600;letter-spacing:-.01em;opacity:.34;transition:opacity .35s ease,border-color .35s ease,box-shadow .35s ease}
+.ko-st li i{width:30px;height:30px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-items:center;font-style:normal;font-size:14px;font-weight:600}
+.ko-st span{font-size:22px;font-weight:500;color:#1F9D55;opacity:.34}
+body:not([data-s="0"]) .ko-st .s1,body:not([data-s="0"],[data-s="1"]) .ko-st .s2,body:is([data-s="3"],[data-s="4"],[data-s="5"]) .ko-st .s3,body:is([data-s="4"],[data-s="5"]) .ko-st .s4,body[data-s="5"] .ko-st .s5{opacity:1}
+body[data-s="1"] .ko-st .s1,body[data-s="2"] .ko-st .s2,body[data-s="3"] .ko-st .s3,body[data-s="4"] .ko-st .s4,body[data-s="5"] .ko-st .s5{border-color:#1F9D55;box-shadow:0 0 0 6px rgb(31 157 85/.1)}
+</style></head>
+<body class="uc" data-s="0">
+<div class="ab" data-ph="C=99 Q=1 R=2 T=3 U=4 V5">
+  <div class="mark-box">
+    <div class="ko-gal">
+      <div class="ko-shop"><div class="leiste"><i></i><i></i><i></i><span>shop.weingut-beispiel.de</span></div><img src="assets/schuh-flasche.webp" alt="Die echte Flasche Dunkelfelder"></div>
+      <div class="ko-u" style="left:10px;width:262px">Aus dem Shop</div>
+      <svg class="ko-pf" width="1740" height="730" fill="none"><defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#1F9D55" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs><path d="M284 239 L316 239" stroke="#1F9D55" stroke-width="2.5" stroke-linecap="round" marker-end="url(#h)"/></svg>
+      <span class="ko-b g" style="left:330px;--k:0"><img src="assets/schuh-richtig-terrasse.jpg" alt=""></span>
+      <span class="ko-b g" style="left:794px;--k:1"><img src="assets/schuh-kontext-20260623_235300.jpg" alt=""></span>
+      <span class="ko-b k" style="left:1258px;top:16px;--k:2"><img src="assets/schuh-kontext-20260623_235340.jpg" alt=""></span>
+      <span class="ko-b k" style="left:1503px;top:16px;--k:3"><img src="assets/schuh-kontext-20260623_235358.jpg" alt=""></span>
+      <span class="ko-b k" style="left:1258px;top:248px;--k:4"><img src="assets/schuh-kontext-20260624_000228.jpg" alt=""></span>
+      <span class="ko-b k" style="left:1503px;top:248px;--k:5"><img src="assets/schuh-kontext-20260624_000309.jpg" alt=""></span>
+      <div class="ko-u ziel" style="left:330px;width:1400px"><span class="vor">Gesucht:</span><span class="nach">Bekommen:</span> dasselbe Produkt, in jeder Szene<span class="mensch">Freigegeben</span></div>
+    </div>
+
+    <div class="ko-k k1">
+      <p class="ko-kopf"><i>1</i><b>Wissen</b></p>
+      <p class="ko-pfad"><svg width="26" height="22" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg>produkte › weine › dunkelfelder</p>
+      <div class="ko-dat">
+        <div style="--k:0"><img src="assets/schuh-flasche.webp" alt=""><p><b>So sieht es aus</b><code>produktfoto.png</code></p></div>
+        <div style="--k:1"><img src="assets/schuh-etikett.jpg" alt=""><p><b>Das steht drauf</b><code>etikett.png</code></p></div>
+        <div style="--k:2"><pre>Flasche:  Burgunder
+Kapsel:   schwarz
+Halsband: flieder
+Etikett:  SCHUH
+Wein:     trocken</pre><p><b>Die Fakten</b><code>fakten.yaml</code></p></div>
+      </div>
+      <p class="ko-fuss"><b>Skills und Agenten</b> greifen darauf zu.</p>
+    </div>
+
+    <div class="ko-k k2">
+      <p class="ko-kopf"><i>2</i><b>Skill</b></p>
+      <div class="ko-feld"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span class="cmd" data-schritt="2" data-tippen data-warte="700">/shopbild-erstellen</span><span data-schritt="2" data-tippen data-warte="1300">Dunkelfelder, Sommerabend</span><span class="snd"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></svg></span></div>
+      <p class="ko-lab" style="--d:2.5s">Der Befehl startet einen festen Ablauf · jedes Mal dieselben Schritte</p>
+      <ol class="ko-abl"><li style="--k:0"><i>1</i>Produktfoto aus dem Shop nehmen</li><span style="--k:1"></span><li style="--k:1"><i>2</i>Auftrag aufbereiten</li><span style="--k:2"></span><li style="--k:2"><i>3</i>Bild-KI starten</li></ol>
+      <p class="ko-reg"><b style="--d:4.6s">Dabei gilt immer:</b><span style="--d:4.8s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Das Etikett bleibt unverändert</span><span style="--d:5s"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.170 1.170 0 0 1 1.520 0C14.510 3.810 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg> Die Flaschenform bleibt unverändert</span></p>
+      <p class="ko-fuss">Für jeden Use Case eine eigene Anweisung, hier: <b>Shop-Bilder</b>.</p>
+    </div>
+
+    <div class="ko-k k3">
+      <p class="ko-kopf"><i>3</i><b>Werkzeuge</b></p>
+      <div class="ko-weg"><div class="ko-kn">Skill<small>schickt den Auftrag selbst</small></div><div class="ko-kn t">API<small>oder MCP</small></div><div class="ko-kn">Bild-KI<small>erzeugt das Bild</small></div>
+        <i class="ko-pk hin">Auftrag + Produktfoto</i><i class="ko-pk rueck" style="left:380px">Bild</i></div>
+      <p class="ko-fuss">Niemand öffnet ein anderes Programm. Der <b>Skill</b> schickt den Auftrag selbst an die <b>Bild-KI</b>.</p>
+    </div>
+
+    <div class="ko-k k4">
+      <p class="ko-kopf"><i>4</i><b>Agent prüft</b></p>
+      <ol class="ko-chk"><li style="--k:0"><i></i>Stimmt die Flaschenform?<em>geprüft</em></li><li style="--k:1"><i></i>Stimmen Kapsel und Halsband?<em>geprüft</em></li><li style="--k:2"><i></i>Stimmt das Etikett?<em>geprüft</em></li></ol>
+      <p class="ko-fuss"><span class="agent">Agent</span> &nbsp;Ist das <b>Produkt richtig dargestellt</b>? Sonst geht das Bild zurück.</p>
+    </div>
+
+    <i data-schritt="5" hidden></i><!-- nur für die Klickzählung: Klick 3 bis 5 hängen an body[data-s] -->
+    <ol class="ko-st"><li class="s1"><i>1</i>Wissen</li><span>→</span><li class="s2"><i>2</i>Skill</li><span>→</span><li class="s3"><i>3</i>Werkzeuge</li><span>→</span><li class="s4"><i>4</i>Agent prüft</li><span>→</span><li class="s5"><i>5</i>Mensch gibt frei</li></ol>
+
+  </div>
+</div>
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

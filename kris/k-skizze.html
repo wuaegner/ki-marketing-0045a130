@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Technische Produkte: erst die Skizze, dann das Bild</title>
+<link rel="stylesheet" href="../folien/basis.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:760px;background:#FAFAFA;font-family:Inter,sans-serif;position:relative;overflow:hidden;color:#151719}
+</style><link rel="stylesheet" href="look.css">
+<style>
+/* Steht seit 26.11. direkt hinter k-fundament.html und knüpft an dessen Schlussbild an. 4 Klicks, kris.js liefert body[data-s].
+   Szene A (0, 1), seit 29.11. als Brücke: Flasche und Ordner stehen an derselben Stelle wie eben, rechts drei Gründe, warum bei der Flasche drei Dateien reichen.
+   Klick 1 tauscht die Flasche gegen ein technisches Produkt, klappt den Wein zu und das Dichtband auf, rechts drei Gründe, warum das hier nicht reicht.
+   Szene B (ab 2): der Ordner schrumpft zur Zeile „Unterlagen“ über der Mitte. 2 das erste Bild, Einbau falsch. 3 die KI liest die Unterlagen
+   und zeichnet die Einbauskizze. 4 die Skizze geht mit an die Bild-KI, der Einbau stimmt.
+   Bernstein = fehlt, Blau = die KI arbeitet, Rot = Fehler, Grün = richtig. */
+[data-schritt].an.an{transition-delay:calc(var(--i,0)*.12s)}
+.sza{transition:opacity .35s ease,transform .6s cubic-bezier(.5,0,.2,1)}
+/* Ordnerfenster (wie k-fundament.html) */
+.fenster{position:absolute;left:236px;top:16px;width:580px;height:568px;background:#fff;border:1px solid var(--haar);border-radius:24px;box-shadow:var(--schatten);overflow:hidden;transform-origin:100% 0}
+body:not([data-s="0"],[data-s="1"]) .fenster{opacity:0;transform:translate(194px,0) scale(.3)}
+.leiste{height:46px;display:flex;align-items:center;gap:7px;padding:0 16px;background:#F5F5F7;border-bottom:1px solid var(--haar);font-size:16px;font-weight:500;color:#6E6E73}
+.leiste i{width:11px;height:11px;border-radius:50%;background:#C9CDD3}
+.leiste span{margin-left:10px}
+.z{height:58px;display:flex;align-items:center;gap:14px;padding-right:22px;font-size:23px;border-top:1px solid rgb(0 0 0/.05);overflow:hidden;transition:height .4s cubic-bezier(.3,.8,.3,1),opacity .3s ease,border-top-width .4s,background .3s ease}
+.leiste+.z{border-top:0}
+.z b{font-weight:500;color:#1D1D1F;white-space:nowrap}
+.z .pf{width:18px;color:#6E6E73;font-size:28px;line-height:1;text-align:center;transition:transform .3s ease}
+.z .art{margin-left:auto;font-size:17px;font-weight:500;color:#6E6E73;white-space:nowrap}
+.z.auf{background:rgb(31 157 85/.06)}
+.z.auf .art{color:#14713B}
+.z.auf b{font-weight:600;color:#14713B}
+.z.blass b,.z.blass .art{opacity:.5}
+.z.fehlt b{color:#8E8E93}
+.z.fehlt .art i{font-style:normal;background:var(--hinweis-hell);color:var(--hinweis-t);border-radius:980px;padding:5px 12px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+body:not([data-s="0"]) .z.wn{height:0;opacity:0;border-top-width:0}
+body:not([data-s="0"]) .z.wein .pf{transform:rotate(-90deg)}
+body:not([data-s="0"]) .z.wein b{opacity:.5}
+.z[data-schritt]{height:0;border-top-width:0;transform:none}
+.z[data-schritt].an{height:58px;border-top-width:1px}
+/* Szene A, rechts: worum es geht */
+.koll{position:absolute;top:-22px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#6E6E73;white-space:nowrap}
+.shop{position:absolute;left:40px;top:16px;width:176px;height:568px;background:#fff;border:1px solid var(--haar);border-radius:24px;box-shadow:var(--schatten);overflow:hidden}
+.shop .leiste{padding:0 14px}
+.shop.wein img{display:block;height:450px;margin:36px auto 0}
+.shop.tech img{display:block;width:176px;height:300px;margin-top:70px;object-fit:cover;object-position:14% 50%}
+.shop.tech p{margin-top:20px;text-align:center;font-size:21px;font-weight:600;letter-spacing:-.01em}
+.shop.tech small{display:block;margin-top:3px;font-size:16px;font-weight:500;color:#6E6E73}
+body:not([data-s="0"]) .shop.wein{opacity:0}
+.shop.tech{opacity:0}
+body[data-s="1"] .shop.tech{opacity:1;transition-delay:.3s}
+body:not([data-s="0"],[data-s="1"]) :is(.shop,.koll,.sag){opacity:0!important}
+.sag{position:absolute;left:890px;top:34px;width:860px}
+.sag i{display:inline-block;font-style:normal;border-radius:980px;padding:6px 13px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgb(31 157 85/.12);color:#14713B}
+.sag.s1 i{background:var(--hinweis-hell);color:var(--hinweis-t)}
+.sag b{display:block;margin-top:18px;font-size:54px;font-weight:600;letter-spacing:-.03em;line-height:1.05;color:#1D1D1F}
+.sag ul{margin-top:34px;list-style:none;display:grid;gap:14px}
+.sag li{display:flex;align-items:center;gap:20px;height:96px;padding:0 24px;background:#fff;border:1px solid var(--haar);border-radius:18px;box-shadow:var(--schatten)}
+.sag li em{flex:none;width:40px;height:40px;border-radius:50%;background:#1F9D55;display:grid;place-items:center}
+.sag.s1 li em{background:#FF9F0A}
+.sag li span{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1.1;color:#1D1D1F}
+.sag li small{display:inline;margin-left:14px;font-size:22px;font-weight:500;letter-spacing:0;color:#6E6E73}
+body:not([data-s="0"]) .sag.s0{opacity:0;transform:translateY(-16px)}
+.sag.s1{opacity:0;transform:translateY(16px)}
+body[data-s="1"] .sag.s1{opacity:1;transform:none;transition-delay:.5s}
+/* Szene B: links ohne Skizze, Mitte die Skizze, rechts mit Skizze */
+.bild{position:absolute;top:118px;width:520px;height:394px;object-fit:cover;object-position:20% 50%;border-radius:16px;box-shadow:var(--schatten)}
+.unterz{position:absolute;top:526px;width:520px;text-align:center;font-size:24px}
+.ring{position:absolute;left:1270px;top:169px;width:190px;height:190px;border:3px solid #1F9D55;border-radius:50%}
+.unt{position:absolute;left:590px;top:16px;width:620px;height:66px;display:flex;align-items:center;gap:9px;padding:0 16px;background:#fff;border:1px solid var(--haar);border-radius:18px;box-shadow:var(--schatten);overflow:hidden}
+.unt code{font-family:ui-monospace,Menlo,monospace;font-size:14px;font-weight:500;color:#424245;background:#F5F5F7;border-radius:980px;padding:7px 12px;white-space:nowrap}
+.unt code.neu{background:#2D6CF0;color:#fff}
+.unt::after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(100deg,rgb(45 108 240/0) 30%,rgb(45 108 240/.28) 50%,rgb(45 108 240/0) 70%) 0 0/250% 100%}
+body[data-s="3"]:not(.statisch) .unt::after{animation:schimmer 1.1s linear .2s 2 both,da 2.2s linear .2s}
+@keyframes schimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes da{0%,100%{opacity:1}}
+.zeile{position:absolute;left:590px;width:620px;display:flex;align-items:center;gap:11px;font-size:21px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;box-shadow:none;border:0}
+.zeile .n{flex:none;width:28px;height:28px;border-radius:50%;background:#1F9D55;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:600}
+.zeile .pfl{color:#1F9D55;font-size:21px;font-weight:500;margin:0 4px}
+.zeile small{font-size:17px;font-weight:500;color:#6E6E73;letter-spacing:0;margin-left:4px}
+.platz{position:absolute;left:590px;top:140px;width:620px;height:349px;border:1.5px dashed #B4B8C0;border-radius:14px;background:#FBFBFC;display:grid;place-content:center;justify-items:center;gap:10px;font-size:24px;font-weight:600;letter-spacing:-.015em;color:#1D1D1F}
+.platz i{font-style:normal;background:var(--hinweis-hell);color:var(--hinweis-t);border-radius:980px;padding:5px 12px;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.skizze{position:absolute;left:590px;top:140px;width:620px;height:349px;border-radius:14px;border:1.5px solid #1F9D55;background:#fff;box-shadow:0 0 0 6px rgb(31 157 85/.08)}
+.skizze[data-schritt]{opacity:0;transform:none;clip-path:inset(0 100% 0 0);transition:opacity .2s ease,clip-path 1.6s cubic-bezier(.45,0,.3,1)}
+.skizze[data-schritt].an{opacity:1;clip-path:inset(-10px)}
+.mehr{position:absolute;left:590px;top:556px;width:620px;display:flex;align-items:center;gap:12px;font-size:17px;font-weight:500;color:#6E6E73}
+.mehr img{height:58px;border-radius:10px;border:1px solid var(--haar)}
+.pk{position:absolute;left:1000px;top:298px;z-index:3;font-style:normal;background:#2D6CF0;color:#fff;border-radius:980px;padding:7px 14px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 8px 18px -8px rgb(45 108 240/.8)}
+.pk[data-schritt]{opacity:0;transform:none;transition:none}
+.pk.an{animation:reise 1.3s cubic-bezier(.5,0,.3,1) .5s both}
+body.statisch .pk.an{animation:none;opacity:0}
+@keyframes reise{0%{opacity:0;transform:translateX(0)}12%,85%{opacity:1}100%{opacity:0;transform:translateX(330px)}}
+svg.arr{position:absolute;left:0;top:0}
+body{top:56px}
+</style></head><body data-s="0">
+
+<!-- Szene A: der Ordner von eben -->
+<p class="koll sza" style="left:40px">Das Produkt</p>
+<div class="shop wein sza"><div class="leiste"><i></i><i></i><i></i></div><img src="assets/schuh-flasche.webp" alt="Die echte Flasche Dunkelfelder"></div>
+<div class="shop tech sza"><div class="leiste"><i></i><i></i><i></i></div><img src="assets/einbau-nachher.jpg" alt="Dichtband"><p>Dichtband<small>für Fenster</small></p></div>
+<p class="koll sza" style="left:236px">Sein Ordner</p>
+<div class="fenster sza">
+ <div class="leiste"><i></i><i></i><i></i><span>firma › produkte</span></div>
+ <div class="z wein" style="--i:0;padding-left:22px"><span class="pf">▾</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>weine</b><span class="art">Ordner</span></div><div class="z auf wn" style="--i:0;padding-left:62px"><span class="pf">▾</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>dunkelfelder</b><span class="art">der Ordner zur Flasche</span></div><div class="z wn" style="--i:0;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="15" width="14" height="10" rx="2" fill="#8CCBFA"/></svg><b>produktfoto.png</b><span class="art">Bild</span></div><div class="z wn" style="--i:0;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="15" width="14" height="10" rx="2" fill="#8CCBFA"/></svg><b>etikett.png</b><span class="art">Bild</span></div><div class="z wn" style="--i:0;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M6 16h14M6 20h14M6 24h9" stroke="#C9CDD3" stroke-width="2" stroke-linecap="round"/></svg><b>steckbrief.md</b><span class="art">Text für Menschen</span></div><div class="z wn" style="--i:0;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M6 16h14M6 20h14M6 24h9" stroke="#C9CDD3" stroke-width="2" stroke-linecap="round"/></svg><b>fakten.yaml</b><span class="art">Daten für die KI</span></div><div class="z wn blass" style="--i:0;padding-left:62px"><span class="pf">▸</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>weitere Weine …</b><span class="art">Ordner</span></div><div class="z " data-schritt="1" data-art="still" style="--i:3;padding-left:22px"><span class="pf">▾</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>dichtbänder</b><span class="art">Ordner</span></div><div class="z auf" data-schritt="1" data-art="still" style="--i:5;padding-left:62px"><span class="pf">▾</span><svg width="34" height="28" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><b>fugendichtband</b><span class="art">Ordner</span></div><div class="z " data-schritt="1" data-art="still" style="--i:7;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="15" width="14" height="10" rx="2" fill="#8CCBFA"/></svg><b>produktfoto.png</b><span class="art">Bild</span></div><div class="z " data-schritt="1" data-art="still" style="--i:8;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M6 16h14M6 20h14M6 24h9" stroke="#C9CDD3" stroke-width="2" stroke-linecap="round"/></svg><b>datenblatt.pdf</b><span class="art">PDF</span></div><div class="z " data-schritt="1" data-art="still" style="--i:9;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M6 16h14M6 20h14M6 24h9" stroke="#C9CDD3" stroke-width="2" stroke-linecap="round"/></svg><b>verarbeitungsrichtlinie.pdf</b><span class="art">PDF</span></div><div class="z fehlt" data-schritt="1" data-art="still" style="--i:11;padding-left:102px"><span class="pf"></span><svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h14l8 8v20H2z" fill="#fff" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><path d="M16 2v8h8" fill="none" stroke="#C9CDD3" stroke-width="2" stroke-linejoin="round"/><rect x="6" y="15" width="14" height="10" rx="2" fill="#8CCBFA"/></svg><b>einbauskizze.png</b><span class="art"><i>fehlt noch</i></span></div>
+</div>
+<div class="sag s0 sza"><i>Eben: die Weinflasche</i><b>Bei der Flasche<br>reichen drei Dateien.</b><ul><li><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></em><span>Einfache Form<small>eine Flasche, von jeder Seite gleich</small></span></li><li><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></em><span>Großes Etikett, wenig Text<small>wenige große Buchstaben, kaum Details</small></span></li><li><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.500"/></svg></em><span>Keine Anwendung<small>sie steht einfach auf dem Tisch</small></span></li></ul></div>
+<div class="sag s1 sza"><i>Jetzt: ein technisches Produkt</i><b>Hier reichen<br>drei Dateien nicht.</b><ul><li><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"><path d="M12 5v9M12 19v.01"/></svg></em><span>Es gibt eine richtige Einbauweise<small>und viele falsche</small></span></li><li><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"><path d="M12 5v9M12 19v.01"/></svg></em><span>Komplexe technische Angaben<small>Maße, Reihenfolge, Material</small></span></li><li><em><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round"><path d="M12 5v9M12 19v.01"/></svg></em><span>Schön heißt nicht richtig<small>sieht echt aus, ist fachlich falsch</small></span></li></ul></div>
+
+<!-- Szene B -->
+<img class="bild" data-schritt="2" data-art="pop" style="--i:4;left:40px;border:2px solid #D64545" src="assets/einbau-vorher.jpg" alt="KI-Bild ohne Einbauskizze">
+<div class="unterz" data-schritt="2" data-art="still" style="--i:7;left:40px;color:#B83232">Ohne Skizze: Band rollt falsch ab</div>
+
+<div class="unt" data-schritt="2" data-art="still" style="--i:3"><svg width="30" height="25" viewBox="0 0 34 28"><path d="M2 6a3 3 0 0 1 3-3h8l3 3h13a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#6CB6F0"/><path d="M2 10h30v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3z" fill="#8CCBFA"/></svg><code>datenblatt.pdf</code><code>verarbeitungsrichtlinie.pdf</code><code class="neu" data-schritt="3" data-art="still" style="--i:22">einbauskizze.png</code></div>
+<div class="platz" data-schritt="2" data-art="still" style="--i:5"><i>Fehlt noch</i>Einbauskizze</div>
+<div class="zeile" data-schritt="3" data-art="still" style="top:100px"><span class="n">1</span>Unterlagen lesen<span class="pfl">→</span><span class="n">2</span>KI zeichnet die Einbauskizze</div>
+<img class="skizze" data-schritt="3" style="--i:8" src="assets/einbauskizze-fenster.jpg" alt="Einbauskizze in sechs Schritten">
+<div class="mehr" data-schritt="3" data-art="still" style="--i:24"><img src="assets/einbauskizze-fenster-2.jpg" alt=""><img src="assets/einbauskizze-fuge-1.jpg" alt=""><img src="assets/einbauskizze-fuge-2.jpg" alt="">eine Skizze je Produkt</div>
+<div class="zeile" data-schritt="4" data-art="still" style="top:506px"><span class="n">3</span>Skizze geht mit an die Bild-KI<small>wie ein Storyboard</small></div>
+<i class="pk" data-schritt="4">Skizze</i>
+
+<img class="bild" data-schritt="4" data-art="pop" style="--i:14;left:1240px;border:2px solid #1F9D55" src="assets/einbau-nachher.jpg" alt="KI-Bild mit Einbauskizze">
+<div class="ring" data-schritt="4" data-art="pop" style="--i:19"></div>
+<div class="unterz" data-schritt="4" data-art="still" style="--i:19;left:1240px;color:#14713B">Mit Skizze: Band rollt richtig ab</div>
+
+<svg class="arr" width="1800" height="760" fill="none">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#1F9D55" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <g stroke="#1F9D55" stroke-width="2.5" stroke-linecap="round" marker-end="url(#h)"><path data-schritt="3" data-art="still" style="--i:20" d="M566 315 L580 315"/><path data-schritt="4" data-art="still" style="--i:12" d="M1216 315 L1230 315"/></g>
+</svg>
+
+<script src="../folien/schritte.js"></script><script src="kris.js"></script>
+</body></html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><title>Überblick: die Begriffe und wie sie zusammenhängen</title>
+<link rel="stylesheet" href="../folien/basis.css">
+<style>
+/* Feste Positionen auf 1800 × 760, wie Florians folien/f-compliance.html */
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1800px;height:760px;background:#FAFAFA;font-family:Inter,sans-serif;position:relative;overflow:hidden;color:#151719}
+.card{position:absolute;background:#fff;border:1px solid #E2E4E8;border-radius:20px;box-shadow:0 10px 26px rgba(20,25,60,.08);padding:20px 22px;display:flex;align-items:center;gap:18px}
+.card .i{flex:none;width:76px;height:76px;border-radius:20px;background:#E7F4EC;display:grid;place-items:center}
+.card .t{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.card .t em{display:block;font-style:normal;font-size:14px;font-weight:600;letter-spacing:0;color:#6B7280;line-height:1.2;margin-top:3px}
+.card .t small{display:block;font-size:19px;font-weight:600;letter-spacing:0;color:#6B7280;margin-top:5px;line-height:1.25}
+.hoch{flex-direction:column;align-items:flex-start;justify-content:space-between;padding:26px}
+.befehl .z{align-self:stretch;display:flex;align-items:center;justify-content:space-between;border:1.5px solid #D5D8DD;border-radius:30px;padding:6px 7px 6px 16px;font-size:20px;font-weight:800;color:#1F9D55}
+.befehl kbd{width:34px;height:34px;border-radius:50%;background:#151719;color:#fff;display:grid;place-items:center;font:700 19px Inter}
+.skill{border:3px solid #1F9D55}
+.skill .i{width:80px;height:80px}
+.skill .t{font-size:44px}
+.skill .t small{font-size:22px;margin-top:8px}
+.fertig{background:#E7F4EC;border-color:#BFE3CD;box-shadow:none}
+.fertig .i{background:#fff}
+.fertig .t{color:#1E6B41}
+.w{position:absolute;font-size:17px;font-weight:800;color:#1F9D55;white-space:nowrap}   /* Wort am Pfeil */
+.balken{position:absolute;left:40px;top:640px;width:1720px;background:#1F9D55;color:#fff;border-radius:16px;padding:20px;text-align:center;font-size:28px;font-weight:800}
+svg.arr{position:absolute;left:0;top:0}
+</style><link rel="stylesheet" href="look.css">
+<style>
+/* Facelift: was über look.css hinaus nur diese Folie betrifft */
+.befehl .z{border:1px solid rgb(0 0 0/.12);font-size:19px;font-weight:600;color:#14713B;background:rgb(31 157 85/.08);border-color:transparent}
+.befehl kbd{background:#1D1D1F;font-weight:600}
+.skill{border:1.5px solid #1F9D55;box-shadow:0 0 0 6px rgb(31 157 85/.08)}
+.fertig{background:rgb(31 157 85/.1);border-color:transparent;box-shadow:none}
+.fertig .i{background:#fff}
+.fertig .t{color:#14713B}
+/* „Anleitung“ statt Skill (das Publikum kennt das Fachwort hier noch nicht), das Fachwort steht klein dabei. Programme zeigen ihre Logos. */
+.skill{position:absolute}
+.fach{position:absolute;right:20px;top:22px;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#14713B;background:rgb(31 157 85/.1);border-radius:980px;padding:5px 11px;white-space:nowrap}
+.logos{display:flex;gap:8px}
+.logos span{width:46px;height:46px;border-radius:13px;background:#F5F5F7;display:grid;place-items:center}
+.logos img{width:24px;height:24px;object-fit:contain}
+/* Einblendungen folgen dem Sprechtext: ein Klick je Gedanke. --i staffelt Pfeil, Wort und Karte innerhalb eines Klicks. */
+[data-schritt].an{transition-delay:calc(var(--i,0)*.12s)}
+/* Ohne Fazit-Balken (entfernt am 26.11.): Inhalt senkrecht in die Mitte der Fläche gerückt */
+body{top:75px}
+/* Start (29.11.): groß die Eingabeleiste mit dem Befehl. Klick 1 („Enter“): Sie fährt nach links und wird zur Karte „Befehl“, dann baut sich die Grafik auf. */
+.leiste{position:absolute;z-index:5;left:400px;top:430px;width:1000px;height:104px;display:flex;align-items:center;gap:20px;padding:0 20px 0 36px;background:#fff;border:1px solid rgb(0 0 0/.1);border-radius:52px;box-shadow:0 22px 46px -22px rgb(31 157 85/.6),var(--schatten);font-size:34px;font-weight:500;color:#8E8E93;transition:transform .75s cubic-bezier(.6,0,.2,1),opacity .3s ease .5s}
+.leiste b{background:rgb(31 157 85/.11);color:#14713B;font-weight:600;border-radius:16px;padding:8px 20px 10px}
+.leiste b::after{content:"";display:inline-block;width:3px;height:34px;margin-left:8px;vertical-align:-6px;background:#14713B;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.leiste kbd{margin-left:auto;flex:none;width:68px;height:68px;border-radius:50%;background:#1D1D1F;color:#fff;display:grid;place-items:center;font:600 32px Inter}
+.leiste-u{position:absolute;left:400px;top:556px;width:1000px;text-align:center;font-size:20px;font-weight:500;color:#6E6E73;transition:opacity .25s ease}
+body:has(.befehl.an) .leiste{transform:translate(-735px,-277px) scale(.26);opacity:0}
+body:has(.befehl.an) .leiste-u{opacity:0}
+body.statisch .leiste,body.statisch .leiste-u{transition:none}
+/* Finale (Klick 6): Der Prozessbereich wird hinterlegt (alle Bausteine sind ein Ablauf), erst danach entsteht rechts außerhalb das Ergebnis als echtes Produktbild. */
+.feld{position:absolute;left:14px;top:18px;width:1404px;height:574px;border-radius:40px;background:rgb(31 157 85/.07);border:1.5px solid rgb(31 157 85/.3)}
+.feld[data-schritt]{transform:scale(.985);transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.feld[data-schritt].an{transform:none}
+.card.b{transition-property:opacity,transform,border-color}
+body:has(.feld.an) .card.b{border-color:rgb(31 157 85/.55)}
+.fertig{padding:10px 10px 18px;gap:0;background:#fff;border:1.5px solid #1F9D55;box-shadow:0 0 0 6px rgb(31 157 85/.12),0 18px 40px rgb(20 113 59/.18)}
+.fertig .bild{display:block;width:100%;height:158px;object-fit:cover;border-radius:12px}
+.fertig .t{padding:0 10px;font-size:27px}
+.fertig .t small{font-size:17px;margin-top:3px}
+.card .i.foto{background:#fff;border:1px solid rgb(0 0 0/.1);position:relative}
+.card .i.foto img{height:62px}
+.card .i.foto svg{position:absolute;right:-9px;bottom:-9px}
+.fazit{position:absolute;left:40px;top:610px;width:1720px;text-align:center;font-size:27px;font-weight:600;letter-spacing:-.01em;color:#1D1D1F}
+.fazit b{font-weight:700;color:#14713B}
+</style></head><body>
+
+<div class="feld" data-schritt="6" data-art="still"></div>
+<div class="leiste"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#8E8E93" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><b>/produktbild</b><kbd>↑</kbd></div>
+<p class="leiste-u">Ein Befehl in der Eingabeleiste, dann Enter.</p>
+
+<div class="card befehl hoch b" data-schritt="1" data-art="pop" style="--i:4;left:40px;top:130px;width:250px;height:150px">
+ <div class="z">/produktbild <kbd>↑</kbd></div>
+ <div class="t">Befehl</div>
+</div>
+
+<div class="card b" data-schritt="2" data-art="pop" style="--i:0;left:40px;top:400px;width:250px;height:130px">
+ <div class="i foto"><img src="assets/schuh-flasche.webp" alt=""><svg width="22" height="22" viewBox="0 0 24 24" fill="#E7F4EC" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+ <div class="t">Kontext<small>das Wissen der Firma</small></div>
+</div>
+
+<div class="card skill hoch b" data-schritt="1" data-art="pop" style="--i:9;left:380px;top:80px;width:300px;height:250px">
+ <div class="i"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg></div>
+ <div class="t">Anleitung<small>Schritt für Schritt, was zu tun ist</small></div>
+ <i class="fach">Fachwort: Skill</i>
+</div>
+
+<div class="card b" data-schritt="4" data-art="pop" style="--i:2;left:780px;top:45px;width:270px;height:140px">
+ <div class="i"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4h3a2 2 0 0 1 2 2v14"/><path d="M2 20h3"/><path d="M13 20h9"/><path d="M10 12v.01"/><path d="M13 4.562v16.157a1 1 0 0 1-1.242.97L5 20V5.562a2 2 0 0 1 1.515-1.94l4-1A2 2 0 0 1 13 4.561z"/></svg></div>
+ <div class="t">API<em>(Application Programming Interface)</em><small>die Tür</small></div>
+</div>
+
+<div class="card b" data-schritt="4" data-art="pop" style="--i:3;left:780px;top:220px;width:270px;height:140px">
+ <div class="i"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8z"/></svg></div>
+ <div class="t">MCP<em>(Model Context Protocol)</em><small>der Stecker</small></div>
+</div>
+
+<div class="card b" data-schritt="5" data-art="pop" style="--i:2;left:780px;top:425px;width:270px;height:140px">
+ <div class="i" style="background:none;width:58px"><svg width="58" height="74" viewBox="0 0 260 330">
+  <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+  <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+  <circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/><path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+ </svg></div>
+ <div class="t">Agent<small>der Mitarbeiter, der prüft</small></div>
+</div>
+
+<div class="card hoch b" data-schritt="3" data-art="pop" style="--i:0;left:1140px;top:110px;width:260px;height:190px">
+ <div class="logos"><span><img src="../folien/logos/openai.svg" alt="OpenAI"></span><span><img src="../folien/logos/gemini-color.svg" alt="Google"></span><span><img src="assets/logos/kling.svg" alt="Kling"></span><span><img src="assets/logos/elevenlabs.svg" alt="ElevenLabs"></span></div>
+ <div class="t">Programme<small>für Bild, Video, Stimme</small></div>
+</div>
+
+<div class="card fertig hoch" data-schritt="6" data-art="pop" style="--i:9;left:1512px;top:80px;width:250px;height:250px">
+ <img class="bild" src="assets/schuh-richtig-terrasse.jpg" alt="Fertiges Produktbild: die Flasche auf der Terrasse">
+ <div class="t">Ergebnis<small>das fertige Produktbild</small></div>
+</div>
+
+<div class="fazit" data-schritt="6" data-art="still" style="--i:16">Alle Bausteine greifen ineinander. Erst zusammen entsteht das <b>fertige Produktbild</b>.</div>
+
+<div class="w" data-schritt="1" data-art="still" style="--i:8;left:304px;top:168px">löst aus</div>
+<div class="w" data-schritt="2" data-art="still" style="--i:2;left:316px;top:486px">befüllt die Anleitung</div>
+<div class="w" data-schritt="4" data-art="still" style="--i:1;left:690px;top:192px">nutzt</div>
+<div class="w" data-schritt="5" data-art="still" style="--i:1;left:636px;top:440px">ruft auf</div>
+<div class="w" data-schritt="4" data-art="still" style="--i:5;left:1053px;top:192px">verbinden</div>
+<div class="w" data-schritt="6" data-art="still" style="--i:7;left:1426px;top:168px">erzeugen</div>
+<div class="w" data-schritt="6" data-art="still" style="--i:12;left:1100px;top:506px">prüft, bevor ein Mensch freigibt</div>
+
+
+<svg class="arr" width="1800" height="760" fill="none">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1 L8 5 L2 9" fill="none" stroke="#1F9D55" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <g stroke="#1F9D55" stroke-width="6" stroke-linecap="round" marker-end="url(#h)">
+  <path data-schritt="1" data-art="still" style="--i:7" d="M300 205 L360 205"/>
+  <path data-schritt="4" data-art="still" style="--i:0" d="M690 165 C735 165 725 115 762 115"/>
+  <path data-schritt="4" data-art="still" style="--i:0" d="M690 245 C735 245 725 290 762 290"/>
+  <path data-schritt="4" data-art="still" style="--i:4" d="M1060 115 C1100 115 1090 170 1122 170"/>
+  <path data-schritt="4" data-art="still" style="--i:4" d="M1060 290 C1100 290 1090 240 1122 240"/>
+  <path data-schritt="6" data-art="still" style="--i:7" d="M1430 205 L1494 205"/>
+  <path data-schritt="5" data-art="still" style="--i:0" d="M600 342 C600 495 680 495 762 495"/>
+  <g style="stroke-width:2.5" stroke-dasharray="2 9">
+   <path data-schritt="2" data-art="still" style="--i:1" d="M300 465 C470 465 470 420 470 348"/>
+   <path data-schritt="6" data-art="still" style="--i:12" d="M1060 495 C1637 495 1637 440 1637 348"/>
+  </g>
+ </g>
+</svg>
+<script src="../folien/schritte.js"></script>
+</body></html>

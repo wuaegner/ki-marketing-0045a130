@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Blog aus YouTube, 4 Klicks. Das Fenster ist die frühere Grafik (assets/bilder/blog-aus-youtube.png) in Ebenen:
+     img/c/blog-cockpit-leer.jpg = leeres Fenster, darüber Ausschnitte desselben Bildes, die je Klick erscheinen.
+     Klick 1 Befehl tippt sich ein · 2 Agent liest Transkripte · 3 Richtlinien-Check · 4 Ergebnis. (Der Agentur-Vergleich ist auf Flos Wunsch entfallen, 28.11.2026.) -->
+<style>
+.cwin{left:24px;top:16px;width:1380px;height:630px;background:#FAF9F5}
+.cwin img.cl{position:absolute;left:0;top:0;width:100%}
+.cseite{position:absolute;left:24px;top:52px;width:271px;height:594px;overflow:hidden;border-radius:0 0 0 16px;pointer-events:none}
+.fl-punkt{left:1436px;width:340px}
+.fl-punkt .fl-t{font-size:23px}
+.fl-denkt.weg{visibility:hidden}
+/* Klick 2: Stapel der YouTube-Transkripte, die der Agent liest (liegt im freien rechten Teil des Fensters, weicht bei Klick 4 dem Ergebnis) */
+.stapel{position:absolute;left:1070px;top:66px;width:320px;height:568px;border-radius:14px;background:#fff;border:1px solid var(--haar);overflow:hidden;padding:16px 16px 0}
+.stapel.weg{opacity:0!important}
+.stapel .kopfz{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;color:var(--tinte)}
+.gitter{margin-top:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.gitter i{display:block;height:40px;border-radius:7px;background:#EEF0F2;position:relative;transition:background .25s ease;transition-delay:calc(.3s + var(--n) * 55ms)}
+.gitter i::before{content:"";position:absolute;left:7px;right:7px;top:10px;height:4px;border-radius:2px;background:#C9CDD3;box-shadow:0 8px 0 #D9DCE0,0 16px 0 #D9DCE0;transition:inherit}
+.gitter.an i{background:rgb(31 157 85/.16)}
+.gitter.an i::before{background:#1F9D55;box-shadow:0 8px 0 rgb(31 157 85/.55),0 16px 0 rgb(31 157 85/.55)}
+.gelesen{position:absolute;left:16px;right:16px;bottom:16px;display:flex;align-items:baseline;gap:10px}
+.gelesen b{font-size:52px;font-weight:600;letter-spacing:-.04em;color:#14713B;line-height:1}
+.gelesen span{font-size:19px;font-weight:500;color:var(--tinte-2)}
+.cfuss{position:absolute;left:540px;top:676px;width:1236px;height:64px;display:flex;align-items:center;justify-content:flex-end;font-size:27px;font-weight:500;letter-spacing:-.015em;color:var(--tinte)}
+.cfuss b{font-weight:600;color:#1F9D55;margin-left:10px}
+</style></head><body>
+
+<div class="fl-fenster cwin">
+ <img src="img/c/blog-cockpit-leer.jpg" alt="">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="1" data-art="still" style="clip-path:inset(7.31% 27.12% 85.37% 57.94%);transition-delay:1.5s">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="2" data-art="still" style="clip-path:inset(14.80% 27.12% 80.38% 20.99%);">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="2" data-art="still" style="clip-path:inset(20.31% 27.12% 76.25% 22.96%);--i:5">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="2" data-art="still" style="clip-path:inset(23.75% 27.12% 73.06% 22.96%);--i:9">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="2" data-art="still" style="clip-path:inset(26.94% 27.12% 69.88% 22.96%);--i:13">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="2" data-art="still" style="clip-path:inset(30.12% 27.12% 66.44% 22.96%);--i:17">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="3" data-art="still" style="clip-path:inset(33.73% 27.12% 48.54% 23.15%);">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="4" data-art="still" style="clip-path:inset(51.46% 27.12% 38.47% 23.15%);">
+ <img src="img/c/blog-cockpit.jpg" alt="" class="cl" data-schritt="4" data-art="still" style="clip-path:inset(6.88% 0.39% 1.03% 74.65%);--i:5">
+</div>
+<!-- Klick 2: der Agent liest die Transkripte -->
+<div class="stapel" data-schritt="2" data-bis="4">
+ <div class="kopfz"><svg width="26" height="19" viewBox="0 0 26 19"><rect width="26" height="19" rx="5" fill="#FF0000"/><path d="M10.5 5.5l6 4-6 4z" fill="#fff"/></svg>Transkripte</div>
+ <div class="gitter" id="gitter" data-ab="2"></div>
+ <i class="fl-scan" data-ab="2" style="--sw:330px"></i>
+ <div class="gelesen"><b data-zahl="200" data-dauer="2600"></b><span>Videos gelesen</span></div>
+</div>
+<div class="fl-ring" data-schritt="2" data-bis="3" style="left:33px;top:348px;width:258px;height:31px"></div>
+<div class="fl-ring" data-schritt="3" data-bis="4" style="left:348px;top:231px;width:677px;height:110px"></div>
+<div class="fl-ring" data-schritt="4" style="left:1067px;top:63px;width:319px;height:144px;transition-delay:.9s"></div>
+
+<div class="fl-punkt" style="top:36px" data-schritt="1" data-bis="2" data-bis-art="alt"><span class="no">1</span><div><div class="fl-t">Ein Befehl</div><div class="fl-s">Thema: Dividenden</div></div></div>
+<div class="fl-punkt" style="top:156px" data-schritt="2" data-bis="3" data-bis-art="alt"><span class="no">2</span><div><div class="fl-t">Agent liest 200 Transkripte</div><div class="fl-s">übernimmt den Ton aus den Referenzen</div><span class="fl-denkt" style="margin-top:10px" data-bis="3" data-bis-art="weg">liest</span></div></div>
+<div class="fl-punkt" style="top:336px" data-schritt="3" data-bis="4" data-bis-art="alt"><span class="no">3</span><div><div class="fl-t">Richtlinien-Check</div><div class="fl-s">3 Stellen ersetzt</div></div></div>
+<div class="fl-punkt" style="top:456px" data-schritt="4"><span class="no">4</span><div><div class="fl-t">Entwürfe liegen im Freigabe-Ordner</div><div class="fl-s">Blogartikel mit 1.900 Wörtern und Karussell</div></div></div>
+
+<!-- Klick 1: der Befehl -->
+<div class="fl-befehl" style="left:24px;top:676px;width:480px"><span class="gt">›</span><span data-schritt="1" data-art="still" data-tippen>/gs-recycle dividenden</span></div>
+
+<script>
+// 45 Kacheln, jede steht für ein Transkript; sie färben sich der Reihe nach grün, während der Zähler auf 200 läuft
+(function(){var g=document.getElementById('gitter');for(var i=0;i<45;i++){var k=document.createElement('i');k.style.setProperty('--n',i);g.appendChild(k);}})();
+</script>
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

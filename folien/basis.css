@@ -1,0 +1,25 @@
+/* Gemeinsame Basis fuer alle animierten Folien (1800 x 760, wird in der Praesentation auf 1728 x 730 skaliert) */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(../assets/schrift/inter-latin.woff2) format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#FAFAFA}
+body{width:1800px;height:760px;font-family:Inter,'Segoe UI',sans-serif;position:relative;overflow:hidden;color:#151719;cursor:default}
+
+/* Klickschritte: Elemente mit data-schritt erscheinen erst, wenn der Schritt erreicht ist */
+[data-schritt]{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+[data-schritt].an{opacity:1;transform:none}
+[data-schritt][data-art="pop"]{transform:scale(.85)}
+[data-schritt][data-art="pop"].an{transform:none;transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.5,.5,1)}
+[data-schritt][data-art="links"]{transform:translateX(-30px)}
+[data-schritt][data-art="links"].an{transform:none}
+[data-schritt][data-art="still"]{transform:none}
+/* SVG-Linien, die sich zeichnen: pathLength="1" am Pfad setzen */
+path[data-schritt][data-art="zeichnen"]{transform:none;stroke-dasharray:1;stroke-dashoffset:1;transition:opacity .15s ease,stroke-dashoffset 1s ease}
+path[data-schritt][data-art="zeichnen"].an{stroke-dashoffset:0}
+/* Ohne Animation (Druckansicht, Vorschau) */
+body.statisch [data-schritt]{transition:none!important}
+
+/* Gemeinsame Bausteine */
+.karte{background:#fff;border:1px solid #E2E4E8;border-radius:20px;box-shadow:0 12px 30px rgba(20,25,60,.07)}
+.gruen{color:#1F9D55}
+.nr{width:44px;height:44px;border-radius:50%;background:#1F9D55;color:#fff;font-size:22px;font-weight:800;display:grid;place-items:center;flex:none}
+.quelle{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:16px;font-weight:500;color:#9AA0A9}

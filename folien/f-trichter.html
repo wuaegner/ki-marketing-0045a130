@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- „Fast alle probieren KI. Kaum jemand nutzt sie professionell.“ Zahlen und Quelle wörtlich wie in Fassung 1 (Trichter).
+     Ein Bild steht fest: 1.000 Punkte (40 × 25). Je Klick ändert sich eine Sache:
+     Klick 1: 500 werden grün (Welle). Klick 2: nur 45 bleiben kräftig. Klick 3: einer bleibt, wird groß, bekommt einen Ring.
+     Welche Punkte es sind, ist fest: 500 = linke Hälfte, 45 = Block 5 × 9 oben links, 1 = Mitte dieses Blocks.
+     Alle Zustände über body[data-s] (flo.js) und Klassen, darum geht Rückwärts ohne Reste. -->
+<style>
+.pk{position:absolute;left:40px;top:50px;width:990px;height:615px}
+.pk i{position:absolute;width:15px;height:15px;border-radius:50%;background:#C9CDD3;transition:background-color .45s ease,transform .7s cubic-bezier(.3,1.5,.5,1),box-shadow .4s ease}
+body.statisch .pk i,body.statisch .rg,body.statisch .lz .k{transition:none!important}
+/* Klick 1: die Hälfte wird grün, Welle von links nach rechts */
+body[data-s="1"] .pk .n5{background:#1F9D55;transition-delay:var(--w1)}
+/* Klick 2: nur der Block der 45 bleibt kräftig, der Rest zieht sich blass zurück */
+body[data-s="2"] .pk .n5{background:#BFE3CC;transition-delay:var(--w2)}
+body[data-s="2"] .pk .n45{background:#1F9D55;transition-delay:0s}
+/* Klick 3: einer bleibt */
+body[data-s="3"] .pk .n5{background:#BFE3CC}
+body[data-s="3"] .pk .n45{background:#8CCDA5;transition-delay:var(--w3)}
+body[data-s="3"] .pk .n1{background:#1F9D55;transform:scale(2.3);box-shadow:0 0 0 1.5px #fff;z-index:3;transition-delay:.35s}
+/* Ring um den einen Punkt */
+.rg{position:absolute;left:61px;top:121px;width:73px;height:73px;border-radius:50%;border:3.5px solid #2BB869;box-shadow:0 0 0 7px rgb(43 184 105 / .2);opacity:0;transform:scale(2.6);transition:opacity .35s ease .5s,transform .8s cubic-bezier(.3,1.4,.5,1) .5s;z-index:2;pointer-events:none}
+.rg.an{opacity:1;transform:none}
+.rg.an::after{content:"";position:absolute;inset:-3.5px;border-radius:50%;border:3px solid #2BB869;animation:rg-puls 2.2s ease-out 1.4s infinite}
+@keyframes rg-puls{0%{transform:scale(1);opacity:.7}70%,100%{transform:scale(1.75);opacity:0}}
+/* Zeilen rechts */
+.lz{position:absolute;left:1110px;width:660px;display:flex;align-items:flex-start;gap:24px}
+.lz .k{flex:none;width:18px;height:18px;border-radius:50%;margin-top:27px;transition:background-color .45s ease}
+.lz .tx{font-size:34px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--tinte)}
+.lz .tx b{font-size:62px;font-weight:600;letter-spacing:-.04em;margin-right:8px;font-variant-numeric:tabular-nums}
+.lz .tx span{display:block;color:var(--tinte-2);font-weight:500;font-size:26px;letter-spacing:-.01em;margin-top:2px}
+.lz.null .tx b{color:var(--tinte-2)}
+.k1{background:#1F9D55} body[data-s="2"] .k1,body[data-s="3"] .k1{background:#BFE3CC}
+.k2{background:#1F9D55} body[data-s="3"] .k2{background:#8CCDA5}
+.k3{background:#1F9D55}
+.her{position:absolute;left:40px;right:40px;top:716px;font-size:16px;font-weight:500;color:#8E8E93}
+</style></head><body>
+<div class="pk" id="pk"></div>
+<i class="rg" data-ab="3"></i>
+
+<div class="lz null" style="top:56px"><span class="k" style="background:#C9CDD3"></span><div class="tx"><b>1.000</b>Menschen</div></div>
+<div class="lz" data-schritt="1" data-art="links" style="top:196px;--i:3"><span class="k k1"></span><div class="tx"><b>~50 %</b>nutzen KI<span>aber nur jeder Vierte täglich</span></div></div>
+<div class="lz" data-schritt="2" data-art="links" style="top:366px;--i:2"><span class="k k2"></span><div class="tx"><b style="color:#14713B">4,5 %</b>zahlen überhaupt<span>für ChatGPT, Gemini oder Claude</span></div></div>
+<div class="lz" data-schritt="3" data-art="links" style="top:536px;--i:3"><span class="k k3"></span><div class="tx"><b style="color:#14713B">~0,1 %</b>haben ein Profi-Abo<span>ab 100 $ im Monat, rund 1 von 1.000</span></div></div>
+<div class="her">Quelle: a16z, Top 100 Gen AI Consumer Apps, 7. Ausgabe, 05.10.2026 (YipitData-Panel, US-Verbraucher, Aug. 2026). ~0,1 % errechnet.</div>
+<script>
+// 1.000 Punkte, 40 Spalten × 25 Reihen, Raster 25 px. Fest, nicht zufällig.
+(function(){var h='',S=40,R=25,c,r,k,d;
+for(r=0;r<R;r++)for(c=0;c<S;c++){k='';
+ if(c<20){k='n5';if(c<5&&r<9){k+=' n45';if(c===2&&r===4)k+=' n1';}}
+ d=Math.max(c-4,0)+Math.max(r-8,0);
+ h+='<i'+(k?' class="'+k+'"':'')+' style="left:'+c*25+'px;top:'+r*25+'px'+(c<20?';--w1:'+(c*.04+r*.012).toFixed(3)+'s;--w2:'+((31-d)*.02).toFixed(2)+'s;--w3:'+((Math.abs(c-2)+Math.abs(r-4))*.05).toFixed(2)+'s':'')+'"></i>';}
+document.getElementById('pk').innerHTML=h;})();
+</script>
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

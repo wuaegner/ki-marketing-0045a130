@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Backlink-Wert, 4 Klicks. Texte und Zahlen wörtlich aus der früheren Grafik (assets/bilder/backlink-wert.png).
+     Start: Trichter leer, KI-Mitarbeiter daneben · Klick 1 Kontaktiert 500, Positive Antworten 30 (bis 30.11.2026: Antworten 59; geändert, weil die 57 Links nicht alle aus den Antworten stammen, Quelle sterngucker-outreach-uebersicht.md) (Balken wachsen, Zahlen zählen)
+     · 2 Links bekommen 57 + Beleg aus dem KPI-Dashboard · 3 Liste der neuen Links läuft ein · 4 Gesamtwert groß. -->
+<style>
+.kl{font-size:16px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--tinte-2)}
+.kl.g{color:#14713B}
+.tri{left:20px;top:16px;width:560px;height:728px;padding:36px 34px}
+.tr{margin-top:30px}
+.tr .lt{display:flex;justify-content:space-between;align-items:baseline;height:52px;font-size:23px;font-weight:500;color:var(--tinte-3)}
+.tr .lt b{font-size:50px;font-weight:600;color:var(--tinte);letter-spacing:-.03em;line-height:1}
+.tr .fl-balken{height:24px;margin-top:8px}
+.tr .fl-balken i{min-width:24px}
+.tr.sieg .lt b{color:#1F9D55}
+.satz{margin-top:30px;font-size:22px;font-weight:600;line-height:1.4;color:var(--tinte-3);letter-spacing:-.01em}
+.satz b{color:#14713B;font-weight:600}
+.beleg{margin-top:20px;border-radius:10px;overflow:hidden;border:1px solid var(--haar)}
+.beleg img{display:block;width:100%}
+.bz{font-size:16px;font-weight:500;color:var(--tinte-2);margin-top:8px}
+.lis{left:610px;top:16px;width:560px;height:728px;padding:30px 34px 0}
+.lz{display:flex;align-items:center;gap:14px;height:60px;border-top:1px solid var(--haar);font-size:22px;font-weight:600;letter-spacing:-.01em;color:var(--tinte)}
+.lz .n{width:26px;color:var(--tinte-2);font-size:17px;font-weight:500}
+.lz .d{flex:1}
+.drp{flex:none;min-width:74px;text-align:center;border-radius:9px;padding:6px 10px;font-size:17px;font-weight:600;background:#EEF0F2;color:var(--tinte-3)}
+.drp.hoch{background:#1D1D1F;color:#fff}
+/* KI-Mitarbeiter: steht zuerst in der Mitte, rückt bei Klick 3 nach rechts oben */
+.komm{position:absolute;left:1200px;top:16px;width:580px;height:230px;transform:translate(-560px,230px);transition:transform .8s cubic-bezier(.5,0,.2,1)}
+body[data-s="1"] .komm{transform:none;transition-delay:4.2s}
+body.statisch .komm{transition:none}
+.rede{left:196px;top:46px;width:auto;padding:20px 32px;border-radius:26px}
+.rede::before{content:"";position:absolute;left:-10px;top:50%;width:18px;height:18px;margin-top:-9px;background:#fff;border-left:1px solid var(--haar);border-bottom:1px solid var(--haar);transform:rotate(45deg)}
+.kmn{position:absolute;left:0;top:206px;width:170px;text-align:center}
+.rede .fl-t{font-size:38px;line-height:1.2;margin:0;white-space:nowrap}
+.gw{left:1200px;top:370px;width:580px;height:374px;background:rgb(31 157 85/.1);border:1.5px solid rgb(31 157 85/.35);box-shadow:none;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.gw[data-schritt][data-art="pop"].an{transition-delay:8.1s}
+.gw .a{font-size:27px;font-weight:600;color:#14713B;letter-spacing:-.015em}
+.gw .b{font-size:60px;font-weight:600;white-space:nowrap;letter-spacing:-.035em;color:#1F9D55;line-height:1.1;margin-top:12px}
+</style></head><body data-automatisch><!-- Baut sich ohne Klick von selbst auf, sobald die Folie erscheint (Flo, 29.11.2026). Der nächste Klick geht zur nächsten Folie. -->
+
+<div class="fl-karte tri">
+ <div class="kl">Ergebnis Outreach</div>
+ <div class="tr"><div class="lt">Kontaktiert<span data-schritt="1" data-art="still"><b data-zahl="500" data-dauer="1400"></b></span></div><div class="fl-balken grau" data-ab="1" style="--w:100%"><i></i></div></div>
+ <div class="tr"><div class="lt">Positive Antworten<span data-schritt="1" data-art="still" style="--i:6"><b data-zahl="30" data-dauer="1900"></b></span></div><div class="fl-balken grau" data-ab="1" style="--w:6%;--i:6"><i></i></div></div>
+ <div class="tr sieg"><div class="lt">Links bekommen<span data-schritt="1" data-art="still" style="--i:16"><b data-zahl="57" data-dauer="1400"></b></span></div><div class="fl-balken" data-ab="1" style="--i:16;--w:11.4%"><i></i></div></div>
+ <div class="satz" data-schritt="1" style="--i:22">Jeder <b>9. Kontakt</b> brachte einen Link.</div>
+</div>
+
+<div class="fl-karte lis" data-schritt="1" style="--i:34">
+ <div class="kl" style="margin-bottom:18px">Neue Links seit September · Ahrefs</div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:36"><span class="n">1</span><span class="d">uzh.ch</span><span class="drp hoch">DR 87</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:37.5"><span class="n">2</span><span class="d">uni-frankfurt.de</span><span class="drp hoch">DR 84</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:39"><span class="n">3</span><span class="d">zum.de</span><span class="drp hoch">DR 78</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:40.5"><span class="n">4</span><span class="d">berlin-brandenburg.de</span><span class="drp hoch">DR 77</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:42"><span class="n">5</span><span class="d">wienxtra.at</span><span class="drp hoch">DR 71</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:43.5"><span class="n">6</span><span class="d">phsg.ch</span><span class="drp hoch">DR 66</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:45"><span class="n">7</span><span class="d">simplyscience.ch</span><span class="drp">DR 59</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:46.5"><span class="n">8</span><span class="d">nume.ch</span><span class="drp">DR 57</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:48"><span class="n">9</span><span class="d">darksky.ch</span><span class="drp">DR 49</span></div>
+ <div class="lz" data-schritt="1" data-art="links" style="--i:49.5"><span class="n">10</span><span class="d">sternwarte-radebeul.de</span><span class="drp">DR 42</span></div>
+</div>
+
+<div class="komm">
+ <span class="fl-robo" style="left:10px;top:8px"><svg width="150" height="190" viewBox="0 0 260 330">
+   <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+   <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+   <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+   <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+   <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+   <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+   <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+   <text x="130" y="249" text-anchor="middle" font-weight="600" font-size="22" fill="#1F9D55">KI</text>
+   <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+   <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+  </svg></span>
+ <div class="kl g kmn">KI-Mitarbeiter</div>
+ <!-- Sprechblase statt Erklärsatz (Flo, 29.11.2026); vorher: „übernimmt die Kommunikation für Link-Einbau und Rückfragen“ -->
+ <div class="fl-karte rede"><div class="fl-t">You’re welcome.</div></div>
+</div>
+
+<div class="fl-karte gw" data-schritt="1" data-art="pop" style="--i:58">
+ <div class="a">Gesamtwert der Backlinks</div>
+ <div class="b"><b data-zahl="16000" data-dauer="1700" style="font-weight:600"></b>–<b data-zahl="22000" data-dauer="1700" data-nach=" €" style="font-weight:600"></b></div>
+</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+<script>
+// Ein Klick, alles baut sich nacheinander auf: Zähler warten, bis ihr Teil an der Reihe ist (Staffel --i × 0,14 s).
+(function(){var warten=[];document.addEventListener('schritt',function(e){warten.forEach(clearTimeout);warten=[];
+ if(e.detail!==1||document.body.classList.contains('statisch'))return;
+ document.querySelectorAll('[data-zahl]').forEach(function(el){var h=el.closest('[data-schritt]'),i=h?parseFloat(h.style.getPropertyValue('--i'))||0:0;if(!i)return;
+  el._lauf=(el._lauf||0)+1;var ziel=+el.dataset.zahl,dauer=+(el.dataset.dauer||1100),nach=el.dataset.nach||'';el.textContent='0'+nach;
+  warten.push(setTimeout(function(){var lauf=++el._lauf,start=performance.now();(function t(z){if(el._lauf!==lauf)return;var q=Math.min(1,(z-start)/dauer),w=1-Math.pow(1-q,3);el.textContent=Math.round(ziel*w).toLocaleString('de-DE')+nach;if(q<1)requestAnimationFrame(t);})(start);},i*140));});});})();
+</script>
+</body></html>

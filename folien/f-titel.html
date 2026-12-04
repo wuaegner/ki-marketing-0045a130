@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8">
+<!-- Titelfolie, bildfüllend 1920 × 1080. Läuft von selbst als Schleife, kein Klick nötig.
+     Texte: h1, .sub, .fuss. Die vier Stationen sind die vier Kapitel von Florians Teil. -->
+<style>
+@font-face{font-family:"Albert Sans";src:url(../kris/assets/fonts/albert-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;cursor:default}
+body{position:relative;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Albert Sans","Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(900px 700px at 74% 50%,rgb(255 255 255/.13),transparent 70%),linear-gradient(125deg,#2FBF6E 0%,#1F9D55 48%,#0F6A36 100%)}
+/* feines Raster im Hintergrund */
+body::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgb(255 255 255/.16) 1.2px,transparent 1.4px);background-size:34px 34px;
+ -webkit-mask-image:radial-gradient(760px 620px at 74% 50%,#000 20%,transparent 78%);mask-image:radial-gradient(760px 620px at 74% 50%,#000 20%,transparent 78%)}
+
+.marke{position:absolute;left:130px;top:232px;display:inline-flex;align-items:center;gap:12px;background:rgb(255 255 255/.16);border:1px solid rgb(255 255 255/.28);border-radius:980px;padding:11px 20px 11px 16px;
+ font-size:17px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;animation:auf .7s .1s both}
+.marke i{width:9px;height:9px;border-radius:50%;background:#fff;animation:puls 2s infinite}
+h1{position:absolute;left:124px;top:316px;font-size:176px;font-weight:600;letter-spacing:-.045em;line-height:.94}
+h1 span{display:block;animation:auf .8s both}
+h1 span:nth-child(1){animation-delay:.25s} h1 span:nth-child(2){animation-delay:.4s}
+.sub{position:absolute;left:130px;top:690px;white-space:nowrap;font-size:40px;font-weight:500;letter-spacing:-.015em;line-height:1.22;color:rgb(255 255 255/.94);animation:auf .8s .6s both}
+.fuss{position:absolute;left:130px;bottom:104px;display:flex;align-items:center;gap:16px;font-size:23px;font-weight:500;color:rgb(255 255 255/.82);animation:auf .8s .8s both}
+.fuss b{font-weight:600;color:#fff}
+.fuss s{width:5px;height:5px;border-radius:50%;background:rgb(255 255 255/.6)}
+@keyframes auf{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes puls{0%,100%{box-shadow:0 0 0 0 rgb(255 255 255/.6)}60%{box-shadow:0 0 0 9px rgb(255 255 255/0)}}
+
+/* Netz rechts */
+svg.netz{position:absolute;left:0;top:0}
+svg.netz path{fill:none;stroke:rgb(255 255 255/.5);stroke-width:2.5;stroke-dasharray:2 10;stroke-linecap:round;animation:lauf 1.6s linear infinite}
+@keyframes lauf{to{stroke-dashoffset:-24}}
+.kern{position:absolute;left:1290px;top:410px;width:260px;height:260px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 30px 70px -20px rgb(0 40 20/.55);animation:pop .8s .5s both cubic-bezier(.3,1.5,.5,1)}
+.kern::before,.kern::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid rgb(255 255 255/.6);animation:welle 3.2s infinite ease-out}
+.kern::after{animation-delay:1.6s}
+@keyframes welle{from{transform:scale(1);opacity:.8}to{transform:scale(1.75);opacity:0}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.kern svg{animation:nick 4s infinite ease-in-out}
+@keyframes nick{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.kern .auge{animation:blinz 4.5s infinite}
+@keyframes blinz{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+
+.st{position:absolute;width:330px;height:118px;border-radius:26px;background:rgb(255 255 255/.96);color:#1D1D1F;display:flex;align-items:center;gap:18px;padding:0 24px;
+ box-shadow:0 22px 50px -22px rgb(0 40 20/.6);animation:pop .7s both cubic-bezier(.3,1.5,.5,1)}
+.st .ic{flex:none;width:60px;height:60px;border-radius:17px;background:rgb(31 157 85/.12);display:grid;place-items:center}
+.st b{display:block;font-size:25px;font-weight:600;letter-spacing:-.02em;line-height:1.12}
+.st small{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:15px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#14713B}
+.st small::before{content:"";width:8px;height:8px;border-radius:50%;background:#1F9D55;animation:puls-g 1.6s infinite}
+@keyframes puls-g{0%,100%{opacity:1}50%{opacity:.25}}
+.st.a{left:1010px;top:170px;animation-delay:.9s}
+.st.b{left:1500px;top:170px;animation-delay:1.05s}
+.st.c{left:1010px;top:792px;animation-delay:1.2s}
+.st.d{left:1500px;top:792px;animation-delay:1.35s}
+
+/* Aufträge fahren als Schilder zu den Stationen, Haken kommen zurück */
+.auftrag,.haken{position:absolute;left:0;top:0;offset-rotate:0deg;offset-anchor:center;opacity:0}
+.auftrag{background:#0F6A36;color:#fff;border:1.5px solid rgb(255 255 255/.55);border-radius:980px;padding:8px 16px;font-size:17px;font-weight:600;white-space:nowrap;animation:hin 9s infinite cubic-bezier(.5,0,.3,1)}
+.haken{width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgb(0 40 20/.5);animation:her 9s infinite cubic-bezier(.5,0,.3,1)}
+@keyframes hin{0%{offset-distance:12%;opacity:0}3%{opacity:1}19%{offset-distance:92%;opacity:1}22%{offset-distance:100%;opacity:0}100%{offset-distance:100%;opacity:0}}
+@keyframes her{0%,30%{offset-distance:96%;opacity:0}33%{opacity:1}48%{offset-distance:16%;opacity:1}51%{offset-distance:4%;opacity:0}100%{offset-distance:4%;opacity:0}}
+.p1{offset-path:path("M1420 540 C1340 430 1250 360 1175 290")}
+.p2{offset-path:path("M1420 540 C1500 430 1590 360 1665 290")}
+.p3{offset-path:path("M1420 540 C1340 650 1250 720 1175 790")}
+.p4{offset-path:path("M1420 540 C1500 650 1590 720 1665 790")}
+.t1{animation-delay:1.8s}.t2{animation-delay:4.05s}.t3{animation-delay:6.3s}.t4{animation-delay:8.55s}
+</style></head><body>
+
+<div class="marke"><i></i>Praxisvortrag</div>
+<h1><span>KI im</span><span>Marketing</span></h1>
+<p class="sub">Was heute schon geht und wie Sie es nutzen</p>
+<p class="fuss"><b>Florian Wagner &amp; Kris Pribicevic</b><s></s>ApplyTheAI<s></s>2. Dezember 2026</p>
+
+<svg class="netz" width="1920" height="1080">
+ <path d="M1420 540 C1340 430 1250 360 1175 290"/>
+ <path d="M1420 540 C1500 430 1590 360 1665 290"/>
+ <path d="M1420 540 C1340 650 1250 720 1175 790"/>
+ <path d="M1420 540 C1500 650 1590 720 1665 790"/>
+</svg>
+
+<div class="st a"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></span><div><b>Mehr Besucher</b><small>arbeitet</small></div></div>
+<div class="st b"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 4V6L7 10H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span><div><b>Mehr Kunden</b><small>arbeitet</small></div></div>
+<div class="st c"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><div><b>Mehr Zeit</b><small>arbeitet</small></div></div>
+<div class="st d"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><div><b>Die Grundlage</b><small>arbeitet</small></div></div>
+
+<div class="kern">
+ <svg width="150" height="190" viewBox="0 0 260 330">
+  <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+  <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+  <g class="auge" style="transform-origin:130px 120px"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+  <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+  <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+  <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+  <text x="130" y="249" text-anchor="middle" font-weight="700" font-size="22" fill="#1F9D55">KI</text>
+  <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cx="13" cy="170" r="11" fill="#2B3445"/>
+  <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+ </svg>
+</div>
+
+<span class="auftrag p1 t1">Seite verbessern</span><span class="haken p1 t1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+<span class="auftrag p2 t2">Reel schneiden</span><span class="haken p2 t2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+<span class="auftrag p3 t3">Anzeige prüfen</span><span class="haken p3 t3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+<span class="auftrag p4 t4">Posteingang sichten</span><span class="haken p4 t4"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F9D55" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></span>
+
+<script src="schritte.js"></script>
+</body></html>

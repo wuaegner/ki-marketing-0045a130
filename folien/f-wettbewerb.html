@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Wettbewerbsanalyse als Ablauf, 4 Klicks. Texte wörtlich aus der früheren Grafik (assets/bilder/wettbewerb.png).
+     Klick 1 Agent liest das Raster der Wettbewerber-Posts, Ausreißer wird markiert · 2 zweiter Agent prüft gegen Ihre Regeln
+     · 3 Reel-Idee landet im Cockpit · 4 im selben Cockpit: Reiter „Produkte & Preise“ bekommt den Zähler 2 und wird aktiv,
+     die Liste wechselt zu zwei Zeilen (kein eigener Streifen mehr, Fassung 3 vom 29.11.2026). -->
+<style>
+svg.lin{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+/* Instagram-Profil des (fiktiven) Wettbewerbers */
+.insta{left:20px;top:20px;width:560px;height:704px;overflow:hidden}
+.insta .kopf{height:130px;padding:0 24px;display:flex;gap:20px;align-items:center}
+.rund{flex:none;width:88px;height:88px;border-radius:50%;padding:4px;background:conic-gradient(#F9CE34,#EE2A7B,#6228D7,#F9CE34)}
+.rund div{width:100%;height:100%;border-radius:50%;border:4px solid #fff;background:linear-gradient(135deg,#C9B79C,#8C7356);display:grid;place-items:center;color:#fff;font-weight:600;font-size:26px}
+.insta .wer{font-size:22px;font-weight:600;letter-spacing:-.01em}
+.insta .zahlen{display:flex;gap:18px;margin-top:8px;font-size:17px;font-weight:500;white-space:nowrap}
+.insta .zahlen b{font-weight:600}
+.insta .bio{font-size:17px;font-weight:500;color:var(--tinte-2);margin-top:6px}
+.insta .reiter{height:50px;border-top:1px solid var(--haar);display:flex}
+.insta .reiter span{flex:1;display:grid;place-items:center;color:#A3A8B0}
+.insta .reiter span.da{color:var(--tinte);border-top:2px solid var(--tinte);margin-top:-1px}
+.raster{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;overflow:hidden}
+.kachel{position:relative;height:259px;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+.kachel .was{color:#fff;font-size:21px;font-weight:600;line-height:1.2;text-shadow:0 2px 8px rgb(0 0 0/.35)}
+.kachel .auf{position:absolute;left:10px;bottom:10px;color:#fff;font-size:18px;font-weight:600;text-shadow:0 1px 4px rgb(0 0 0/.5)}
+.kachel .auf mark{color:#fff;padding:1px 5px}
+.kachel .auf mark.fl-lies{background-image:linear-gradient(rgb(43 184 105/.75),rgb(43 184 105/.75))}
+.kachel .auf.gross{transition:font-size .4s ease 2s}
+body:not([data-s="0"]) .kachel .auf.gross{font-size:25px}
+body.statisch .kachel .auf.gross{transition:none}
+.treffer{left:397px;top:203px;width:180px;height:257px;border-radius:6px;border-width:5px}
+.treffer.zwei{top:465px;height:255px}
+.mehr{position:absolute;left:388px;top:214px;z-index:5;background:#D64545;color:#fff;font-size:17px;font-weight:600;padding:7px 12px;border-radius:10px;box-shadow:0 6px 14px rgb(0 0 0/.25);white-space:nowrap}
+.zettel{position:absolute;z-index:7;white-space:nowrap;font-size:19px;padding:9px 18px}
+.zettel.fl-pille.hell{background:#E7F4EC;border:1px solid #BFE3CD;box-shadow:0 6px 16px -6px rgb(31 157 85/.3)}
+.fl-denkt.weg{opacity:0!important}
+/* Mitte */
+.wname{position:absolute;left:600px;top:296px;width:440px;text-align:center}
+.pruef{left:624px;top:408px;width:392px;height:250px;padding:24px 24px;color:var(--tinte)}
+.pruef .kopfz{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:600}
+.pruef .frage{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:600;margin-top:15px}
+.pruef .fl-haken{width:32px;height:32px}
+.pruef .regeln{display:flex;gap:8px;margin-top:20px}
+.pruef .regeln span{font-size:16px;font-weight:500;color:var(--tinte-3);background:#F5F5F7;border:1px solid var(--haar);border-radius:980px;padding:5px 11px;white-space:nowrap}
+/* Cockpit (dunkel) */
+.cock{position:absolute;left:1070px;top:20px;width:710px;height:704px;background:#121418;border-radius:24px;color:#E8EAED;box-shadow:0 24px 50px -20px rgb(15 18 25/.5);overflow:hidden}
+.cock .oben{display:flex;align-items:center;gap:14px;height:72px;padding:0 20px;border-bottom:1px solid #23272e}
+.cock .ki{width:42px;height:42px;border-radius:11px;background:#1F9D55;color:#fff;font-weight:600;display:grid;place-items:center;font-size:17px}
+.cock .oben b{font-size:21px;font-weight:600;display:block}
+.cock .oben small{font-size:16px;font-weight:500;color:#8b919a;display:block}
+.cock .aktiv{margin-left:auto;font-size:16px;font-weight:500;color:#7ee2a1;background:#173322;padding:7px 14px;border-radius:980px;white-space:nowrap}
+.cock .tabs{display:flex;gap:26px;padding:14px 20px 0;font-size:17px;font-weight:500;color:#8b919a;border-bottom:1px solid #23272e}
+.cock .tabs span{padding-bottom:11px}
+.cock .tabs .da{color:#f2c230;border-bottom:3px solid #f2c230}
+.cock .ueber{display:flex;align-items:center;gap:10px;padding:16px 20px 0}
+.cock .ueber h2{position:relative;font-size:25px;font-weight:600;border-left:4px solid #f2c230;padding-left:12px;margin-right:auto;white-space:nowrap}
+.cock .ueber h2 span{transition:opacity .3s ease}
+.cock .ueber h2 .hb{position:absolute;left:12px;top:0;opacity:0}
+.cock .ueber>span{position:relative;font-size:16px;font-weight:500;padding:6px 12px;border-radius:980px;border:1px solid #2a2f37;color:#8b919a;transition:background .3s ease,color .3s ease,border-color .3s ease}
+.cock .ueber>span.da{background:#262A31;color:#fff;border-color:#3a404a}
+/* Zähler-Punkt am Reiter „Produkte & Preise“ */
+.cock .ueber .zp{position:absolute;right:-9px;top:-12px;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:#f2c230;color:#121418;font-size:16px;font-weight:600;font-style:normal;text-align:center;opacity:0;transform:scale(.3);transition:opacity .25s ease,transform .45s cubic-bezier(.3,1.5,.5,1)}
+/* Klick 4: Punkt erscheint, dann wandert die Hervorhebung zum Reiter, Überschrift und Liste wechseln */
+body[data-s="4"] .cock .ueber .zp{opacity:1;transform:none;transition-delay:1.6s}
+body[data-s="4"] .cock .ueber>span.p1{background:transparent;color:#8b919a;border-color:#2a2f37;transition-delay:1.9s}
+body[data-s="4"] .cock .ueber>span.p2{background:#262A31;color:#fff;border-color:#3a404a;transition-delay:1.9s}
+body[data-s="4"] .cock .ueber h2 .ha{opacity:0;transition-delay:1.9s}
+body[data-s="4"] .cock .ueber h2 .hb{opacity:1;transition-delay:2s}
+.stapel{position:absolute;left:0;top:0;width:100%;height:100%;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.stapel.pp{opacity:0;transform:translateY(12px)}
+body[data-s="4"] .stapel.rr{opacity:0;transition-delay:1.9s}
+body[data-s="4"] .stapel.pp{opacity:1;transform:none;transition-delay:2.1s}
+body.statisch .cock *{transition:none!important}
+.idee{position:absolute;left:20px;width:670px;height:132px;background:#1a1d22;border:1px solid #2a2f37;border-left:4px solid #f2c230;border-radius:14px;padding:0 18px;display:flex;gap:18px;align-items:center}
+.idee.frei{border-left-color:#2fbf6a}
+.idee .bild{flex:none;width:74px;height:100px;border-radius:10px;display:grid;place-items:center}
+.idee .bild.ding{background:#23272e;border:1px solid #2f353e}
+.idee .ti b{color:#f2c230;font-weight:600}
+.idee .txt{flex:1;min-width:0}
+.idee .ti{font-size:19px;font-weight:600;color:#fff;white-space:nowrap}
+.idee .me{font-size:16px;font-weight:500;color:#a4aab3;margin-top:3px;line-height:1.3}
+.idee .me b{color:#7ee2a1;font-weight:600}
+.idee .st{flex:none;font-size:16px;font-weight:600;padding:7px 12px;border-radius:980px;background:#3a3016;color:#f2c230;white-space:nowrap}
+.idee.frei .st{background:#173322;color:#7ee2a1}
+.idee .neu{display:inline-block;font-size:16px;font-weight:600;letter-spacing:.06em;background:#1F9D55;color:#fff;border-radius:6px;padding:1px 7px;margin-right:8px}
+.idee.alt2{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.idee.alt2.an{transform:translateY(152px)}
+.idee[data-schritt]{transform:translateY(-24px)}
+.idee[data-schritt].an{transform:none;transition-delay:.9s;box-shadow:0 0 0 3px rgb(43 184 105/.35)}
+.bsp{position:absolute;right:20px;bottom:2px;font-size:16px;font-weight:500;color:#9AA0A9}
+</style></head><body>
+
+<svg class="lin" width="1800" height="760">
+ <defs><marker id="h" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1 L8 5 L1 9" fill="none" stroke="#1F9D55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+ <path data-schritt="1" data-art="zeichnen" pathLength="1" style="--i:15" class="fl-linie" d="M586 328 C 660 328, 676 168, 750 150" marker-end="url(#h)"/>
+ <path data-schritt="2" data-art="still" class="fl-linie lauf" d="M820 364 L 820 396" marker-end="url(#h)"/>
+ <path data-schritt="3" data-art="still" class="fl-linie lauf" d="M1020 532 C 1052 532, 1034 286, 1062 286" marker-end="url(#h)"/>
+ <path data-schritt="4" data-art="still" style="--i:7" class="fl-linie lauf" d="M892 150 C 960 150, 990 176, 1062 176" marker-end="url(#h)"/>
+</svg>
+
+<!-- Instagram-Profil, steht von Anfang an -->
+<div class="fl-karte insta">
+ <div class="kopf">
+  <div class="rund"><div>BW</div></div>
+  <div><div class="wer">bodenpflege_wettbewerber</div>
+   <div class="zahlen"><span><b>312</b> Beiträge</span><span><b>8.540</b> Follower</span><span><b>204</b> Gefolgt</span></div>
+   <div class="bio">Parkettpflege · Tipps &amp; Anwendung</div></div>
+ </div>
+ <div class="reiter">
+  <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18"/></svg></span>
+  <span class="da"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 8h18M8 3l3 5M14 3l3 5"/><path d="M10 11.5v6l5-3z" fill="currentColor"/></svg></span>
+  <span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/></svg></span>
+ </div>
+ <div class="raster">
+  <div class="kachel" style="background:linear-gradient(160deg,#B08A63,#6E4F33)"><div class="was">Fleck weg?</div><div class="auf"><mark class="fl-lies" data-ab="1" style="--i:0">▶ 4.100</mark></div></div>
+  <div class="kachel" style="background:linear-gradient(160deg,#8E9AA6,#4D5864)"><div class="was">3 Fehler beim Wischen</div><div class="auf"><mark class="fl-lies" data-ab="1" style="--i:1">▶ 3.800</mark></div></div>
+  <div class="kachel" style="background:linear-gradient(160deg,#D0A46C,#8A5E30)"><div class="was" style="font-size:23px">Parkett ölen in 30 Sek.</div><div class="auf gross"><mark class="fl-lies" data-ab="1" style="--i:2">▶ 86.000</mark></div></div>
+  <div class="kachel" style="background:linear-gradient(160deg,#A7A08F,#5F5A4E)"><div class="was">Fugen richtig füllen</div><div class="auf"><mark class="fl-lies" data-ab="1" style="--i:4">▶ 5.200</mark></div></div>
+  <div class="kachel" style="background:linear-gradient(160deg,#C3B29A,#7C6A53)"><div class="was">Vorher / Nachher</div><div class="auf"><mark class="fl-lies" data-ab="1" style="--i:5">▶ 4.600</mark></div></div>
+  <div class="kachel" style="background:linear-gradient(160deg,#7F8B83,#3F4A44)"><div class="was">Neu im Sortiment</div><div class="auf"><mark class="fl-lies" data-ab="1" style="--i:6">▶ 2.900</mark></div></div>
+  <i class="fl-scan" data-ab="1" style="--sw:560px"></i>
+ </div>
+</div>
+
+<!-- Agent in der Mitte, steht von Anfang an -->
+<span class="fl-robo" style="left:735px;top:70px"><svg width="170" height="216" viewBox="0 0 260 330">
+ <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+ <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+ <g class="auge"><circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/></g>
+ <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+ <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+ <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+ <text x="130" y="249" text-anchor="middle" font-weight="700" font-size="22" fill="#1F9D55">KI</text>
+ <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+ <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg></span>
+<div class="wname"><div class="fl-t">Instagram-Agent</div><div class="fl-s" style="margin-top:2px">Reels &amp; Produkte im Blick</div></div>
+
+<!-- Klick 1: Scan über das Raster, der Ausreißer wird markiert und geht zum Agenten -->
+<span class="fl-denkt" data-schritt="1" data-bis="2" style="position:absolute;left:896px;top:92px;transition:opacity .3s">liest mit</span>
+<div class="fl-ring treffer" data-schritt="1" data-bis="4" style="--i:14"></div>
+<span class="mehr" data-schritt="1" data-art="pop" style="--i:15">20× mehr als üblich</span>
+<span class="fl-pille fl-reise" data-ab="1" style="left:716px;top:150px;--fx:-316px;--fy:162px;--i:15">Parkett ölen in 30 Sek.</span>
+
+<!-- Klick 2: zweiter Agent prüft gegen Ihre Regeln -->
+<span class="fl-pille fl-reise" data-ab="2" style="left:716px;top:418px;--fx:0px;--fy:-268px">Parkett ölen in 30 Sek.</span>
+<div class="fl-karte gruen pruef" data-schritt="2" data-art="pop" style="--i:4">
+ <div class="kopfz"><svg width="34" height="43" viewBox="0 0 260 330">
+   <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="10" stroke-linecap="round"/><circle cx="130" cy="18" r="16" fill="#1F9D55"/>
+   <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="10"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+   <circle cx="102" cy="120" r="16" fill="#5BE39A"/><circle cx="158" cy="120" r="16" fill="#5BE39A"/>
+   <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="10"/></svg>Zweiter Agent prüft</div>
+ <div class="frage"><span class="fl-haken" style="--i:9"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Passt zu uns?</div>
+ <div class="frage"><span class="fl-haken" style="--i:13"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></span>Hält unsere Regeln ein?</div>
+ <div class="regeln"><span>keine Preisvergleiche</span><span>nur Fachthemen</span></div>
+</div>
+
+<!-- Cockpit: steht von Anfang an mit zwei älteren Ideen, Klick 3 bringt die neue, Klick 4 wechselt auf „Produkte & Preise“ -->
+<div class="cock">
+ <div class="oben"><div class="ki">KI</div><div><b>Marketing-Cockpit</b><small>Agenten-Team</small></div><div class="aktiv">● Instagram-Agent aktiv</div></div>
+ <div class="tabs"><span>Kampagnen</span><span>Content</span><span class="da">Wettbewerb</span><span>Kanäle</span><span>Freigaben</span></div>
+ <div class="ueber"><h2><span class="ha">Reel-Ideen</span><span class="hb">Produkte &amp; Preise</span></h2><span class="da p1">Reel-Ideen</span><span class="p2">Produkte &amp; Preise<i class="zp">2</i></span></div>
+ <div class="stapel rr">
+  <div class="idee" style="top:200px" data-schritt="3" data-art="links">
+   <div class="bild" style="background:linear-gradient(160deg,#D0A46C,#8A5E30)"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
+   <div class="txt"><div class="ti"><span class="neu">NEU</span>Parkett ölen in 30 Sek.</div><div class="me">Vorbild: 86.000 Aufrufe<br><b>Skript-Entwurf liegt bereit</b></div></div>
+   <div class="st">Wartet auf Freigabe</div>
+  </div>
+  <div class="idee alt2" style="top:200px" data-ab="3">
+   <div class="bild" style="background:linear-gradient(160deg,#C3B29A,#7C6A53)"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
+   <div class="txt"><div class="ti">Eiche auffrischen: vorher / nachher</div><div class="me">Vorbild: 31.000 Aufrufe<br><b>Skript-Entwurf liegt bereit</b></div></div>
+   <div class="st">Wartet auf Freigabe</div>
+  </div>
+  <div class="idee frei alt2" style="top:352px" data-ab="3">
+   <div class="bild" style="background:linear-gradient(160deg,#A7A08F,#5F5A4E)"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></div>
+   <div class="txt"><div class="ti">Fugen richtig füllen</div><div class="me">Vorbild: 24.000 Aufrufe<br>Dreh am Donnerstag</div></div>
+   <div class="st">Freigegeben</div>
+  </div>
+ </div>
+ <!-- Klick 4: dieselbe Liste zeigt jetzt Produkte & Preise, zwei Zeilen im Stil der Reel-Ideen -->
+ <div class="stapel pp">
+  <div class="idee" style="top:200px">
+   <div class="bild ding"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#7ee2a1" stroke-width="1.9" stroke-linejoin="round"><path d="M12 2l8 4.5v9L12 20l-8-4.5v-9z"/><path d="M12 11l8-4.5M12 11v9M12 11L4 6.5"/></svg></div>
+   <div class="txt"><div class="ti"><span class="neu">NEU</span>Neues Produkt · Hartwachsöl, 2,5 l</div></div>
+  </div>
+  <div class="idee" style="top:352px">
+   <div class="bild ding"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#f2c230" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></div>
+   <div class="txt"><div class="ti">Preis <b>−8 %</b> · Pflegeset Parkett</div></div>
+  </div>
+ </div>
+</div>
+<i class="fl-daten einmal" data-ab="3" style="offset-path:path('M1020 532 C 1052 532, 1034 286, 1062 286');--dauer:.9s;--i:0"></i>
+<i class="fl-daten einmal" data-ab="3" style="offset-path:path('M1020 532 C 1052 532, 1034 286, 1062 286');--dauer:.9s;--i:.6"></i>
+
+<!-- Klick 4, ohne neues Etikett: Kachel „Neu im Sortiment“ wird markiert, ein Datenpunkt läuft über den Agenten ins Cockpit -->
+<div class="fl-ring treffer zwei" data-schritt="4"></div>
+<i class="fl-daten einmal" data-ab="4" style="offset-path:path('M584 593 C 600 593, 602 572, 602 542 L 602 440 C 602 320, 670 190, 750 160');--dauer:.9s;--i:.4"></i>
+<i class="fl-daten einmal" data-ab="4" style="offset-path:path('M892 150 C 960 150, 990 176, 1062 176');--dauer:.6s;--i:2.3"></i>
+
+<div class="bsp">Beispieldarstellung</div>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>

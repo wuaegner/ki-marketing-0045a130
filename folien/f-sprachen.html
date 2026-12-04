@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css">
+<style>
+.zeile{position:absolute;left:40px;width:1080px;height:120px;display:flex;align-items:center;gap:28px}
+.zeile .sp{width:260px;font-size:36px;font-weight:800;letter-spacing:-.02em}
+.zeile .spur{flex:1;height:64px;position:relative}
+.zeile .balken{position:absolute;left:0;top:0;height:64px;border-radius:14px;background:#1F9D55;transform-origin:0 50%;transform:scaleX(0);transition:transform .8s cubic-bezier(.3,.8,.3,1)}
+.zeile.an .balken{transform:none}
+body.statisch .balken{transition:none}
+.zeile .n{position:absolute;top:6px;font-size:48px;font-weight:800;letter-spacing:-.02em;color:#151719}
+.ctr{position:absolute;left:1230px;top:30px;width:530px;height:690px;background:#fff;border:1px solid #E2E4E8;border-radius:22px;box-shadow:0 14px 36px rgba(20,25,60,.10);padding:34px 40px}
+.ctr .h{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.bars{position:absolute;left:40px;right:40px;bottom:120px;height:400px}
+.b{position:absolute;bottom:0;width:180px;border-radius:14px 14px 6px 6px}
+.b .v{position:absolute;left:0;right:0;top:-78px;text-align:center;font-size:62px;font-weight:800;letter-spacing:-.02em}
+.b .l{position:absolute;left:-20px;right:-20px;bottom:-58px;text-align:center;font-size:23px;font-weight:700;color:#4A5160}
+.cap{position:absolute;left:40px;right:40px;bottom:24px;font-size:16px;color:#9AA0A8}
+</style></head><body>
+<div class="zeile" style="top:40px" data-schritt="1" data-art="still"><div class="sp">Deutsch</div><div class="spur"><div class="balken" style="width:640px"></div><div class="n" style="left:660px">486</div></div></div>
+<div class="zeile" style="top:200px" data-schritt="2" data-art="still"><div class="sp">Italienisch</div><div class="spur"><div class="balken" style="width:81px"></div><div class="n" style="left:101px">61</div></div></div>
+<div class="zeile" style="top:360px" data-schritt="3" data-art="still"><div class="sp">Französisch</div><div class="spur"><div class="balken" style="width:56px"></div><div class="n" style="left:76px">42</div></div></div>
+<div class="zeile" style="top:520px" data-schritt="4" data-art="still"><div class="sp">Englisch</div><div class="spur"><div class="balken" style="width:41px"></div><div class="n" style="left:61px">31</div></div></div>
+
+<div class="ctr" data-schritt="5">
+ <div class="h">Klickrate auf unsere Links</div>
+ <div class="bars">
+  <div class="b" style="left:40px;height:100%;background:#1F9D55"><span class="v" style="color:#1F9D55">27 %</span><span class="l">Empfehlungs-Mail</span></div>
+  <div class="b" style="left:240px;height:30px;background:#C9CED6"><span class="v" style="color:#6B7280">2 %</span><span class="l">Website</span></div>
+ </div>
+ <div class="cap">Stand 15.08.2026</div>
+</div>
+<script src="schritte.js"></script>
+</body></html>

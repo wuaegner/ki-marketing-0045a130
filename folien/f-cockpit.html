@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="de"><head><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><link rel="stylesheet" href="basis.css"><link rel="stylesheet" href="flo-look.css">
+<!-- Cockpit-Folie, 6 Klicks: echter Screenshot links, rechts die Punkte. Je Klick ein Punkt und die passende Markierung im Screenshot.
+     Texte wörtlich aus den früheren Grafiken (assets/bilder/cockpit.png und naechster-schritt.png).
+     Klick 3 legt den geöffneten Brief über das Postfach, Klick 4 und 5 markieren im Brief Empfehlung, Befehl mit Rückweg und Prompt, Klick 6 Schlusskarte. -->
+<style>
+.shot{left:24px;top:70px;width:1180px}
+.fl-punkt{left:1270px;width:500px}
+.linie{position:absolute;left:1291px;top:130px;width:3px;height:0;background:rgb(31 157 85/.28);transition:height .6s ease}
+.linie{transition:height .6s ease,top .5s ease}
+body[data-s="1"] .linie{height:110px} body[data-s="2"] .linie{height:220px} body[data-s="3"] .linie{height:330px}
+/* ab Klick 4 rücken die vier Punkte zusammen (nur noch die Titel), darunter kommt, was im Brief steht */
+.pk{transition:top .55s cubic-bezier(.2,.7,.2,1),opacity .35s ease,transform .45s cubic-bezier(.2,.7,.2,1)}
+.pk .fl-s{transition:opacity .3s ease}
+body:is([data-s="4"],[data-s="5"],[data-s="6"]) .pk{top:var(--eng)!important}
+body:is([data-s="4"],[data-s="5"],[data-s="6"]) .pk .fl-s{opacity:0}
+body:is([data-s="4"],[data-s="5"],[data-s="6"]) .linie{top:64px;height:168px}
+.imbrief{position:absolute;left:1270px;top:262px;font-size:16px}
+.fl-punkt .no.hell{background:rgb(31 157 85/.14);color:#14713B}
+.brief{position:absolute;left:300px;top:14px;width:700px;border-radius:14px;overflow:hidden;box-shadow:0 30px 70px -20px rgb(0 0 0/.6);z-index:5}
+.brief img{width:100%;display:block}
+.brief[data-schritt]{transform:translateY(40px) scale(.94)}.brief[data-schritt].an{transform:none}
+.schluss{left:1270px;top:584px;width:390px;padding:18px 22px;background:rgb(31 157 85/.1);border:0;box-shadow:none;font-size:21px;font-weight:600;color:#14713B;line-height:1.3;letter-spacing:-.01em}
+.robo{position:absolute;left:1676px;top:570px}
+</style></head><body>
+
+<div class="fl-fenster shot"><img src="img/cockpit-postfach.jpg" alt=""></div>
+<!-- Markierungen: Koordinaten = Lage im Screenshot (halbe Bildpixel) plus Versatz des Fensters (24 / 70) -->
+<div class="fl-ring" data-schritt="1" data-bis="2" style="left:372px;top:262px;width:792px;height:226px"></div>
+<div class="fl-ring" data-schritt="2" data-bis="3" style="left:28px;top:154px;width:150px;height:50px"></div>
+<div class="brief" data-schritt="3"><img src="img/cockpit-naechster-schritt.png" alt=""></div>
+<div class="fl-ring" data-schritt="3" data-bis="4" style="left:310px;top:631px;width:106px;height:36px;z-index:6;transition-delay:.55s"></div>
+<!-- Klick 4: Empfehlung, kurz danach der Befehl mit Rückweg · Klick 5: Prompt (Lage im Briefbild × 0,879 plus Versatz 300 / 14) -->
+<div class="fl-ring" data-schritt="4" data-bis="5" style="left:338px;top:111px;width:596px;height:94px;z-index:6;--i:8"></div>
+<div class="fl-ring" data-schritt="4" data-bis="5" style="left:338px;top:211px;width:596px;height:72px;z-index:6;--i:16"></div>
+<div class="fl-ring" data-schritt="5" style="left:345px;top:318px;width:588px;height:246px;z-index:6"></div>
+
+<div class="linie"></div>
+<div class="fl-punkt pk" style="top:90px;--eng:40px" data-bis="1" data-bis-art="alt"><span class="no">1</span><div><div class="fl-t">KI-Team arbeitet</div><div class="fl-s">Agenten, Projektmanager, rund um die Uhr</div></div></div>
+<div class="fl-punkt pk" style="top:200px;--eng:94px" data-schritt="1" data-bis="2" data-bis-art="alt"><span class="no">2</span><div><div class="fl-t">Ergebnis landet als Brief</div><div class="fl-s">im Postfach, je Projekt sortiert</div></div></div>
+<div class="fl-punkt pk" style="top:310px;--eng:148px" data-schritt="2" data-bis="3" data-bis-art="alt"><span class="no">3</span><div><div class="fl-t">Entscheidungen &amp; Abnahmen</div><div class="fl-s">Sie sehen nur, was Sie brauchen</div></div></div>
+<div class="fl-punkt pk" style="top:420px;--eng:202px" data-schritt="3" data-bis="4" data-bis-art="alt"><span class="no">4</span><div><div class="fl-t">Ein Klick: Freigeben</div><div class="fl-s">erst dann geht etwas raus</div></div></div>
+
+<div class="imbrief fl-schild gruen" data-schritt="4" data-art="still">Nächster Schritt, im Brief</div>
+<div class="fl-punkt" style="top:296px;--i:8" data-schritt="4"><span class="no hell">1</span><div><div class="fl-t">Klare Empfehlung</div><div class="fl-s">nur die schwachen Anzeigen ausschalten</div></div></div>
+<div class="fl-punkt" style="top:384px;--i:16" data-schritt="4"><span class="no hell">2</span><div><div class="fl-t" style="margin-top:6px">Fertiger Befehl mit Rückweg</div></div></div>
+<div class="fl-punkt" style="top:446px" data-schritt="5"><span class="no hell">3</span><div><div class="fl-t">Prompt für die Änderung</div><div class="fl-s">per Klick kopieren und in einer frischen Sitzung weiterarbeiten</div></div></div>
+
+<div class="fl-karte schluss" data-schritt="5" data-art="pop" style="transition-delay:1.4s">Das Cockpit ist die zentrale Anlaufstelle für das ganze KI-Team</div>
+<svg class="robo" width="96" height="122" viewBox="0 0 260 330" data-schritt="5" data-art="pop" style="transition-delay:1.4s;--i:1">
+ <line x1="130" y1="22" x2="130" y2="58" stroke="#2B3445" stroke-width="7" stroke-linecap="round"/><circle cx="130" cy="18" r="13" fill="#1F9D55"/>
+ <rect x="40" y="56" width="180" height="128" rx="34" fill="#fff" stroke="#2B3445" stroke-width="7"/><rect x="62" y="80" width="136" height="80" rx="24" fill="#1B2233"/>
+ <circle cx="102" cy="120" r="14" fill="#5BE39A"/><circle cx="158" cy="120" r="14" fill="#5BE39A"/>
+ <path d="M112 146 Q130 156 148 146" stroke="#5BE39A" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <rect x="22" y="104" width="20" height="40" rx="8" fill="#2B3445"/><rect x="218" y="104" width="20" height="40" rx="8" fill="#2B3445"/>
+ <rect x="58" y="196" width="144" height="104" rx="28" fill="#fff" stroke="#2B3445" stroke-width="7"/>
+ <rect x="96" y="222" width="68" height="38" rx="10" fill="#E7F4EC" stroke="#1F9D55" stroke-width="4"/>
+ <text x="130" y="249" text-anchor="middle" font-weight="700" font-size="22" fill="#1F9D55">KI</text>
+ <path d="M58 230 Q22 214 14 176" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="13" cy="170" r="11" fill="#2B3445"/>
+ <path d="M202 232 Q236 248 240 284" stroke="#2B3445" stroke-width="9" fill="none" stroke-linecap="round"/>
+</svg>
+
+<script src="schritte.js"></script><script src="flo.js"></script>
+</body></html>
